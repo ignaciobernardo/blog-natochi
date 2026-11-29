@@ -48,14 +48,16 @@ main{position:relative;z-index:1;min-height:100svh;
 .tree{position:fixed;left:var(--tx);bottom:calc(var(--F) - 2px);width:var(--tw);height:var(--th);background:url(tree.webp) 0 0/100% 100% no-repeat;pointer-events:none}
 .tree h1{position:absolute;left:76.8%;top:51%;transform:translateY(-50%);font-size:15px;font-weight:700;white-space:nowrap;line-height:1}
 
-.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 104px);width:min(440px,calc(100vw - var(--tx) - var(--tw) * .768 - 104px - var(--F) - 24px));
+.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 104px);width:min(460px,calc(100vw - var(--tx) - var(--tw) * .768 - 104px - var(--F) - 24px));
   padding:max(56px,calc(100svh - var(--F) - var(--th) * .49 - 208px)) 0 90px}
+.wide .col{padding-bottom:0}
+html.still,html.still body{height:100%;overflow:hidden}
 .col>p{margin-bottom:.55em}
 ul{list-style:none}
 li{position:relative;padding-left:1.1em}
 li+li{margin-top:.3em}
 li::before{content:"·";position:absolute;left:.25em}
-.end{margin-top:2.6em}
+.end{margin-top:1.8em}
 
 a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em}
 a:hover{text-decoration-thickness:1.6px}
@@ -67,14 +69,18 @@ a:hover{text-decoration-thickness:1.6px}
 .wall img{display:block;width:100%;height:auto;filter:grayscale(1)}
 .wall figcaption{font-size:12.5px;margin-top:4px}
 .js .wall{display:block;position:relative;margin:0}
-.js .wall figure{position:absolute;cursor:zoom-in;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.2,.85,.25,1)}
+.js .wall figure{position:absolute;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.2,.85,.25,1)}
 .js .wall img,.js .wall figcaption{display:none}
 .js .wall canvas{display:block;width:100%;height:100%}
 .js .wall .hb{position:absolute;inset:0;opacity:0;transition:opacity .12s}
-.js .wall figure.big{z-index:20 !important;cursor:zoom-out}
+.js .wall figure.big{z-index:20 !important}
 .js .wall figure.big .hb{opacity:1}
 .wide .wall{position:absolute}
-.note{position:absolute;z-index:21;max-width:320px;padding:2px 8px 0 0;background:var(--paper);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .18s}
+.note{position:absolute;z-index:21;max-width:320px;font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .18s}
+/* the paper is cleared only around the note's letters (a thick stroke under them), like the home's clearDoc */
+.note .h,.note .t{display:block}
+.note .h{position:absolute;left:0;top:0;right:0;color:var(--paper);-webkit-text-stroke:9px var(--paper)}
+.note .t{position:relative}
 .note.on{opacity:1;transition-delay:.2s}
 .note svg{display:block;margin:2px 0 0 18px}
 
@@ -122,7 +128,7 @@ a:hover{text-decoration-thickness:1.6px}
       <figure><img src="img/hack-kairos.jpg" width="1000" height="667" alt=""><figcaption>presenting the cool sponsors</figcaption></figure>
     </div>
   </div>
-  <p class="note" aria-hidden="true"><span></span><svg width="40" height="26" viewBox="0 0 40 26" fill="none" stroke="#b8bbc3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></svg></p>
+  <p class="note" aria-hidden="true"><span class="h"></span><span class="t"></span><svg width="40" height="26" viewBox="0 0 40 26" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2a282c" stroke-width="6"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></g><g stroke="#b8bbc3" stroke-width="1.6"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></g></svg></p>
 </main>
 <script>
 (() => {
@@ -221,33 +227,60 @@ a:hover{text-decoration-thickness:1.6px}
   // the collage: an irregular grid, every photo nudged and tilted a little and
   // overlapping its neighbours, like the home's "me"
   const boxes = new Map();
+  // Wide screens: everything fits in one screen, nothing scrolls. The text is
+  // centred on the sheet (smaller type if it has to), and the collage takes the
+  // column count that leaves the biggest photos in the room beside it.
   function layout() {
     unzoom();
-    const F = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--F')) || 16;
+    const root = document.documentElement;
+    const F = parseFloat(getComputedStyle(root).getPropertyValue('--F')) || 16;
+    const vh = innerHeight;
+    col.style.fontSize = ''; col.style.paddingTop = '';
     const cr = col.getBoundingClientRect();
-    const room = innerWidth - F - 28 - (cr.right + 48);
-    const wide = innerWidth >= 980 && room >= 260;
+    const room = innerWidth - F - 28 - (cr.right + 44);
+    const wide = innerWidth >= 980 && room >= 240;
     document.body.classList.toggle('wide', wide);
+    let fits = false, top = 0;
+    if (wide) {
+      col.style.paddingTop = '0px';
+      let fs = 15;
+      for (; fs >= 12.5; fs -= 0.5) {
+        col.style.fontSize = fs + 'px';
+        if (col.offsetHeight <= vh - 2 * F - 40) { fits = true; break; }
+      }
+      top = Math.max(F + 20, (vh - col.offsetHeight) / 2);
+      col.style.paddingTop = top + 'px';
+    }
+    root.classList.toggle('still', wide && fits);
     const A = wide ? room : cr.width;
-    const n = wide ? Math.max(2, Math.min(4, Math.floor(A / 170))) : 2;
-    const cw = A / n, w = Math.min(wide ? 168 : 999, cw * 0.9);
+    const Hmax = wide ? vh - 2 * F - 56 : 1e9;
+    let n = 2, w = Math.min(cr.width / 2 * 0.9, 999);
+    if (wide) {
+      let best = -1;
+      for (let k = 2; k <= 4; k++) {
+        const rows = Math.ceil(figs.length / k), cw = A / k;
+        const byH = ((Hmax - 18 - 10 * (rows - 1)) / ((rows - 1) * 0.92 + 1.3)) * 1.45;
+        const ww = Math.min(cw * 0.92, 190, byH);
+        const score = ww * (1 - 0.04 * rows);
+        if (score > best) { best = score; n = k; w = ww; }
+      }
+    }
+    const cw = A / n;
     let y = 0, rowH = 0, bottom = 0;
     figs.forEach((f, i) => {
       const c = i % n;
       if (c === 0 && i) { y += rowH * 0.92 + 10; rowH = 0; }
       const h = w / f.ar;
       const x = c * cw + (cw - w) / 2 + (rnd(i, 6) - 0.5) * (cw - w + 16);
-      const yy = y + (rnd(i, 7) - 0.5) * 18 + (c % 2 ? h * 0.3 : 0);
+      const yy = y + 9 + (rnd(i, 7) - 0.5) * 18 + (c % 2 ? h * 0.3 : 0);
       rowH = Math.max(rowH, h);
       Object.assign(f.el.style, { left: x - PAD + 'px', top: yy - PAD + 'px', width: w + PAD * 2 + 'px', height: h + PAD * 2 + 'px', zIndex: 1 + Math.floor(rnd(i, 8) * 9) });
       boxes.set(f, { x, y: yy, w, h });
       bottom = Math.max(bottom, yy + h);
     });
-    col.style.minHeight = '';
     if (wide) {
-      Object.assign(wall.style, { left: cr.width + 48 + 'px', top: document.getElementById('since').offsetTop + 4 + 'px', width: A + 'px', height: bottom + 'px', marginTop: '' });
-      const need = parseFloat(wall.style.top) + bottom + 70;
-      if (need > col.offsetHeight) col.style.minHeight = need + 'px';
+      const wt = Math.max(F + 28, (vh - bottom) / 2);
+      Object.assign(wall.style, { left: cr.width + 44 + 'px', top: wt + 'px', width: A + 'px', height: bottom + 'px', marginTop: '' });
     } else {
       Object.assign(wall.style, { left: '', top: '', width: '', height: bottom + 30 + 'px', marginTop: '44px' });
     }
@@ -270,9 +303,18 @@ a:hover{text-decoration-thickness:1.6px}
     f.el.style.transform = `translate(${nx - cx}px,${ny - cy}px) scale(${S}) rotate(0deg)`;
     f.el.classList.add('big');
     f.ready.then(() => print(f, f.big, b.w, b.h, S));
-    note.firstChild.textContent = f.cap;
-    note.style.left = nx - W / 2 - mr.left + 'px';
-    note.style.top = ny - H / 2 - mr.top - note.offsetHeight - 2 + 'px';
+    // the note goes above the photo, on the side away from the text, so it
+    // never lands on a line of the list
+    note.querySelector('.h').textContent = note.querySelector('.t').textContent = f.cap;
+    note.style.left = '0px';  // measure it with room to spare, not squeezed against an edge
+    const nw = note.offsetWidth, nh = note.offsetHeight;
+    const tr = col.querySelector('ul').getBoundingClientRect();
+    const L = nx - W / 2, R = nx + W / 2, T = ny - H / 2, B = ny + H / 2;
+    const spots = [[R - nw, T - nh + 4], [L, T - nh + 4], [R - nw, B + 6], [L, B + 6]];
+    const clear = ([x, y]) => y > F && y + nh < innerHeight - F && (x > tr.right + 8 || x + nw < tr.left - 8 || y + nh < tr.top - 4 || y > tr.bottom + 4);
+    const [x, y] = spots.find(clear) || spots[0];
+    note.style.left = x - mr.left + 'px';
+    note.style.top = y - mr.top + 'px';
     note.classList.add('on');
   }
   function unzoom() {
@@ -282,10 +324,16 @@ a:hover{text-decoration-thickness:1.6px}
     note.classList.remove('on');
     zoomed = null;
   }
+  // a click puts an enlarged photo back; it stays small until the mouse leaves
+  // it, so the next photo is easy to reach
+  let dismissed = null;
   for (const f of figs) {
-    f.el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && zoom(f));
-    f.el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && unzoom());
-    f.el.addEventListener('click', (e) => { if (e.pointerType !== 'mouse') zoomed === f ? unzoom() : zoom(f); });
+    f.el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && dismissed !== f && zoom(f));
+    f.el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; if (dismissed === f) dismissed = null; if (zoomed === f) unzoom(); });
+    f.el.addEventListener('click', (e) => {
+      if (zoomed === f) { unzoom(); if (e.pointerType === 'mouse') dismissed = f; }
+      else if (e.pointerType !== 'mouse') zoom(f);
+    });
   }
   addEventListener('keydown', (e) => e.key === 'Escape' && unzoom());
   addEventListener('scroll', () => zoomed && innerWidth < 980 && unzoom(), { passive: true });
