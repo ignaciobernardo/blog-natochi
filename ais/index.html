@@ -18,231 +18,261 @@
 <link rel="preload" href="/tree/fonts/LibreFranklin-v20.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = 'js';</script>
 <style>
-/* same print as the natochi.cv home (natochi-city v20): one silver ink on
-   carbon paper, Libre Franklin 500 in lowercase, black frame around the sheet.
-   Photos are taped on like the home's "me": a halftone in the same ink,
-   tilted; the mouse enlarges and straightens one and shows its note. */
+/* natochi.cv/ais: the natochi.cv home (natochi-city v20) with one branch open.
+   The tree is cut from a render of the home with "me" open (tools in
+   ~/projects/natochi-ais), the text sits beside its label, and the photos are a
+   taped collage like the home's "me": halftone in the same silver ink, tape
+   printed with the photo, the mouse enlarges and straightens one. */
 @font-face{font-family:"Libre Franklin";src:url(/tree/fonts/LibreFranklin-v20.woff2) format("woff2");font-weight:500 700;font-display:swap}
-:root{--paper:#2a282c;--ink:#b8bbc3;--frame:#121113;--bevel:#1c1b1e;--F:16px;color-scheme:dark}
+:root{--paper:#2a282c;--ink:#b8bbc3;--frame:#121113;--bevel:#1c1b1e;--F:16px;
+  --th:clamp(560px,calc(100svh - 2 * var(--F)),860px);--tw:calc(var(--th) * .4608);--tx:calc(var(--F) - var(--tw) * .2);
+  color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper)}
 body{min-height:100svh;background:var(--paper);color:var(--ink);font:500 15px/1.6 "Libre Franklin","Helvetica Neue",Arial,sans-serif;text-transform:lowercase;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--ink);color:var(--paper)}
 
-/* paper grain, fixed to the sheet */
 .grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.5;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .55 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-/* the frame: black border with a lighter lip and its shadow on the paper */
 .frame{position:fixed;inset:0;pointer-events:none;z-index:3;border:var(--F) solid var(--frame)}
 .frame::before{content:"";position:absolute;inset:-2px;border:1px solid var(--bevel)}
 .frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 9px rgba(0,0,0,.42)}
 
-/* main spans the whole sheet so the ink pores also cover the photos in the margins */
-main{position:relative;z-index:1;padding:clamp(72px,18svh,180px) 0 clamp(72px,14svh,140px);
-  /* ink grain: one-pixel pores where the ink didn't take */
+main{position:relative;z-index:1;min-height:100svh;
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 .6 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 .6 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
   -webkit-mask-size:120px;mask-size:120px}
-.col{position:relative;z-index:1;width:min(560px,calc(100% - 2 * var(--F) - 40px));margin:0 auto}
 
-h1{font-size:inherit;font-weight:700;line-height:inherit;margin-bottom:1em}
-.since{font-weight:500}
+/* the tree stays put on the left, standing on the bottom of the sheet; its
+   label is the page title */
+.tree{position:fixed;left:var(--tx);bottom:calc(var(--F) - 2px);width:var(--tw);height:var(--th);background:url(tree.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.tree h1{position:absolute;left:76.8%;top:51%;transform:translateY(-50%);font-size:15px;font-weight:700;white-space:nowrap;line-height:1}
+
+.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 104px);width:min(440px,calc(100vw - var(--tx) - var(--tw) * .768 - 104px - var(--F) - 24px));
+  padding:max(56px,calc(100svh - var(--F) - var(--th) * .49 - 208px)) 0 90px}
+.col>p{margin-bottom:.55em}
 ul{list-style:none}
 li{position:relative;padding-left:1.1em}
-li+li{margin-top:.55em}
+li+li{margin-top:.3em}
 li::before{content:"·";position:absolute;left:.25em}
-.end{margin-top:2.2em}
+.end{margin-top:2.6em}
 
 a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em}
 a:hover{text-decoration-thickness:1.6px}
-
-/* the home's hand mark: a marker stroke that tapers at the ends and dips a little */
 .mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2C8 2.6 14 2 30 2.4 46 2.8 60 1.6 76 1.8 88 1.9 95 1.5 100 1.9 96 3.6 88 4.4 74 4.3 58 4.1 44 4.9 28 4.6 14 4.4 6 4.1 0 3.2Z' fill='%23b8bbc3'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 5px;padding-bottom:3px}
 
-/* photos. Without JS (or on a narrow screen) they sit under their line. */
-.phs{display:flex;flex-wrap:wrap;gap:16px 14px;margin:14px 0 10px}
-.ph{position:relative;flex:0 0 calc(50% - 7px);transform:rotate(var(--r,0deg))}
-.ph canvas.hs,.ph .hb{background:var(--paper)}
-.ph.solo{flex-basis:66%}
-.ph img{display:block;width:100%;height:auto;filter:grayscale(1)}
-.ph figcaption{margin-top:7px;font-size:12.5px;line-height:1.35}
-.js .ph img{position:absolute;inset:0;height:100%;opacity:0;pointer-events:none}
-.ph canvas{display:block;width:100%;height:auto}
-.ph .hb{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .12s}
-/* tape: a translucent strip with torn ends */
-.tape{position:absolute;z-index:2;width:58px;height:17px;background:rgba(184,187,195,.3);pointer-events:none;
-  clip-path:polygon(3% 0,97% 5%,100% 24%,96% 47%,100% 72%,97% 100%,4% 95%,0 75%,4% 51%,0 25%)}
-.tape.tl{left:-17px;top:-4px;transform:rotate(-36deg)}
-.tape.tr{right:-17px;top:-4px;transform:rotate(36deg)}
-.tape.tc{left:50%;top:-9px;transform:translateX(-50%) rotate(-3deg)}
-.tape.br{right:-15px;bottom:-3px;transform:rotate(-34deg)}
-
-/* wide screens: the photos go to the margins, beside their line */
-.wall{position:absolute;inset:0;pointer-events:none}
-.wide .wall .ph{position:absolute;pointer-events:auto;cursor:zoom-in;transition:transform .42s cubic-bezier(.2,.85,.25,1);transform:rotate(var(--r,0deg));transform-origin:50% 50%}
-.wide .wall .ph figcaption{display:none}
-.wide .wall .ph.big{z-index:5;cursor:zoom-out}
-.wide .wall .ph.big .hb{opacity:1}
-.note{position:absolute;z-index:6;max-width:360px;padding:2px 8px 0 0;background:var(--paper);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .18s}
-.note.on{opacity:1;transition-delay:.18s}
+/* the collage. Without JS the photos are a plain grid after the text. */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.wall figure{position:relative}
+.wall img{display:block;width:100%;height:auto;filter:grayscale(1)}
+.wall figcaption{font-size:12.5px;margin-top:4px}
+.js .wall{display:block;position:relative;margin:0}
+.js .wall figure{position:absolute;cursor:zoom-in;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.2,.85,.25,1)}
+.js .wall img,.js .wall figcaption{display:none}
+.js .wall canvas{display:block;width:100%;height:100%}
+.js .wall .hb{position:absolute;inset:0;opacity:0;transition:opacity .12s}
+.js .wall figure.big{z-index:20 !important;cursor:zoom-out}
+.js .wall figure.big .hb{opacity:1}
+.wide .wall{position:absolute}
+.note{position:absolute;z-index:21;max-width:320px;padding:2px 8px 0 0;background:var(--paper);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .18s}
+.note.on{opacity:1;transition-delay:.2s}
 .note svg{display:block;margin:2px 0 0 18px}
 
-@media (max-width:700px){:root{--F:9px}body{font-size:14px}.col{width:calc(100% - 2 * var(--F) - 36px)}.ph.solo{flex-basis:80%}}
+/* narrow screens: the tree scrolls with the page, then the text, then the collage */
+@media (max-width:979px){
+  :root{--F:9px;--th:380px;--tx:calc(var(--F) - var(--tw) * .3)}
+  body{font-size:14px}
+  .tree{position:absolute;top:calc(var(--F) + 8px);bottom:auto}
+  .col{margin:0 auto;width:calc(100% - 2 * var(--F) - 36px);padding:calc(var(--th) + var(--F) + 20px) 0 70px}
+}
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="frame" aria-hidden="true"></div>
 <main>
+  <div class="tree"><h1>ai safety.</h1></div>
   <div class="col">
-  <h1>ai safety. <span class="since" id="since">(120 days in)</span></h1>
-  <ul>
-    <li><p>completed my first <a href="https://bluedot.org/" target="_blank" rel="noopener">bluedot</a> course on aug 1.</p></li>
-    <li><p>got into <a href="https://genstream.org/" target="_blank" rel="noopener">gen stream</a> (<span class="mark">~3% acceptance rate</span>) and helped plan its next cohort.</p>
-      <div class="phs"><figure class="ph"><img src="img/genstream.jpg" width="1000" height="750" alt="the gen stream cohort"><figcaption>the gen stream cohort</figcaption></figure></div></li>
-    <li><p>started contracting with <a href="https://kairos-project.org/" target="_blank" rel="noopener">kairos</a> and <a href="https://m3fellowship.com/" target="_blank" rel="noopener">m3 fellowship</a> (also got interest from <a href="https://www.quorumai.org/" target="_blank" rel="noopener">quorum</a>, salvo research &amp; leaf).</p>
-      <div class="phs"><figure class="ph"><img src="img/agus-cowork.jpg" width="1000" height="667" alt="coworking with agus while contracting for kairos"><figcaption>coworking with agus while contracting for kairos</figcaption></figure></div></li>
-    <li><p>ran a version of bluedot's agi strategy course in my apartment, and created a <a href="https://natochi.cv/rfe/">request for events</a> so people in the community can run events there.</p>
-      <div class="phs"><figure class="ph"><img src="img/course-rooftop.jpg" width="1000" height="667" alt="running the course"><figcaption>running the course</figcaption></figure><figure class="ph"><img src="img/course-group.jpg" width="1000" height="667" alt="the people who came"><figcaption>the people who came</figcaption></figure></div></li>
-    <li><p>ran a ~100-person <a href="https://agi.platan.us/" target="_blank" rel="noopener">ai safety debate</a> in chile (we got <span class="mark">200 applicants</span>!).</p>
-      <div class="phs"><figure class="ph"><img src="img/debate-panel.jpg" width="1000" height="667" alt="superintelligence debate" loading="lazy"><figcaption>superintelligence debate</figcaption></figure><figure class="ph"><img src="img/debate-audience.jpg" width="1000" height="667" alt="the audience voted live every round" loading="lazy"><figcaption>the audience voted live every round</figcaption></figure></div></li>
-    <li><p>ran <a href="https://forum.platan.us/" target="_blank" rel="noopener">another event</a> with agustín as a speaker (~100 people).</p>
-      <div class="phs"><figure class="ph"><img src="img/forum-talk.jpg" width="1000" height="667" alt="agustín at platanus forum '26" loading="lazy"><figcaption>agustín at platanus forum '26</figcaption></figure><figure class="ph"><img src="img/forum-audience.jpg" width="1000" height="667" alt="100 founders listening" loading="lazy"><figcaption>100 founders listening</figcaption></figure></div></li>
-    <li><p>co-worked and met people at <a href="https://www.safeai.org.uk/" target="_blank" rel="noopener">lisa</a> and <a href="https://constellation.org/" target="_blank" rel="noopener">constellation</a>, in london and sf!</p>
-      <div class="phs"><figure class="ph"><img src="img/london.jpg" width="1000" height="667" alt="random pic in london" loading="lazy"><figcaption>random pic in london</figcaption></figure><figure class="ph"><img src="img/sf.jpg" width="1000" height="667" alt="in sf" loading="lazy"><figcaption>in sf</figcaption></figure></div></li>
-    <li><p>led 5 hackathons this year in 8 different countries, with tracks focused on ai safety and def/acc: around 3k applicants and 860 participants in total, and an <span class="mark">85 nps</span>. sponsored by kairos and bluedot.</p>
-      <div class="phs"><figure class="ph"><img src="img/hack-audience.jpg" width="1000" height="667" alt="platanus hack 26, santiago" loading="lazy"><figcaption>platanus hack 26, santiago</figcaption></figure><figure class="ph"><img src="img/hack-kairos.jpg" width="1000" height="667" alt="presenting the cool sponsors" loading="lazy"><figcaption>presenting the cool sponsors</figcaption></figure></div></li>
-    <li><p>got a rapid grant from bluedot to do 45 <span style="white-space:nowrap">one-on-one</span> calls routing people in chile into ai safety.</p></li>
-    <li><p>organizing <a href="https://natochi.cv/thelastboringevent/">the last boring event</a> right now: a 6–10 speaker event, hopefully for 200–300 people from every area: research, government, journalism and more.</p></li>
-  </ul>
-  <p class="end">find me on <a href="https://x.com/natochi_" target="_blank" rel="noopener">x</a> and <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">linkedin</a>.</p>
+    <p id="since">120 days in.</p>
+    <ul>
+      <li>completed my first <a href="https://bluedot.org/" target="_blank" rel="noopener">bluedot</a> course on aug 1.</li>
+      <li>got into <a href="https://genstream.org/" target="_blank" rel="noopener">gen stream</a> (<span class="mark">~3% acceptance rate</span>) and helped plan its next cohort.</li>
+      <li>started contracting with <a href="https://kairos-project.org/" target="_blank" rel="noopener">kairos</a> and <a href="https://m3fellowship.com/" target="_blank" rel="noopener">m3 fellowship</a> (also got interest from <a href="https://www.quorumai.org/" target="_blank" rel="noopener">quorum</a>, salvo research &amp; leaf).</li>
+      <li>ran a version of bluedot's agi strategy course in my apartment, and created a <a href="https://natochi.cv/rfe/">request for events</a> so people in the community can run events there.</li>
+      <li>ran a ~100-person <a href="https://agi.platan.us/" target="_blank" rel="noopener">ai safety debate</a> in chile (we got <span class="mark">200 applicants</span>!).</li>
+      <li>ran <a href="https://forum.platan.us/" target="_blank" rel="noopener">another event</a> with agustín as a speaker (~100 people).</li>
+      <li>co-worked and met people at <a href="https://www.safeai.org.uk/" target="_blank" rel="noopener">lisa</a> and <a href="https://constellation.org/" target="_blank" rel="noopener">constellation</a>, in london and sf!</li>
+      <li>led 5 hackathons this year in 8 different countries, with tracks focused on ai safety and def/acc: around 3k applicants and 860 participants in total, and an <span class="mark">85 nps</span>. sponsored by kairos and bluedot.</li>
+      <li>got a rapid grant from bluedot to do 45 <span style="white-space:nowrap">one-on-one</span> calls routing people in chile into ai safety.</li>
+      <li>organizing <a href="https://natochi.cv/thelastboringevent/">the last boring event</a> right now: a 6–10 speaker event, hopefully for 200–300 people from every area: research, government, journalism and more.</li>
+    </ul>
+    <p class="end">find me on <a href="https://x.com/natochi_" target="_blank" rel="noopener">x</a> and <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">linkedin</a>.</p>
+    <div class="wall">
+      <figure><img src="img/genstream.jpg" width="1000" height="750" alt=""><figcaption>the gen stream cohort</figcaption></figure>
+      <figure><img src="img/agus-cowork.jpg" width="1000" height="667" alt=""><figcaption>coworking with agus while contracting for kairos</figcaption></figure>
+      <figure><img src="img/course-rooftop.jpg" width="1000" height="667" alt=""><figcaption>running the course</figcaption></figure>
+      <figure><img src="img/course-group.jpg" width="1000" height="667" alt=""><figcaption>the people who came</figcaption></figure>
+      <figure><img src="img/debate-panel.jpg" width="1000" height="667" alt=""><figcaption>superintelligence debate</figcaption></figure>
+      <figure><img src="img/debate-audience.jpg" width="1000" height="667" alt=""><figcaption>the audience voted live every round</figcaption></figure>
+      <figure><img src="img/forum-talk.jpg" width="1000" height="667" alt=""><figcaption>agustín at platanus forum '26</figcaption></figure>
+      <figure><img src="img/forum-audience.jpg" width="1000" height="667" alt=""><figcaption>100 founders listening</figcaption></figure>
+      <figure><img src="img/london.jpg" width="1000" height="667" alt=""><figcaption>random pic in london</figcaption></figure>
+      <figure><img src="img/sf.jpg" width="1000" height="667" alt=""><figcaption>in sf</figcaption></figure>
+      <figure><img src="img/hack-audience.jpg" width="1000" height="667" alt=""><figcaption>platanus hack 26, santiago</figcaption></figure>
+      <figure><img src="img/hack-kairos.jpg" width="1000" height="667" alt=""><figcaption>presenting the cool sponsors</figcaption></figure>
+    </div>
   </div>
-  <div class="wall"></div>
   <p class="note" aria-hidden="true"><span></span><svg width="40" height="26" viewBox="0 0 40 26" fill="none" stroke="#b8bbc3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></svg></p>
 </main>
 <script>
 (() => {
-  const INK = [184, 187, 195];
-  const DOT = 3; // halftone period in screen px, like the home's print
+  const INK = [184, 187, 195], PAPER = [42, 40, 44];
+  const DOT = 3;   // halftone period in screen px, like the home's print
+  const PAD = 22;  // room around a photo for its tape
   const main = document.querySelector('main'), col = document.querySelector('.col');
   const wall = document.querySelector('.wall'), note = document.querySelector('.note');
   const rnd = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
-  const TAPES = [['tl', 'tr'], ['tc'], ['tl', 'br'], ['tr'], ['tc', 'br']];
+  // tape like the home's: one strip across the top, or across one or two corners
+  const TAPES = [['tc'], ['tl', 'tr'], ['tl'], ['tc'], ['tr'], ['tl', 'br'], ['tc'], ['tr'], ['tl', 'tr'], ['tc'], ['tl'], ['tr', 'bl']];
 
-  const figs = [...document.querySelectorAll('.ph')].map((el, i) => {
+  // days since aug 1, 2026 (finished the first bluedot course), by local calendar day
+  const now = new Date();
+  document.getElementById('since').textContent = `${Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2026, 7, 1)) / 864e5)} days in.`;
+
+  const figs = [...wall.querySelectorAll('figure')].map((el, i) => {
     const img = el.querySelector('img');
-    const f = { el, img, i, home: el.parentElement, li: el.closest('li'), ar: +img.getAttribute('width') / +img.getAttribute('height'), cap: el.querySelector('figcaption').textContent };
-    f.r = (rnd(i, 1) < 0.5 ? -1 : 1) * (1.5 + rnd(i, 2) * 3);
+    const f = { el, img, i, ar: +img.getAttribute('width') / +img.getAttribute('height'), cap: el.querySelector('figcaption').textContent, tapes: TAPES[i % TAPES.length] };
+    f.r = (rnd(i, 1) < 0.5 ? -1 : 1) * (0.8 + rnd(i, 2) * 3.4);
     el.style.setProperty('--r', f.r.toFixed(2) + 'deg');
     f.small = document.createElement('canvas');
-    f.small.className = 'hs';
-    f.small.style.aspectRatio = f.ar;
     f.big = document.createElement('canvas');
     f.big.className = 'hb';
-    el.prepend(f.small, f.big);
-    for (const t of TAPES[i % TAPES.length]) { const s = document.createElement('span'); s.className = 'tape ' + t; el.append(s); }
+    el.append(f.small, f.big);
     f.ready = img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok) => { img.onload = ok; img.onerror = ok; });
     return f;
   });
-  for (const ph of document.querySelectorAll('.phs')) if (ph.children.length === 1) ph.firstElementChild.classList.add('solo');
 
-  // one silver dot per screen cell: light parts of the photo get big dots
-  function halftone(f, cv, W, H) {
-    W = Math.max(1, Math.round(W)); H = Math.max(1, Math.round(H));
+  // a torn strip of tape, centered on (cx, cy), in css px of the canvas
+  function tapePath(c, cx, cy, len, th, ang, seed) {
+    c.save(); c.translate(cx, cy); c.rotate(ang); c.beginPath();
+    const hl = len / 2, ht = th / 2;
+    c.moveTo(-hl + rnd(seed, 1) * 1.5, -ht);
+    c.lineTo(hl - rnd(seed, 2) * 1.5, -ht);
+    c.lineTo(hl + (rnd(seed, 11) - 0.5) * 2, 0);
+    c.lineTo(hl - rnd(seed, 3) * 1.5, ht);
+    c.lineTo(-hl + rnd(seed, 4) * 1.5, ht);
+    c.lineTo(-hl + (rnd(seed, 12) - 0.5) * 2, 0);
+    c.closePath(); c.fill(); c.restore();
+  }
+
+  // photo + tape printed together: one silver dot per screen cell, light parts
+  // get big dots; the photo hides what is under it, the tape lets it show
+  function print(f, cv, w, h, scale) {
+    const dpr = devicePixelRatio, k = dpr * scale;
+    const W = Math.round((w + PAD * 2) * k), H = Math.round((h + PAD * 2) * k);
     if (cv.width === W && cv.height === H && cv.done) return;
     cv.width = W; cv.height = H; cv.done = true;
     const c = cv.getContext('2d', { willReadFrequently: true });
-    c.drawImage(f.img, 0, 0, W, H);
-    const d = c.getImageData(0, 0, W, H), p = d.data;
-    const P = DOT * devicePixelRatio, ca = Math.cos(Math.PI / 4) / P * 2 * Math.PI, sa = Math.sin(Math.PI / 4) / P * 2 * Math.PI;
+    c.drawImage(f.img, PAD * k, PAD * k, w * k, h * k);
+    const photo = c.getImageData(0, 0, W, H).data;
+    c.clearRect(0, 0, W, H);
+    c.setTransform(k, 0, 0, k, 0, 0);
+    c.fillStyle = '#fff';
+    const L = 42, T = 12;
+    for (const [j, t] of f.tapes.entries()) {
+      const s = f.i * 7 + j;
+      const a = (rnd(s, 4) - 0.5) * 0.14;
+      if (t === 'tc') tapePath(c, PAD + w / 2 + (rnd(s, 5) - 0.5) * w * 0.25, PAD + 1, L + 4, T, a, s);
+      if (t === 'tl') tapePath(c, PAD + 4, PAD + 4, L, T, -0.76 + a, s);
+      if (t === 'tr') tapePath(c, PAD + w - 4, PAD + 4, L, T, 0.76 + a, s);
+      if (t === 'br') tapePath(c, PAD + w - 4, PAD + h - 4, L, T, -0.76 + a, s);
+      if (t === 'bl') tapePath(c, PAD + 4, PAD + h - 4, L, T, 0.76 + a, s);
+    }
+    const tape = c.getImageData(0, 0, W, H).data;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    const out = c.createImageData(W, H), p = out.data;
+    const P = DOT * dpr, q = (2 * Math.PI) / P, ca = Math.cos(Math.PI / 4) * q, sa = Math.sin(Math.PI / 4) * q;
+    const x0 = PAD * k, y0 = PAD * k, x1 = (PAD + w) * k, y1 = (PAD + h) * k;
     let seed = 1 + f.i * 7919;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const k = (y * W + x) * 4;
-      const L = Math.pow(p[k] / 255, 1.6) * 0.96;
+      const o = (y * W + x) * 4;
+      const inPhoto = x >= x0 && x < x1 && y >= y0 && y < y1;
+      const ta = tape[o + 3] / 255;
+      if (!inPhoto && ta < 0.01) continue;
       seed = (seed * 1664525 + 1013904223) >>> 0;
-      const s = 0.5 - (Math.cos(x * ca - y * sa) + Math.cos(x * sa + y * ca)) * 0.25 + (seed / 4294967296 - 0.5) * 0.2;
-      const a = Math.min(1, Math.max(0, (L - s) * 5 + 0.5));
-      p[k] = INK[0]; p[k + 1] = INK[1]; p[k + 2] = INK[2]; p[k + 3] = a * 255;
+      const r1 = seed / 4294967296;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const sand = ((seed / 4294967296) < 0.64 ? 0.9 : 0.08) * ta;  // the tape's ink
+      let a = 0;
+      if (inPhoto) {
+        const lum = Math.pow(photo[o] / 255, 1.45);
+        const s = 0.5 - (Math.cos(x * ca - y * sa) + Math.cos(x * sa + y * ca)) * 0.25 + (r1 - 0.5) * 0.22;
+        a = Math.min(1, Math.max(0, (lum - s) * 5 + 0.5));
+        a = a * (1 - ta * 0.8) + sand;
+        a = Math.min(1, a);
+        p[o] = PAPER[0] + (INK[0] - PAPER[0]) * a; p[o + 1] = PAPER[1] + (INK[1] - PAPER[1]) * a; p[o + 2] = PAPER[2] + (INK[2] - PAPER[2]) * a; p[o + 3] = 255;
+      } else {
+        p[o] = INK[0]; p[o + 1] = INK[1]; p[o + 2] = INK[2]; p[o + 3] = sand * 255;
+      }
     }
-    c.putImageData(d, 0, 0);
+    c.putImageData(out, 0, 0);
   }
-  const drawSmall = (f) => f.ready.then(() => { const w = f.el.clientWidth; if (w) halftone(f, f.small, w * devicePixelRatio, w / f.ar * devicePixelRatio); });
 
-  let wide = false, boxes = new Map();
-  // Wide screens: each line's photos go to one margin, alternating sides, a
-  // pair overlapping like the home's collage. Every line with photos gets the
-  // same minimum height, the smallest one where no photo runs into the next
-  // photos on its side, so the list keeps an even rhythm.
+  // the collage: an irregular grid, every photo nudged and tilted a little and
+  // overlapping its neighbours, like the home's "me"
+  const boxes = new Map();
   function layout() {
     unzoom();
-    const F = innerWidth < 700 ? 9 : 16;
+    const F = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--F')) || 16;
     const cr = col.getBoundingClientRect();
-    const gutter = cr.left - F;
-    const w = Math.round(Math.min(210, gutter - 48 - 30 - 14));
-    wide = w >= 150;
+    const room = innerWidth - F - 28 - (cr.right + 48);
+    const wide = innerWidth >= 980 && room >= 260;
     document.body.classList.toggle('wide', wide);
-    for (const f of figs) {
-      if (wide && f.el.parentElement !== wall) wall.append(f.el);
-      if (!wide && f.el.parentElement !== f.home) f.home.append(f.el);
+    const A = wide ? room : cr.width;
+    const n = wide ? Math.max(2, Math.min(4, Math.floor(A / 170))) : 2;
+    const cw = A / n, w = Math.min(wide ? 168 : 999, cw * 0.9);
+    let y = 0, rowH = 0, bottom = 0;
+    figs.forEach((f, i) => {
+      const c = i % n;
+      if (c === 0 && i) { y += rowH * 0.92 + 10; rowH = 0; }
+      const h = w / f.ar;
+      const x = c * cw + (cw - w) / 2 + (rnd(i, 6) - 0.5) * (cw - w + 16);
+      const yy = y + (rnd(i, 7) - 0.5) * 18 + (c % 2 ? h * 0.3 : 0);
+      rowH = Math.max(rowH, h);
+      Object.assign(f.el.style, { left: x - PAD + 'px', top: yy - PAD + 'px', width: w + PAD * 2 + 'px', height: h + PAD * 2 + 'px', zIndex: 1 + Math.floor(rnd(i, 8) * 9) });
+      boxes.set(f, { x, y: yy, w, h });
+      bottom = Math.max(bottom, yy + h);
+    });
+    col.style.minHeight = '';
+    if (wide) {
+      Object.assign(wall.style, { left: cr.width + 48 + 'px', top: document.getElementById('since').offsetTop + 4 + 'px', width: A + 'px', height: bottom + 'px', marginTop: '' });
+      const need = parseFloat(wall.style.top) + bottom + 70;
+      if (need > col.offsetHeight) col.style.minHeight = need + 'px';
+    } else {
+      Object.assign(wall.style, { left: '', top: '', width: '', height: bottom + 30 + 'px', marginTop: '44px' });
     }
-    const groups = [...col.querySelectorAll('li')].map((li) => figs.filter((f) => f.li === li)).filter((g) => g.length);
-    for (const g of groups) g[0].li.style.minHeight = '';
-    main.style.minHeight = '';
-    if (!wide) { figs.forEach(drawSmall); return; }
-    const mr = main.getBoundingClientRect();
-    const place = (M) => {
-      for (const g of groups) g[0].li.style.minHeight = M + 'px';
-      const cur = { L: -1e9, R: -1e9 }, out = [];
-      let side = 'R', ok = true, bottom = 0;
-      for (const g of groups) {
-        const s = side; side = s === 'R' ? 'L' : 'R';
-        const top = g[0].li.getBoundingClientRect().top - mr.top - 6;
-        if (top < cur[s] + 22) ok = false;
-        const x0 = s === 'R' ? cr.right - mr.left + 48 : cr.left - mr.left - 48 - w;
-        let y = top;
-        g.forEach((f, j) => {
-          const h = w / f.ar;
-          if (j) y += (w / g[j - 1].ar) * 0.5;
-          const x = x0 + (s === 'R' ? 1 : -1) * (j ? 30 : 0) + (rnd(f.i, 3) - 0.5) * 12;
-          out.push([f, { x, y, w, h }]);
-          cur[s] = y + h;
-        });
-        bottom = Math.max(bottom, cur[s]);
-      }
-      return { ok, out, bottom };
-    };
-    let lo = 0, hi = 360;
-    if (place(0).ok) hi = 0;
-    else while (hi - lo > 2) { const m = (lo + hi) >> 1; if (place(m).ok) hi = m; else lo = m; }
-    const r = place(hi);
-    for (const [f, b] of r.out) {
-      Object.assign(f.el.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px' });
-      boxes.set(f, b);
-    }
-    const end = col.getBoundingClientRect().bottom - mr.top;
-    if (r.bottom + 60 > end) main.style.minHeight = main.offsetHeight + (r.bottom + 60 - end) + 'px';
-    figs.forEach(drawSmall);
+    for (const f of figs) f.ready.then(() => { const b = boxes.get(f); print(f, f.small, b.w, b.h, 1); });
   }
 
-  // the mouse enlarges and straightens a photo and shows its note above it
+  // the mouse (or a tap) enlarges and straightens a photo and shows its note
   let zoomed = null;
   function zoom(f) {
-    if (!wide || zoomed === f) return;
+    if (zoomed === f) return;
     unzoom();
     zoomed = f;
-    const b = boxes.get(f), mr = main.getBoundingClientRect(), F = 16;
-    const S = Math.max(1.4, Math.min(540 / b.w, (innerHeight - 2 * F - 140) / b.h, innerWidth * 0.5 / b.w));
+    const b = boxes.get(f), wr = wall.getBoundingClientRect(), mr = main.getBoundingClientRect();
+    const F = 16, maxW = Math.min(560, innerWidth - 2 * F - 32);
+    const S = Math.max(1.3, Math.min(maxW / b.w, (innerHeight - 2 * F - 150) / b.h));
     const W = b.w * S, H = b.h * S;
-    const cx = mr.left + b.x + b.w / 2, cy = mr.top + b.y + b.h / 2;
-    const nx = Math.min(Math.max(cx, F + 24 + W / 2), innerWidth - F - 24 - W / 2);
-    const ny = Math.min(Math.max(cy, F + 90 + H / 2), innerHeight - F - 24 - H / 2);
+    const cx = wr.left + b.x + b.w / 2, cy = wr.top + b.y + b.h / 2;
+    const nx = Math.min(Math.max(cx, F + 16 + W / 2), innerWidth - F - 16 - W / 2);
+    const ny = Math.min(Math.max(cy, F + 90 + H / 2), innerHeight - F - 20 - H / 2);
     f.el.style.transform = `translate(${nx - cx}px,${ny - cy}px) scale(${S}) rotate(0deg)`;
     f.el.classList.add('big');
-    f.ready.then(() => halftone(f, f.big, b.w * S * devicePixelRatio, b.h * S * devicePixelRatio));
+    f.ready.then(() => print(f, f.big, b.w, b.h, S));
     note.firstChild.textContent = f.cap;
     note.style.left = nx - W / 2 - mr.left + 'px';
-    note.style.top = ny - H / 2 - mr.top - note.offsetHeight - 4 + 'px';
+    note.style.top = ny - H / 2 - mr.top - note.offsetHeight - 2 + 'px';
     note.classList.add('on');
   }
   function unzoom() {
@@ -255,14 +285,13 @@ a:hover{text-decoration-thickness:1.6px}
   for (const f of figs) {
     f.el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && zoom(f));
     f.el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && unzoom());
+    f.el.addEventListener('click', (e) => { if (e.pointerType !== 'mouse') zoomed === f ? unzoom() : zoom(f); });
   }
   addEventListener('keydown', (e) => e.key === 'Escape' && unzoom());
+  addEventListener('scroll', () => zoomed && innerWidth < 980 && unzoom(), { passive: true });
 
   let t;
   addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 120); });
-  // days since aug 1, 2026 (finished the first bluedot course), by local calendar day
-  const since = document.getElementById('since'), d0 = new Date(2026, 7, 1), now = new Date();
-  since.textContent = `(${Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - d0) / 864e5)} days in)`;
   layout();
   document.fonts && document.fonts.ready.then(layout);
 })();
