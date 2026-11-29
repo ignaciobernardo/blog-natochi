@@ -45,14 +45,28 @@ main{position:relative;z-index:1;min-height:100svh;
 
 /* the tree stays put on the left, standing on the bottom of the sheet; its
    label is the page title */
-.tree{position:fixed;left:var(--tx);bottom:calc(var(--F) - 2px);width:var(--tw);height:var(--th);background:url(tree.webp) 0 0/100% 100% no-repeat;pointer-events:none}
-.tree h1{position:absolute;left:76.8%;top:51%;transform:translateY(-50%);font-size:15px;font-weight:700;white-space:nowrap;line-height:1}
+.tree{position:fixed;z-index:2;left:var(--tx);bottom:calc(var(--F) - 2px);width:var(--tw);height:var(--th);background:url(tree.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.tree .lab{position:absolute;left:76.8%;transform:translateY(-50%);margin:0;font-size:15px;font-weight:500;white-space:nowrap;line-height:1}
+.tree .lab a{pointer-events:auto;text-decoration:none;display:inline-block;padding:12px 18px 12px 0}
+.tree .lab a:hover{text-decoration:underline 1px;text-underline-offset:.3em}
+.tree .lab.on{font-weight:700}
+.tree .lab.on a::after{content:"."}
+#lab-ais{top:51%}
+#lab-apps{top:57.85%}
+/* the applications list: numbered, one line of facts under each name */
+ol.apps{list-style:none;counter-reset:n}
+ol.apps li{counter-increment:n;padding-left:1.6em}
+ol.apps li::before{content:counter(n) ".";left:0}
+ol.apps li+li{margin-top:.5em}
+ol.apps span{display:block}
+.panel .next{margin:1.4em 0 .4em}
+.apps-open .wall{display:none !important}
 
 .col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 104px);width:min(460px,calc(100vw - var(--tx) - var(--tw) * .768 - 104px - var(--F) - 24px));
   padding:max(56px,calc(100svh - var(--F) - var(--th) * .49 - 208px)) 0 90px}
 .wide .col{padding-bottom:0}
 html.still,html.still body{height:100%;overflow:hidden}
-.col>p{margin-bottom:.55em}
+.panel>p{margin-bottom:.55em}
 ul{list-style:none}
 li{position:relative;padding-left:1.1em}
 li+li{margin-top:.3em}
@@ -97,8 +111,9 @@ a:hover{text-decoration-thickness:1.6px}
 <div class="grain" aria-hidden="true"></div>
 <div class="frame" aria-hidden="true"></div>
 <main>
-  <div class="tree"><h1>ai safety.</h1></div>
+  <div class="tree"><h1 class="lab on" id="lab-ais"><a href="#ai-safety">ai safety</a></h1><p class="lab" id="lab-apps"><a href="#applications">applications</a></p></div>
   <div class="col">
+    <div class="panel" id="ai-safety">
     <p id="since">120 days in (while having a full-time job).</p>
     <ul>
       <li>completed my first <a href="https://bluedot.org/" target="_blank" rel="noopener">bluedot</a> course on aug 1.</li>
@@ -113,6 +128,26 @@ a:hover{text-decoration-thickness:1.6px}
       <li>organizing <a href="https://natochi.cv/thelastboringevent/">the last boring event</a> right now: a 6–10 speaker event, hopefully for 200–300 people from every area: research, government, journalism and more.</li>
     </ul>
     <p class="end">find me on <a href="https://x.com/natochi_" target="_blank" rel="noopener">x</a> and <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">linkedin</a>.</p>
+    </div>
+    <div class="panel" id="applications" hidden>
+      <p>everything i've applied to in ai safety, oldest first.</p>
+      <ol class="apps">
+        <li>bluedot, agi strategy course<span>accepted · finished aug 1</span></li>
+        <li><a href="https://www.lateralworkshop.org/" target="_blank" rel="noopener">lateral workshop</a><span>applied aug 2026 · not accepted, aug 17</span></li>
+        <li><a href="https://genstream.org/" target="_blank" rel="noopener">gen stream</a><span>applied aug 2026 · accepted, aug 17 · london, aug 23–28</span></li>
+        <li>apart research, special projects manager and fellowships lead<span>not accepted, nov 24</span></li>
+        <li><a href="https://generatorresidency.org/" target="_blank" rel="noopener">generator residency</a><span>applied oct 2026 · not accepted, nov 26</span></li>
+        <li>bluedot, career transition grant<span>applied oct 2026 · waiting for an answer</span></li>
+        <li>bluedot, rapid grant<span>applied nov 11 · approved, nov 19</span></li>
+      </ol>
+      <p class="next">applying next:</p>
+      <ul>
+        <li>bluedot, <a href="https://bluedot.org/programs/deep-field" target="_blank" rel="noopener">deep field fellowship</a>.</li>
+        <li>bluedot, <a href="https://bluedot.org/programs/incubator-week" target="_blank" rel="noopener">incubator week</a>.</li>
+        <li>spar, <a href="https://www.sparai.org/projects/f26/recSm0PPC4T4ZUWHZ/" target="_blank" rel="noopener">generalist megastream</a>.</li>
+        <li>mats, <a href="https://www.matsprogram.org/tracks/founding-and-field-building" target="_blank" rel="noopener">founding &amp; field-building track</a>.</li>
+      </ul>
+    </div>
     <div class="wall">
       <figure><img src="img/genstream.jpg" width="1000" height="750" alt=""><figcaption>the gen stream cohort</figcaption></figure>
       <figure><img src="img/agus-cowork.jpg" width="1000" height="667" alt=""><figcaption>coworking with agus while contracting for kairos</figcaption></figure>
@@ -340,7 +375,18 @@ a:hover{text-decoration-thickness:1.6px}
 
   let t;
   addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 120); });
-  layout();
+  // the two labels on the tree open their own text, like the home's sections
+  function show() {
+    const apps = location.hash === '#applications';
+    document.getElementById('ai-safety').hidden = apps;
+    document.getElementById('applications').hidden = !apps;
+    document.getElementById('lab-ais').classList.toggle('on', !apps);
+    document.getElementById('lab-apps').classList.toggle('on', apps);
+    document.body.classList.toggle('apps-open', apps);
+    layout();
+  }
+  addEventListener('hashchange', show);
+  show();
   document.fonts && document.fonts.ready.then(layout);
 })();
 </script>
