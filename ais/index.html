@@ -60,6 +60,11 @@ ol.apps li::before{content:counter(n) ".";left:0}
 ol.apps li+li{margin-top:.5em}
 ol.apps span{display:block}
 .panel .next{margin:1.4em 0 .4em}
+/* outcomes in three inks, muted to sit with the silver: green yes, red no, yellow waiting */
+.apps i{font-style:normal}
+.apps .yes{color:#9ccf94}
+.apps .no{color:#e48b80}
+.apps .wait{color:#e6cc72}
 .apps-open .wall{display:none !important}
 
 .col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 104px);width:min(460px,calc(100vw - var(--tx) - var(--tw) * .768 - 104px - var(--F) - 24px));
@@ -132,13 +137,13 @@ a:hover{text-decoration-thickness:1.6px}
     <div class="panel" id="applications" hidden>
       <p>everything i've applied to in ai safety, oldest first.</p>
       <ol class="apps">
-        <li>bluedot, agi strategy course<span>accepted · finished aug 1</span></li>
-        <li><a href="https://www.lateralworkshop.org/" target="_blank" rel="noopener">lateral workshop</a><span>applied aug 2026 · not accepted, aug 17</span></li>
-        <li><a href="https://genstream.org/" target="_blank" rel="noopener">gen stream</a><span>applied aug 2026 · accepted, aug 17 · london, aug 23–28</span></li>
-        <li>apart research, special projects manager and fellowships lead<span>not accepted, nov 24</span></li>
-        <li><a href="https://generatorresidency.org/" target="_blank" rel="noopener">generator residency</a><span>applied oct 2026 · not accepted, nov 26</span></li>
-        <li>bluedot, career transition grant<span>applied oct 2026 · waiting for an answer</span></li>
-        <li>bluedot, rapid grant<span>applied nov 11 · approved, nov 19</span></li>
+        <li>bluedot, agi strategy course<span><i class="yes">accepted</i> · finished aug 1</span></li>
+        <li><a href="https://www.lateralworkshop.org/" target="_blank" rel="noopener">lateral workshop</a><span>applied aug 2026 · <i class="no">not accepted</i>, aug 17</span></li>
+        <li><a href="https://genstream.org/" target="_blank" rel="noopener">gen stream</a><span>applied aug 2026 · <i class="yes">accepted</i>, aug 17 · london, aug 23–28</span></li>
+        <li><a href="https://apartresearch.com/" target="_blank" rel="noopener">apart research</a>, special projects manager and fellowships lead<span><i class="no">not accepted</i>, nov 24</span></li>
+        <li><a href="https://generatorresidency.org/" target="_blank" rel="noopener">generator residency</a><span>applied oct 2026 · <i class="no">not accepted</i>, nov 26</span></li>
+        <li>bluedot, <a href="https://bluedot.org/grants/career-transition" target="_blank" rel="noopener">career transition grant</a><span>applied oct 2026 · <i class="wait">waiting for an answer</i></span></li>
+        <li>bluedot, <a href="https://bluedot.org/grants/rapid" target="_blank" rel="noopener">rapid grant</a><span>applied nov 11 · <i class="yes">approved</i>, nov 19</span></li>
       </ol>
       <p class="next">applying next:</p>
       <ul>
