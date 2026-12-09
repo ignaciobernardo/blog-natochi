@@ -9,10 +9,22 @@ MCP: `claude mcp add queplan -- queplan mcp`
 
 ## Para qué sirve
 
-En Chile la cotización de salud es el 7% de la renta imponible, topada en 87,8 UF,
+En Chile la cotización de salud es el 7% de la renta imponible, topada en 90 UF (2026),
 y es obligatoria. La pregunta útil no es cuánto cuesta un plan, sino cuánto se paga
 POR SOBRE ese 7%. `queplan cotizar` rankea los planes exactamente por eso: los que
 salen en $0 quedan cubiertos enteros por la cotización legal.
+
+Desde la Ley 21.674, al contratar no te pueden ofrecer un plan más barato que tu 7%.
+
+## En la web
+
+[natochi.cv/planes](https://natochi.cv/planes) es un chat: completas una frase con tu
+situación (edad, renta, cargas, necesidades, plan actual, seguro complementario,
+clínicas) y conversas con Claude, que usa el motor como herramienta. Junto al chat,
+una tabla ordena los planes de tu región por costo esperado sobre el 7%, match,
+año malo (P95) y seguridad, con un modelo bayesiano de uso (priors de la
+Superintendencia de Salud 2025) y 800 años simulados; cada plan tiene una ficha.
+El motor corre en el navegador sobre `planes/data.json`.
 
 ## Comandos
 
