@@ -3,39 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <title>OG — planes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plantilla de la imagen OG (1200×630). Se renderiza con Playwright:
-   abre /planes/og-template.html y captura el body. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --canvas: oklch(0.961 0.002 247.84);
+  --surface: #fff;
+  --inset: oklch(0.979 0.002 247.839);
+  --ink: oklch(0.247 0.006 258.361);
+  --ink-2: oklch(0.506 0.01 264.477);
+  --ink-3: oklch(0.695 0.009 264.505);
+  --line: oklch(0.93 0.004 264.542);
+  --accent: oklch(0.626 0.205 254.947);
+  --accent-ink: oklch(0.52 0.2 256);
+  --accent-tint: oklch(0.955 0.022 252.878);
+  --accent-band: oklch(0.86 0.07 254);
+  --green: oklch(0.603 0.155 150.883);
+  --sombra: 0 0 0 1px oklch(0.247 0.006 258 / 0.04), 0 2px 4px oklch(0.247 0.006 258 / 0.04), 0 12px 32px oklch(0.247 0.006 258 / 0.08);
+}
 html, body { width: 1200px; height: 630px; }
-body { background: #fff; color: #2336f2; font-family: 'Geist', sans-serif; padding: 64px 72px; position: relative; overflow: hidden; }
-.marca { font: 300 30px/1 'Source Serif 4', serif; }
-h1 { font: 300 66px/1.05 'Source Serif 4', serif; margin-top: 38px; max-width: 15ch; }
-p { font-size: 20px; margin-top: 22px; max-width: 40ch; line-height: 1.4; }
-canvas { position: absolute; right: 0; bottom: 0; }
+body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--canvas); position: relative; overflow: hidden; font-feature-settings: "tnum" 0; }
+.tnum { font-variant-numeric: tabular-nums; }
+.marca { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; }
+.marca svg { width: 30px; height: 30px; }
+.url { position: absolute; left: 72px; bottom: 54px; font-size: 17px; color: var(--ink-3); }
+.v { display: none; position: absolute; inset: 0; }
+.v.on { display: block; }
+h1 { font-weight: 600; color: var(--ink); }
+.sub { color: var(--ink-2); line-height: 1.45; }
+.mk { display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #fff; font-weight: 600; flex-shrink: 0; }
+.pane { position: absolute; background: var(--surface); border-radius: 18px; box-shadow: var(--sombra); overflow: hidden; }
 </style>
 </head>
 <body>
-  <div class="marca">planes</div>
-  <h1>Qué plan de isapre te conviene, con números.</h1>
-  <p>Cuéntale tu situación y compara los planes contra lo que necesitas, lo que tienes y dónde te atiendes.</p>
-  <canvas id="c" width="1200" height="630"></canvas>
+<template id="logo"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="oklch(0.626 0.205 254.947)"/><path d="M12 7.5v9M7.5 12h9" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg></template>
+
+<!-- 1 · Conversación -->
+<section class="v" id="v1">
+  <div style="position:absolute;left:72px;top:64px;width:500px">
+    <div class="marca"><i data-logo></i>planes</div>
+    <h1 style="font-size:54px;line-height:1.08;margin-top:44px">Qué plan de isapre te conviene, conversando.</h1>
+    <p class="sub" style="font-size:21px;margin-top:22px;max-width:30ch">Cuéntale tu situación y compara los 2.341 planes con números.</p>
+  </div>
+  <div class="url">natochi.cv/planes</div>
+  <div class="pane" style="left:620px;top:60px;width:640px;height:640px;padding:34px 34px">
+    <div style="display:flex;justify-content:flex-end">
+      <p style="background:var(--canvas);border-radius:18px;padding:16px 20px;font-size:18px;line-height:1.45;max-width:460px">Tengo 31 años, vivo en Santiago y gano 2,2 millones. ¿Qué plan me conviene?</p>
+    </div>
+    <div style="margin-top:28px;width:540px;background:var(--surface);border-radius:16px;box-shadow:var(--sombra);padding:22px 24px">
+      <p style="font-size:15px;color:var(--ink-2)">Te recomiendo este plan</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+        <span class="mk" data-isapre="Esencial" style="width:26px;height:26px;font-size:14px">E</span>
+        <span style="font-size:19px;font-weight:600" data-p0="n"></span>
+      </div>
+      <p style="margin-top:16px;display:flex;align-items:baseline;gap:8px"><span class="tnum" style="font-size:34px;font-weight:600" data-p0="sobre7"></span><span style="font-size:16px;color:var(--ink-2)">sobre tu 7% al mes</span></p>
+      <p class="sub" style="font-size:15.5px;margin-top:10px">Calza <b style="color:var(--green);font-weight:600" data-p0="match"></b> con lo que contaste y cubre <b style="font-weight:600;color:var(--ink)" data-p0="seg"></b> de un año malo.</p>
+    </div>
+    <p class="sub" style="font-size:17px;margin-top:26px;width:520px">De <span data-total></span> planes que te sirven en Santiago, es el que te deja el menor costo esperado: <b style="color:var(--ink);font-weight:600" data-p0="media"></b> al año.</p>
+  </div>
+</section>
+
+<!-- 2 · Tabla -->
+<section class="v" id="v2">
+  <div style="position:absolute;left:72px;top:60px;right:72px;display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="marca"><i data-logo></i>planes</div>
+      <h1 style="font-size:42px;line-height:1.14;margin-top:30px;max-width:30ch">Los 2.341 planes de isapre, ordenados por lo que te conviene a ti.</h1>
+    </div>
+  </div>
+  <div class="pane" style="left:48px;right:48px;top:240px;height:440px;padding:8px 0">
+    <div style="display:grid;grid-template-columns:56px 1fr 190px 170px 170px;align-items:center;height:46px;padding:0 28px 0 8px;font-size:15px;color:var(--ink-3)">
+      <span></span><span>Plan</span><span>Match</span><span style="text-align:right">Sobre tu 7%</span><span style="text-align:right">Costo al año</span>
+    </div>
+    <div id="filas"></div>
+  </div>
+</section>
+
+<!-- 3 · Tu año -->
+<section class="v" id="v3" style="background:var(--surface)">
+  <div style="position:absolute;left:72px;top:64px;right:72px">
+    <div class="marca"><i data-logo></i>planes</div>
+    <h1 style="font-size:50px;line-height:1.1;margin-top:40px;max-width:22ch">Cuánto pagarías en un año normal y en uno malo, plan por plan.</h1>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:338px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr">
+      <div><p style="font-size:17px;color:var(--ink-2)">Un año tranquilo</p><p class="tnum" style="font-size:34px;font-weight:600;margin-top:6px" data-anio="p05"></p></div>
+      <div style="text-align:center"><p style="font-size:17px;color:var(--ink-2)">Lo normal</p><p class="tnum" style="font-size:34px;font-weight:600;margin-top:6px;color:var(--accent-ink)" data-anio="p50"></p></div>
+      <div style="text-align:right"><p style="font-size:17px;color:var(--ink-2)">Un año malo</p><p class="tnum" style="font-size:34px;font-weight:600;margin-top:6px" data-anio="p95"></p></div>
+    </div>
+    <div id="rango" style="position:relative;height:44px;margin:26px 6px 0"></div>
+  </div>
+  <div class="url" style="right:72px;left:72px;display:flex;justify-content:space-between"><span>natochi.cv/planes</span><span data-p0="n"></span></div>
+</section>
+
+<!-- 4 · Precio y año malo -->
+<section class="v" id="v4" style="background:var(--surface)">
+  <div style="position:absolute;left:72px;top:64px;width:380px">
+    <div class="marca"><i data-logo></i>planes</div>
+    <h1 style="font-size:44px;line-height:1.12;margin-top:40px"><span data-total></span> planes para tu caso. Uno te conviene más.</h1>
+    <p class="sub" style="font-size:19px;margin-top:20px">Cada punto es un plan: lo que pagas sobre tu 7% y lo que pagarías en un año malo.</p>
+  </div>
+  <div class="url">natochi.cv/planes</div>
+  <canvas id="disp" width="1300" height="1100" style="position:absolute;left:500px;top:40px;width:650px;height:550px"></canvas>
+</section>
+
+<!-- 5 · Catálogo -->
+<section class="v" id="v5" style="background:var(--surface)">
+  <div style="position:absolute;left:72px;top:64px;right:72px;display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="marca"><i data-logo></i>planes</div>
+      <h1 style="font-size:44px;line-height:1.12;margin-top:34px;max-width:30ch">2.341 planes de 7 isapres. Una conversación para elegir el tuyo.</h1>
+    </div>
+  </div>
+  <div id="waffle" style="position:absolute;left:72px;right:72px;bottom:46px;display:flex;align-items:flex-end;justify-content:space-between"></div>
+</section>
+
 <script>
-fetch('data.json').then((r) => r.json()).then((d) => {
-  const g = document.getElementById('c').getContext('2d');
-  const ps = d.planes.filter((p) => p.rg & (1 << 12)).map((p) => ({ x: p.b, y: (p.s[0] || 0) / 10 })).sort((a, b) => a.x - b.x);
-  const x0 = 640, x1 = 1170, base = 590, top = 90;
-  const xs = ps.map((p) => p.x), lo = xs[0], hi = xs[Math.floor(xs.length * 0.97)];
-  g.strokeStyle = '#2336f2'; g.lineWidth = 1;
-  for (const p of ps) {
-    const x = Math.round(x0 + Math.min(1, (p.x - lo) / (hi - lo)) * (x1 - x0)) + 0.5;
-    g.beginPath(); g.moveTo(x, base); g.lineTo(x, base - p.y * (base - top)); g.stroke();
-  }
-  document.body.dataset.listo = '1';
-});
+window.DATOS = {"filas": [{"c": "SM80800626", "n": "Esencial Santa Maria 80H80A-0626", "i": "Esencial", "match": 94, "sobre7": 7858, "precio": 161858, "seg": 96, "media": 224926, "p95": 449640, "mod": "Prestador preferente"}, {"c": "BPT260678", "n": "Salud Preferente Titanium 78/2606", "i": "Banmédica", "match": 86, "sobre7": 304, "precio": 154304, "seg": 98, "media": 215498, "p95": 491918, "mod": "Prestador preferente"}, {"c": "VPRP260869", "n": "Vanguardia Premium Platinum 69/2608", "i": "Vida Tres", "match": 86, "sobre7": 885, "precio": 154885, "seg": 98, "media": 222470, "p95": 498890, "mod": "Prestador preferente"}, {"c": "VPRT260678", "n": "Vanguardia Premium Titanium 78/2606", "i": "Vida Tres", "match": 86, "sobre7": 2130, "precio": 156130, "seg": 98, "media": 248364, "p95": 531311, "mod": "Prestador preferente"}, {"c": "VPRPO2608710", "n": "Vanguardia Premium Platinum One 710/2608", "i": "Vida Tres", "match": 86, "sobre7": 4205, "precio": 158205, "seg": 98, "media": 273265, "p95": 556212, "mod": "Prestador preferente"}, {"c": "BPP260679", "n": "Salud Preferente Platinum 79/2606", "i": "Banmédica", "match": 86, "sobre7": 5699, "precio": 159699, "seg": 98, "media": 280241, "p95": 556661, "mod": "Prestador preferente"}, {"c": "SM90700626", "n": "Esencial Santa Maria 90H70A-0626", "i": "Esencial", "match": 94, "sobre7": 14498, "precio": 168498, "seg": 96, "media": 304610, "p95": 529324, "mod": "Prestador preferente"}, {"c": "13-LF157-26", "n": "Life Full 150 07 26", "i": "Consalud", "match": 84, "sobre7": 14, "precio": 154014, "seg": 95, "media": 247677, "p95": 658842, "mod": "Prestador preferente"}, {"c": "13-LF297-26", "n": "Life Full 290 07 26", "i": "Consalud", "match": 84, "sobre7": 14, "precio": 154014, "seg": 95, "media": 247677, "p95": 658842, "mod": "Prestador preferente"}], "total": 675, "detalle": {"codigo": "SM80800626", "plan": "Esencial Santa Maria 80H80A-0626", "isapre": "Esencial", "modalidad": "Prestador preferente", "comercializado": true, "precio_mes": "$161.858", "precio_uf": 3.9, "tu_7_pct": "$154.000", "sobre_tu_7_mes": "$7.858", "costo_esperado_anio": "$224.926", "rango_p05_p95": ["$111.615", "$449.640"], "match_pct": 94, "seguridad_pct": 96, "calce_pct": 93, "tope_anual_uf": 8500, "cobertura_hosp_pct": 80, "cobertura_amb_pct": 90, "caec_deducible": "$4.855.727", "restricciones": ["Cirugía bariátrica", "Cirugía refractiva", "Otras prestaciones restringidas"], "cobertura_por_necesidad": [{"categoria": "Consultas médicas", "cobertura_efectiva": "88%"}, {"categoria": "Psicología", "cobertura_efectiva": "88%"}, {"categoria": "Psiquiatría", "cobertura_efectiva": "88%"}, {"categoria": "Exámenes", "cobertura_efectiva": "88%"}, {"categoria": "Imágenes", "cobertura_efectiva": "88%"}, {"categoria": "Kinesiología", "cobertura_efectiva": "88%"}, {"categoria": "Hospitalización", "cobertura_efectiva": "97%"}, {"categoria": "Parto", "cobertura_efectiva": "97%"}, {"categoria": "Cáncer", "cobertura_efectiva": "78%"}], "red": [{"clinica": "Clínica Dávila", "hosp_pct": 100, "amb_pct": 90}, {"clinica": "Clínica Vespucio", "hosp_pct": 100, "amb_pct": 90}, {"clinica": "Clínica RedSalud Santiago (Ex Bicentenario)", "hosp_pct": 90, "amb_pct": 90}, {"clinica": "Clínica Bupa Santiago", "hosp_pct": 90, "amb_pct": 90}, {"clinica": "Clínica RedSalud Providencia (Ex Avansalud)", "hosp_pct": 90, "amb_pct": 90}, {"clinica": "Clínica Indisa Maipú", "hosp_pct": 80, "amb_pct": 80}], "escenarios": [{"evento": "Una consulta médica", "cuenta": "$45.652", "pagarias": "$5.478", "pct": "12%"}, {"evento": "Un examen de imagen", "cuenta": "$104.170", "pagarias": "$12.500", "pct": "12%"}, {"evento": "Una hospitalización promedio", "cuenta": "$5.602.762", "pagarias": "$168.083", "pct": "3%"}, {"evento": "Un parto", "cuenta": "$6.432.801", "pagarias": "$192.984", "pct": "3%"}, {"evento": "Un evento catastrófico (cáncer)", "cuenta": "$43.452.531", "pagarias": "$4.693.869", "pct": "11%"}], "ficha": "https://queplan.cl/Comparar/Isapres/SM80800626"}, "todos": [[7858, 449640, "Esencial"], [304, 491918, "Banmédica"], [885, 498890, "Vida Tres"], [2130, 531311, "Vida Tres"], [4205, 556212, "Vida Tres"], [5699, 556661, "Banmédica"], [14498, 529324, "Esencial"], [14, 658842, "Consalud"], [14, 658842, "Consalud"], [6945, 569990, "Banmédica"], [6696, 586093, "Vida Tres"], [1259, 673783, "Consalud"], [1259, 673783, "Consalud"], [7526, 596054, "Vida Tres"], [10348, 646691, "Esencial"], [1300, 675507, "Vida Tres"], [2919, 693704, "Consalud"], [8771, 610994, "Vida Tres"], [10348, 636889, "Esencial"], [3334, 698684, "Consalud"], [4164, 708645, "Consalud"], [4579, 713625, "Consalud"], [4994, 718605, "Consalud"], [4994, 718605, "Consalud"], [4994, 718605, "Consalud"], [3873, 734544, "Nueva Más Vida"], [20723, 604028, "Esencial"], [6654, 738526, "Consalud"], [13585, 651285, "Banmédica"], [12755, 658805, "Banmédica"], [7069, 743506, "Consalud"], [3624, 765105, "Banmédica"], [4994, 766717, "Consalud"], [7484, 748486, "Consalud"], [5948, 782081, "Nueva Más Vida"], [5824, 776678, "Consalud"], [15660, 676186, "Banmédica"], [14581, 680718, "Vida Tres"], [5450, 787018, "Vida Tres"], [9144, 768407, "Consalud"], [1259, 818609, "Consalud"], [7194, 797022, "Nueva Más Vida"], [15411, 690678, "Vida Tres"], [9684, 789458, "Nueva Más Vida"], [10389, 783348, "Consalud"], [9186, 770131, "Vida Tres"], [17486, 698099, "Vida Tres"], [8439, 811962, "Nueva Más Vida"], [844, 895945, "Consalud"], [10804, 788328, "Consalud"], [26948, 670476, "Esencial"], [10099, 809247, "Nueva Más Vida"], [11634, 798289, "Consalud"], [5409, 967902, "Cruz Blanca"], [3749, 848491, "Consalud"], [2089, 910886, "Consalud"], [2089, 910886, "Consalud"], [13709, 866403, "Cruz Blanca"], [11344, 824188, "Nueva Más Vida"], [19810, 725989, "Banmédica"], [7360, 846438, "Banmédica"], [636, 940838, "Colmena Golden Cross"], [13294, 818210, "Consalud"], [13294, 818210, "Consalud"], [20225, 729357, "Banmédica"], [12174, 834149, "Nueva Más Vida"], [13170, 817941, "Banmédica"], [6239, 878372, "Consalud"], [4579, 940767, "Consalud"], [13419, 849089, "Nueva Más Vida"], [14954, 838131, "Consalud"], [14954, 838131, "Consalud"], [1217, 1127284, "Esencial"], [12879, 861342, "Consalud"], [9144, 1012724, "Cruz Blanca"], [10929, 909080, "Nueva Más Vida"], [22715, 760850, "Banmédica"], [21636, 765382, "Vida Tres"], [7899, 898293, "Consalud"], [14664, 864030, "Nueva Más Vida"], [22051, 770362, "Vida Tres"], [16614, 858052, "Consalud"], [12174, 924021, "Nueva Más Vida"], [9144, 913234, "Consalud"], [17445, 868012, "Consalud"], [24541, 782763, "Vida Tres"], [25620, 776932, "Banmédica"], [16324, 883951, "Nueva Más Vida"], [15660, 868733, "Banmédica"], [2504, 1088040, "Cruz Blanca"], [13419, 938961, "Nueva Más Vida"], [14996, 901563, "Vida Tres"], [17154, 893911, "Nueva Más Vida"], [17486, 869736, "Vida Tres"], [2296, 1028349, "Colmena Golden Cross"], [14332, 984559, "Colmena Golden Cross"], [3334, 992914, "Consalud"], [14664, 953902, "Nueva Más Vida"], [636, 1046148, "Colmena Golden Cross"], [13294, 1062527, "Cruz Blanca"], [844, 1123782, "Cruz Blanca"], [10597, 971563, "Colmena Golden Cross"], [18814, 913832, "Nueva Más Vida"], [21595, 961027, "Cruz Blanca"], [8522, 1016178, "Colmena Golden Cross"], [27862, 822605, "Vida Tres"], [12879, 958056, "Consalud"], [1674, 1139124, "Cruz Blanca"], [21180, 912834, "Consalud"], [4579, 1139746, "Cruz Blanca"], [21595, 917814, "Consalud"], [2089, 1171441, "Consalud"], [6239, 1132862, "Cruz Blanca"], [20474, 933753, "Nueva Más Vida"], [22010, 922795, "Consalud"], [4579, 1116787, "Consalud"], [15784, 1092408, "Cruz Blanca"], [4164, 1163623, "Cruz Blanca"], [18399, 998724, "Nueva Más Vida"], [4579, 1168604, "Cruz Blanca"], [22134, 953674, "Nueva Más Vida"], [23670, 942716, "Consalud"], [15784, 992917, "Consalud"], [20059, 1018645, "Nueva Más Vida"], [24915, 957656, "Consalud"], [26160, 1015810, "Cruz Blanca"], [31846, 870415, "Banmédica"], [9559, 1172704, "Cruz Blanca"], [23794, 973595, "Nueva Más Vida"], [26575, 1020790, "Cruz Blanca"], [19105, 1132250, "Cruz Blanca"], [41474, 844785, "Esencial"], [6654, 1198887, "Cruz Blanca"], [7277, 1125832, "Colmena Golden Cross"], [21719, 1038566, "Nueva Más Vida"], [9767, 1117993, "Colmena Golden Cross"], [19561, 1007112, "Vida Tres"], [9974, 1204489, "Cruz Blanca"], [33506, 888725, "Banmédica"], [25454, 993516, "Nueva Más Vida"], [18067, 1061207, "Colmena Golden Cross"], [7899, 1241164, "Consalud"], [14, 1299647, "Cruz Blanca"], [25454, 1016152, "Nueva Más Vida"], [18482, 1066188, "Colmena Golden Cross"], [22964, 1053507, "Nueva Más Vida"], [27820, 992518, "Consalud"], [27820, 992518, "Consalud"], [15577, 1100842, "Colmena Golden Cross"], [34751, 903665, "Banmédica"], [34087, 914789, "Vida Tres"], [15992, 1105822, "Colmena Golden Cross"], [27114, 1013437, "Nueva Más Vida"], [28650, 1002478, "Consalud"], [13294, 1217526, "Cruz Blanca"], [9974, 1233347, "Cruz Blanca"], [26699, 1031093, "Nueva Más Vida"], [844, 1316870, "Consalud"], [24209, 1068447, "Nueva Más Vida"], [844, 1324718, "Cruz Blanca"], [23255, 1182052, "Cruz Blanca"], [22840, 1182451, "Cruz Blanca"], [10389, 1243709, "Cruz Blanca"], [29895, 1017419, "Consalud"], [31140, 1075572, "Cruz Blanca"], [35747, 934710, "Vida Tres"], [35747, 934710, "Vida Tres"], [12464, 1211411, "Consalud"], [27945, 1046033, "Nueva Más Vida"], [28775, 1033358, "Nueva Más Vida"], [13709, 1249311, "Cruz Blanca"], [36411, 942678, "Banmédica"], [31140, 1032360, "Consalud"], [38071, 945119, "Banmédica"], [36992, 949650, "Vida Tres"], [12257, 1185594, "Colmena Golden Cross"], [22217, 1116886, "Colmena Golden Cross"], [29480, 1021185, "Consalud"], [25330, 1206954, "Cruz Blanca"], [29605, 1065954, "Nueva Más Vida"], [31970, 1042320, "Consalud"], [12464, 1295947, "Consalud"], [15577, 1187717, "Colmena Golden Cross"], [3126, 1398481, "Colmena Golden Cross"], [31265, 1063239, "Nueva Más Vida"], [39731, 965040, "Banmédica"], [13294, 1305907, "Consalud"], [38652, 969571, "Vida Tres"], [14124, 1283149, "Cruz Blanca"], [9559, 1350105, "Cruz Blanca"], [31846, 1042052, "Banmédica"], [25537, 1128985, "Colmena Golden Cross"], [20972, 1165585, "Colmena Golden Cross"], [31265, 1085875, "Nueva Más Vida"], [24292, 1135911, "Colmena Golden Cross"], [14124, 1288531, "Cruz Blanca"], [34875, 1120394, "Cruz Blanca"], [31555, 1046086, "Consalud"], [22632, 1169007, "Colmena Golden Cross"], [40312, 989492, "Vida Tres"], [32385, 1056046, "Consalud"], [19105, 1287249, "Cruz Blanca"], [4786, 1423230, "Colmena Golden Cross"], [6239, 1389461, "Cruz Blanca"], [25952, 1153674, "Colmena Golden Cross"], [34585, 1088272, "Nueva Más Vida"], [32925, 1105796, "Nueva Más Vida"], [33755, 1093121, "Nueva Más Vida"], [28235, 1247194, "Cruz Blanca"], [34087, 1068945, "Vida Tres"], [19105, 1314054, "Cruz Blanca"], [9144, 1405754, "Cruz Blanca"], [33630, 1154240, "Cruz Blanca"], [41972, 1009413, "Vida Tres"], [29895, 1261736, "Cruz Blanca"], [42761, 1026992, "Consalud"], [36535, 1097103, "Consalud"], [36245, 1108193, "Nueva Más Vida"], [17445, 1328373, "Cruz Blanca"], [17445, 1355710, "Consalud"], [43591, 1036953, "Consalud"], [36245, 1123002, "Nueva Más Vida"], [3749, 1492651, "Cruz Blanca"], [37780, 1112043, "Consalud"], [35705, 1095888, "Consalud"], [28650, 1133071, "Consalud"], [29688, 1194110, "Colmena Golden Cross"], [39441, 1175177, "Cruz Blanca"], [19520, 1347892, "Cruz Blanca"], [14954, 1414848, "Cruz Blanca"], [37905, 1128114, "Nueva Más Vida"], [44836, 1051893, "Consalud"], [429, 1497413, "Cruz Blanca"], [22010, 1348915, "Cruz Blanca"], [46786, 1030924, "Banmédica"], [39026, 1126984, "Consalud"], [32385, 1296997, "Cruz Blanca"], [33008, 1193449, "Colmena Golden Cross"], [40810, 1122088, "Nueva Más Vida"], [33215, 1301578, "Cruz Blanca"], [2919, 1515933, "Cruz Blanca"], [56000, 1019093, "Esencial"], [39565, 1148035, "Nueva Más Vida"], [10597, 1488125, "Colmena Golden Cross"], [28858, 1243711, "Colmena Golden Cross"], [11012, 1494274, "Colmena Golden Cross"], [21180, 1373195, "Cruz Blanca"], [21180, 1400532, "Consalud"], [47616, 1058053, "Banmédica"], [38611, 1214002, "Cruz Blanca"], [49858, 1051659, "Vida Tres"], [32178, 1228377, "Colmena Golden Cross"], [22425, 1332961, "Cruz Blanca"], [35290, 1326479, "Cruz Blanca"], [39856, 1145691, "Consalud"], [49027, 1076597, "Vida Tres"], [48571, 1096715, "Consalud"], [35290, 1331858, "Cruz Blanca"], [22840, 1420453, "Consalud"], [13709, 1479105, "Cruz Blanca"], [40271, 1233923, "Cruz Blanca"], [44421, 1234940, "Cruz Blanca"], [44545, 1166910, "Nueva Más Vida"], [35498, 1262448, "Colmena Golden Cross"], [41516, 1165611, "Consalud"], [42885, 1202686, "Nueva Más Vida"], [24915, 1418017, "Cruz Blanca"], [29895, 1330880, "Cruz Blanca"], [25745, 1422596, "Cruz Blanca"], [44836, 1196707, "Consalud"], [28235, 1423619, "Cruz Blanca"], [39233, 1258789, "Colmena Golden Cross"], [2711, 1546275, "Colmena Golden Cross"], [39026, 1371301, "Cruz Blanca"], [43176, 1268785, "Cruz Blanca"], [51891, 1136557, "Consalud"], [22425, 1504492, "Cruz Blanca"], [39856, 1381262, "Cruz Blanca"], [2711, 1778613, "Colmena Golden Cross"], [26990, 1470255, "Consalud"], [44421, 1200473, "Consalud"], [53427, 1127776, "Banmédica"], [9974, 1600597, "Cruz Blanca"], [53136, 1151498, "Consalud"], [39856, 1386641, "Cruz Blanca"], [17652, 1570613, "Colmena Golden Cross"], [22383, 1465589, "Esencial"], [55087, 1130529, "Banmédica"], [27820, 1480215, "Consalud"], [28650, 1457457, "Cruz Blanca"], [55502, 1135509, "Banmédica"], [53966, 1161458, "Consalud"], [20350, 1485143, "Cruz Blanca"], [41931, 1406163, "Cruz Blanca"], [48571, 1241530, "Consalud"], [29895, 1472398, "Cruz Blanca"], [55211, 1176399, "Consalud"], [50231, 1304663, "Cruz Blanca"], [46911, 1230355, "Consalud"], [32385, 1473421, "Cruz Blanca"], [55253, 1168781, "Vida Tres"], [22840, 1550855, "Cruz Blanca"], [28235, 1442720, "Cruz Blanca"], [56041, 1186360, "Consalud"], [49816, 1256470, "Consalud"], [51061, 1314624, "Cruz Blanca"], [55668, 1173761, "Vida Tres"], [43591, 1426084, "Cruz Blanca"], [57162, 1174210, "Banmédica"], [30725, 1515077, "Consalud"], [35705, 1400603, "Cruz Blanca"], [51601, 1251574, "Nueva Más Vida"], [52306, 1329564, "Cruz Blanca"], [44421, 1441424, "Cruz Blanca"], [57328, 1193682, "Vida Tres"], [35249, 1468654, "Esencial"], [45251, 1446005, "Cruz Blanca"], [58822, 1194131, "Banmédica"], [57743, 1198662, "Vida Tres"], [19105, 1620317, "Cruz Blanca"], [68450, 1168500, "Esencial"], [51186, 1302291, "Nueva Más Vida"], [59361, 1226201, "Consalud"], [54381, 1354465, "Cruz Blanca"], [32385, 1563821, "Cruz Blanca"], [13502, 1680190, "Colmena Golden Cross"], [59776, 1231182, "Consalud"], [59403, 1218583, "Vida Tres"], [25745, 1549886, "Cruz Blanca"], [33215, 1479596, "Cruz Blanca"], [35290, 1537141, "Cruz Blanca"], [47326, 1476285, "Cruz Blanca"], [55626, 1369406, "Cruz Blanca"], [52721, 1383330, "Cruz Blanca"], [61063, 1238504, "Vida Tres"], [17652, 1639822, "Colmena Golden Cross"], [40686, 1460366, "Cruz Blanca"], [3956, 2011203, "Colmena Golden Cross"], [55626, 1326193, "Consalud"], [12838, 1828137, "Esencial"], [23877, 1606111, "Colmena Golden Cross"], [39441, 1558085, "Cruz Blanca"], [29480, 1630538, "Cruz Blanca"], [57701, 1394307, "Cruz Blanca"], [57826, 1326277, "Nueva Más Vida"], [59735, 1293518, "Esencial"], [63512, 1276004, "Consalud"], [51061, 1515728, "Cruz Blanca"], [65877, 1260015, "Banmédica"], [56581, 1367034, "Nueva Más Vida"], [24707, 1718534, "Colmena Golden Cross"], [39441, 1586943, "Cruz Blanca"], [64757, 1290944, "Consalud"], [39026, 1614682, "Consalud"], [56456, 1344900, "Consalud"], [25330, 1695021, "Cruz Blanca"], [65172, 1295925, "Consalud"], [65172, 1295925, "Consalud"], [60192, 1424189, "Cruz Blanca"], [52721, 1535649, "Cruz Blanca"], [52306, 1536048, "Cruz Blanca"], [39648, 1511266, "Colmena Golden Cross"], [49775, 1559170, "Esencial"], [57286, 1438113, "Cruz Blanca"], [61022, 1434149, "Cruz Blanca"], [2296, 2021385, "Colmena Golden Cross"], [30103, 1647669, "Colmena Golden Cross"], [66417, 1310865, "Consalud"], [67122, 1292123, "Banmédica"], [54381, 1555570, "Cruz Blanca"], [9767, 2080811, "Colmena Golden Cross"], [25288, 1877967, "Esencial"], [36120, 1616315, "Cruz Blanca"], [68533, 1310668, "Vida Tres"], [55626, 1570511, "Cruz Blanca"], [59776, 1467994, "Cruz Blanca"], [50646, 1514310, "Cruz Blanca"], [22632, 1789755, "Colmena Golden Cross"], [50854, 1511875, "Colmena Golden Cross"], [74676, 1314457, "Esencial"], [61976, 1431777, "Nueva Más Vida"], [56871, 1590831, "Cruz Blanca"], [69778, 1343089, "Vida Tres"], [65296, 1415921, "Nueva Más Vida"], [36328, 1669788, "Colmena Golden Cross"], [66002, 1493912, "Cruz Blanca"], [44421, 1708248, "Cruz Blanca"], [72642, 1366139, "Consalud"], [63097, 1507836, "Cruz Blanca"], [58531, 1610751, "Cruz Blanca"], [32178, 1732640, "Colmena Golden Cross"], [44006, 1638861, "Cruz Blanca"], [61229, 1498858, "Colmena Golden Cross"], [66126, 1466769, "Nueva Más Vida"], [61644, 1503838, "Colmena Golden Cross"], [42553, 1681983, "Colmena Golden Cross"], [28028, 1787364, "Colmena Golden Cross"], [34253, 1833080, "Colmena Golden Cross"], [15577, 2113253, "Colmena Golden Cross"], [75008, 1388360, "Banmédica"], [34668, 1838060, "Colmena Golden Cross"], [1881, 2411228, "Colmena Golden Cross"], [38154, 1968473, "Esencial"], [65130, 1655471, "Esencial"], [70982, 1553675, "Cruz Blanca"], [30933, 1885154, "Colmena Golden Cross"], [44836, 1720900, "Cruz Blanca"], [68077, 1567599, "Cruz Blanca"], [37365, 1839447, "Cruz Blanca"], [78743, 1414402, "Banmédica"], [77207, 1440351, "Consalud"], [63927, 1675495, "Cruz Blanca"], [78452, 1435862, "Consalud"], [72767, 1505566, "Nueva Más Vida"], [78037, 1450312, "Consalud"], [46288, 1826016, "Colmena Golden Cross"], [77664, 1437713, "Vida Tres"], [60192, 1628856, "Cruz Blanca"], [6613, 2380584, "Esencial"], [91276, 1370543, "Esencial"], [60814, 1615476, "Colmena Golden Cross"], [79988, 1446511, "Banmédica"], [844, 2627111, "Consalud"], [82063, 1454244, "Banmédica"], [52306, 1738465, "Cruz Blanca"], [81399, 1465055, "Vida Tres"], [46288, 1789314, "Colmena Golden Cross"], [50024, 1771628, "Colmena Golden Cross"], [42138, 1922662, "Colmena Golden Cross"], [72642, 1622381, "Cruz Blanca"], [76377, 1618418, "Cruz Blanca"], [68492, 1730277, "Cruz Blanca"], [72435, 1595030, "Colmena Golden Cross"], [87126, 1463864, "Esencial"], [66417, 1779827, "Cruz Blanca"], [84553, 1484125, "Banmédica"], [82644, 1497476, "Vida Tres"], [83848, 1520035, "Consalud"], [44213, 1952605, "Colmena Golden Cross"], [71397, 1759759, "Cruz Blanca"], [84719, 1522377, "Vida Tres"], [80237, 1595210, "Nueva Más Vida"], [86213, 1521214, "Banmédica"], [52721, 1909431, "Cruz Blanca"], [77207, 1677164, "Cruz Blanca"], [77622, 1682144, "Cruz Blanca"], [61022, 1782237, "Cruz Blanca"], [54340, 2135457, "Esencial"], [18482, 2109511, "Colmena Golden Cross"], [44794, 2112038, "Esencial"], [80652, 1641078, "Nueva Más Vida"], [53966, 1872597, "Cruz Blanca"], [55834, 1940562, "Colmena Golden Cross"], [87209, 1552258, "Vida Tres"], [21802, 2061763, "Colmena Golden Cross"], [53759, 1878958, "Colmena Golden Cross"], [75132, 1809961, "Cruz Blanca"], [57494, 1861272, "Colmena Golden Cross"], [37158, 2257606, "Colmena Golden Cross"], [27197, 2061762, "Colmena Golden Cross"], [89658, 1589758, "Consalud"], [89658, 1589758, "Consalud"], [52099, 2037055, "Colmena Golden Cross"], [19063, 2529991, "Esencial"], [82603, 1741907, "Cruz Blanca"], [86338, 1737943, "Cruz Blanca"], [92978, 1603827, "Consalud"], [92854, 1602510, "Banmédica"], [31763, 2082449, "Colmena Golden Cross"], [94099, 1598671, "Banmédica"], [87707, 1684854, "Nueva Más Vida"], [31929, 2585443, "Esencial"], [106217, 1549831, "Esencial"], [14747, 2674777, "Colmena Golden Cross"], [61229, 1945465, "Colmena Golden Cross"], [95510, 1634383, "Vida Tres"], [82188, 1889245, "Cruz Blanca"], [63719, 2029160, "Colmena Golden Cross"], [68077, 1992121, "Cruz Blanca"], [88952, 1740682, "Nueva Más Vida"], [64964, 1950916, "Colmena Golden Cross"], [83848, 1909166, "Cruz Blanca"], [69737, 2012042, "Cruz Blanca"], [84263, 1914147, "Cruz Blanca"], [97128, 1679403, "Consalud"], [96755, 1666804, "Vida Tres"], [65172, 2058838, "Cruz Blanca"], [93808, 1827588, "Cruz Blanca"], [112027, 1619555, "Esencial"], [59776, 2108380, "Cruz Blanca"], [30850, 2586034, "Nueva Más Vida"], [86753, 1949407, "Cruz Blanca"], [95178, 1774498, "Nueva Más Vida"], [91733, 1851472, "Cruz Blanca"], [25952, 2775552, "Colmena Golden Cross"], [68699, 2035109, "Colmena Golden Cross"], [72227, 2096468, "Cruz Blanca"], [72435, 2040560, "Colmena Golden Cross"], [48114, 2706673, "Esencial"], [37075, 2601880, "Nueva Más Vida"], [97253, 1840287, "Nueva Más Vida"], [88869, 1935852, "Vida Tres"], [104184, 1764067, "Consalud"], [88413, 1967511, "Cruz Blanca"], [93808, 2028692, "Cruz Blanca"], [96713, 1988185, "Cruz Blanca"], [120328, 1719159, "Esencial"], [108209, 1785167, "Banmédica"], [102648, 1864142, "Nueva Más Vida"], [48363, 2259239, "Colmena Golden Cross"], [102939, 1937153, "Cruz Blanca"], [108624, 1790147, "Banmédica"], [76170, 2124753, "Colmena Golden Cross"], [97543, 2073514, "Cruz Blanca"], [109952, 1841590, "Esencial"], [79905, 2130204, "Colmena Golden Cross"], [111695, 1828612, "Vida Tres"], [77207, 2162437, "Cruz Blanca"], [106674, 1981975, "Cruz Blanca"], [47865, 2658895, "Nueva Más Vida"], [111280, 1841112, "Vida Tres"], [104184, 2000879, "Cruz Blanca"], [100033, 2108775, "Cruz Blanca"], [105014, 2010840, "Cruz Blanca"], [126968, 1798843, "Esencial"], [107628, 1964793, "Nueva Más Vida"], [116510, 1867603, "Banmédica"], [97128, 2072096, "Cruz Blanca"], [110118, 1953787, "Nueva Más Vida"], [87168, 2156805, "Cruz Blanca"], [110824, 2031777, "Cruz Blanca"], [109703, 1989694, "Nueva Más Vida"], [83640, 2214398, "Colmena Golden Cross"], [56581, 2713764, "Nueva Más Vida"], [114559, 2076599, "Cruz Blanca"], [119581, 1940717, "Vida Tres"], [110409, 2152533, "Cruz Blanca"], [87375, 2259220, "Colmena Golden Cross"], [65711, 2706582, "Nueva Más Vida"], [117589, 2043431, "Nueva Más Vida"], [85508, 2354663, "Cruz Blanca"], [99203, 2285006, "Cruz Blanca"], [119124, 2131382, "Cruz Blanca"], [64964, 2458448, "Colmena Golden Cross"], [91110, 2304042, "Colmena Golden Cross"], [125765, 2003609, "Consalud"], [112069, 2253202, "Cruz Blanca"], [122859, 2176204, "Cruz Blanca"], [94846, 2348864, "Colmena Golden Cross"], [130330, 2052048, "Consalud"], [122154, 2139101, "Nueva Más Vida"], [115804, 2298024, "Cruz Blanca"], [4288, 3878388, "Nueva Más Vida"], [116634, 2307984, "Cruz Blanca"], [125059, 2133075, "Nueva Más Vida"], [131575, 2066988, "Consalud"], [77332, 2780036, "Nueva Más Vida"], [8024, 3844960, "Nueva Más Vida"], [133110, 2083981, "Banmédica"], [134895, 2106830, "Consalud"], [126180, 2264831, "Cruz Blanca"], [122029, 2372727, "Cruz Blanca"], [103769, 2495929, "Cruz Blanca"], [16324, 3838357, "Nueva Más Vida"], [136182, 2139926, "Vida Tres"], [137261, 2133783, "Banmédica"], [132529, 2222719, "Nueva Más Vida"], [7069, 3950481, "Cruz Blanca"], [11634, 3957609, "Cruz Blanca"], [140290, 2171573, "Consalud"], [132529, 2263607, "Nueva Más Vida"], [126180, 2422529, "Cruz Blanca"], [8314, 4056163, "Cruz Blanca"], [23379, 3858839, "Nueva Más Vida"], [115389, 2497207, "Cruz Blanca"], [15369, 3982289, "Cruz Blanca"], [131990, 2334555, "Cruz Blanca"], [131990, 2334555, "Cruz Blanca"], [140332, 2189728, "Vida Tres"], [81565, 2657658, "Colmena Golden Cross"], [142780, 2201455, "Consalud"], [90197, 2891489, "Nueva Más Vida"], [133235, 2349495, "Cruz Blanca"], [142656, 2198526, "Banmédica"], [129085, 2457391, "Cruz Blanca"], [94763, 2887535, "Nueva Más Vida"], [145727, 2236991, "Vida Tres"], [150126, 2271002, "Banmédica"], [100988, 2928415, "Nueva Más Vida"], [140705, 2439140, "Cruz Blanca"], [140705, 2439140, "Cruz Blanca"], [107628, 2940451, "Nueva Más Vida"], [22010, 4129769, "Cruz Blanca"], [153612, 2349096, "Vida Tres"], [141950, 2611778, "Cruz Blanca"], [148176, 2528784, "Cruz Blanca"], [1259, 4610714, "Cruz Blanca"], [145270, 2651620, "Cruz Blanca"], [115929, 2993608, "Nueva Más Vida"], [32385, 4206621, "Cruz Blanca"], [146931, 2671541, "Cruz Blanca"], [7899, 4671229, "Cruz Blanca"], [162577, 2437577, "Banmédica"], [5824, 4669008, "Cruz Blanca"], [31970, 4249295, "Cruz Blanca"], [37365, 4266383, "Cruz Blanca"], [156476, 2628388, "Cruz Blanca"], [14539, 4742935, "Cruz Blanca"], [12879, 4730992, "Cruz Blanca"], [166063, 2498503, "Vida Tres"], [41931, 4301024, "Cruz Blanca"], [41931, 4301024, "Cruz Blanca"], [10804, 4728771, "Cruz Blanca"], [154401, 2761185, "Cruz Blanca"], [36950, 4309058, "Cruz Blanca"], [169632, 2522241, "Banmédica"], [42346, 4325700, "Cruz Blanca"], [171707, 2529974, "Banmédica"], [128379, 3102798, "Nueva Más Vida"], [19520, 4802698, "Cruz Blanca"], [17445, 4785774, "Cruz Blanca"], [46911, 4360787, "Cruz Blanca"], [173118, 2583167, "Vida Tres"], [161041, 2840869, "Cruz Blanca"], [166436, 2747914, "Cruz Blanca"], [24085, 4857481, "Cruz Blanca"], [175193, 2608068, "Vida Tres"], [176272, 2601925, "Banmédica"], [19935, 4838336, "Cruz Blanca"], [45666, 4413643, "Cruz Blanca"], [169757, 2787756, "Cruz Blanca"], [165606, 2895652, "Cruz Blanca"], [179759, 2645370, "Vida Tres"], [51476, 4435711, "Cruz Blanca"], [55626, 4319941, "Cruz Blanca"], [26990, 4900320, "Cruz Blanca"], [142905, 3228896, "Nueva Más Vida"], [174322, 2842538, "Cruz Blanca"], [33215, 4967046, "Cruz Blanca"], [27820, 4932961, "Cruz Blanca"], [187063, 2714243, "Banmédica"], [177227, 2877400, "Cruz Blanca"], [61852, 4540075, "Cruz Blanca"], [34460, 4989964, "Cruz Blanca"], [149960, 3281825, "Nueva Más Vida"], [175567, 3015177, "Cruz Blanca"], [61852, 4560217, "Cruz Blanca"], [72642, 4477174, "Cruz Blanca"], [190549, 2792336, "Vida Tres"], [41516, 5066650, "Cruz Blanca"], [36120, 5032565, "Cruz Blanca"], [194948, 2826035, "Banmédica"], [42346, 5084588, "Cruz Blanca"], [188017, 3006886, "Cruz Blanca"], [65587, 4652694, "Cruz Blanca"], [185942, 3139683, "Cruz Blanca"], [198849, 2891941, "Vida Tres"], [204909, 2928393, "Banmédica"], [196733, 3111471, "Cruz Blanca"], [169051, 3470787, "Nueva Más Vida"], [2379, 5374668, "Banmédica"], [208810, 3011467, "Vida Tres"], [213209, 3045165, "Banmédica"], [4869, 5479253, "Banmédica"], [56871, 5281577, "Cruz Blanca"], [217110, 3111071, "Vida Tres"], [66832, 5370445, "Cruz Blanca"], [65587, 5363481, "Cruz Blanca"], [74717, 5465069, "Cruz Blanca"], [241846, 3371634, "Banmédica"], [246162, 3459688, "Vida Tres"], [33506, 6255840, "Banmédica"], [34917, 6272773, "Vida Tres"], [53012, 6489911, "Banmédica"], [98166, 7031760, "Colmena Golden Cross"]], "ficha": {"anio": {"media": 224926.19312055138, "p05": 111614.88399318157, "p25": 148989.2414490517, "p50": 187343.66549955858, "p75": 249977.96777012345, "p95": 449640.3743975573, "primas": 94290.7919999999, "facturado": 1910120.2145954468, "copago": 130635.40112055112}, "escenarios": [{"evento": "Una consulta médica", "cuenta": 45652.134000000005, "pagarias": 5478.256079999996}, {"evento": "Un examen de imagen", "cuenta": 104169.8694, "pagarias": 12500.384327999987}, {"evento": "Una hospitalización", "cuenta": 5602761.9, "pagarias": 168082.85700000016}, {"evento": "Un parto", "cuenta": 6432800.7, "pagarias": 192984.02100000018}, {"evento": "Un tratamiento de cáncer", "cuenta": 43452531.18, "pagarias": 4693869.414000001}], "precio": {"mes": 161857.56600000002, "uf": 3.9000000000000004, "legal": 154000.00000000003, "sobre7": 7857.565999999992, "excedenteAnual": 0, "personas": [{"quien": "Tú", "uf": 2.99, "clp": 124090.80060000002}], "gesUf": 0.91, "gesClp": 37766.765400000004}, "match": 94, "seguridad": 0.964806247306252}, "catalogo": [["Consalud", 609], ["Cruz Blanca", 510], ["Colmena Golden Cross", 507], ["Nueva Más Vida", 227], ["Banmédica", 216], ["Vida Tres", 164], ["Esencial", 108]]};
+</script>
+<script>
+const D = window.DATOS;
+const v = new URLSearchParams(location.search).get('v') || '2'; // la imagen publicada es la 2
+document.getElementById('v' + v).classList.add('on');
+const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+const COLOR = { 'Banmédica': 'oklch(0.62 0.17 255)', 'Colmena Golden Cross': 'oklch(0.66 0.15 160)', 'Consalud': 'oklch(0.64 0.17 25)', 'Cruz Blanca': 'oklch(0.6 0.17 280)', 'Esencial': 'oklch(0.7 0.15 60)', 'Nueva Más Vida': 'oklch(0.68 0.16 130)', 'Vida Tres': 'oklch(0.62 0.16 320)' };
+const colorMatch = (m) => `color-mix(in oklab, var(--green) ${Math.round(Math.max(0, Math.min(1, (m - 40) / 45)) * 100)}%, var(--ink-3))`;
+document.querySelectorAll('[data-logo]').forEach((e) => e.replaceWith(document.getElementById('logo').content.cloneNode(true)));
+document.querySelectorAll('[data-isapre]').forEach((e) => (e.style.background = COLOR[e.dataset.isapre]));
+const p0 = D.filas[0];
+const fmt = { n: p0.n, sobre7: clp(p0.sobre7), match: p0.match + '%', seg: p0.seg + '%', media: clp(p0.media) };
+document.querySelectorAll('[data-p0]').forEach((e) => (e.textContent = fmt[e.dataset.p0]));
+document.querySelectorAll('[data-total]').forEach((e) => (e.textContent = D.total.toLocaleString('es-CL')));
+document.querySelectorAll('[data-anio]').forEach((e) => (e.textContent = clp(D.ficha.anio[e.dataset.anio])));
+
+// 2 · filas de la tabla
+document.getElementById('filas').innerHTML = D.filas.slice(0, 7).map((f, i) => `
+  <div style="display:grid;grid-template-columns:56px 1fr 190px 170px 170px;align-items:center;height:52px;padding:0 28px 0 8px;font-size:18px;${i === 0 ? 'background:var(--accent-tint);box-shadow:inset 3px 0 0 var(--accent)' : ''}">
+    <span class="tnum" style="text-align:center;color:var(--ink-3);font-size:15px">${i + 1}</span>
+    <span style="display:flex;align-items:center;gap:12px;min-width:0"><span class="mk" style="width:24px;height:24px;font-size:13px;background:${COLOR[f.i] || 'var(--ink-3)'}">${f.i[0]}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.n}</span></span>
+    <span style="display:flex;align-items:center;gap:12px"><span style="width:84px;height:6px;border-radius:3px;background:var(--line);overflow:hidden"><span style="display:block;height:100%;width:${f.match}%;background:${colorMatch(f.match)};border-radius:3px"></span></span><span class="tnum" style="font-weight:600;color:${colorMatch(f.match)}">${f.match}%</span></span>
+    <span class="tnum" style="text-align:right">${f.sobre7 > 0 ? clp(f.sobre7) : '$0'}</span>
+    <span class="tnum" style="text-align:right;color:var(--ink-2)">${clp(f.media)}</span>
+  </div>`).join('');
+
+// 3 · rango del año
+(() => {
+  const a = D.ficha.anio, lo = a.p05, hi = a.p95;
+  const x = (val) => `${((val - lo) / (hi - lo)) * 100}%`;
+  document.getElementById('rango').innerHTML = `
+    <span style="position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line)"></span>
+    <span style="position:absolute;left:0;top:50%;width:2px;height:20px;margin-top:-10px;background:var(--ink-3)"></span>
+    <span style="position:absolute;right:0;top:50%;width:2px;height:20px;margin-top:-10px;background:var(--ink-3)"></span>
+    <span style="position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:8px;left:${x(a.p25)};width:calc(${x(a.p75)} - ${x(a.p25)});background:var(--accent-band)"></span>
+    <span style="position:absolute;top:50%;width:6px;height:34px;margin:-17px 0 0 -3px;border-radius:3px;left:${x(a.p50)};background:var(--accent);box-shadow:0 0 0 3px var(--surface)"></span>`;
+})();
+
+// 4 · dispersión: precio sobre el 7% contra año malo
+const disp = () => {
+  const c = document.getElementById('disp'), g = c.getContext('2d');
+  g.scale(2, 2);
+  const W = 650, H = 550, L = 70, R = 630, T = 44, B = 490;
+  const xs = D.todos.map((t) => t[0]).sort((a, b) => a - b), ys = D.todos.map((t) => t[1]).sort((a, b) => a - b);
+  const xmax = xs[Math.floor(xs.length * 0.92)], ymax = ys[Math.floor(ys.length * 0.92)], ymin = ys[0] * 0.85;
+  const X = (v) => L + Math.min(1, v / xmax) * (R - L), Y = (v) => B - Math.min(1, (v - ymin) / (ymax - ymin)) * (B - T);
+  const tinta3 = getComputedStyle(document.body).getPropertyValue('--ink-3');
+  // ejes
+  g.fillStyle = 'oklch(0.695 0.009 264.505)'; g.font = '500 15px Inter'; g.textBaseline = 'top';
+  g.strokeStyle = 'oklch(0.93 0.004 264.542)'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(L, B + 0.5); g.lineTo(R, B + 0.5); g.stroke();
+  const paso = xmax > 200000 ? 100000 : 50000;
+  for (let v = 0; v <= xmax; v += paso) { g.textAlign = 'center'; g.fillText(clp(v), X(v), B + 12); }
+  g.textAlign = 'right'; g.fillText('Sobre tu 7%, al mes', R, B + 36);
+  g.textAlign = 'left'; g.fillText('Un año malo', 0, 4);
+  const pasoY = 500000;
+  g.textBaseline = 'middle'; g.textAlign = 'right';
+  for (let v = Math.ceil(ymin / pasoY) * pasoY; v <= ymax; v += pasoY) g.fillText('$' + (v / 1e6).toLocaleString('es-CL') + ' M', L - 12, Y(v));
+  // puntos
+  const ps = D.todos.filter((t) => t[0] <= xmax && t[1] <= ymax);
+  g.fillStyle = 'oklch(0.86 0.012 260)';
+  for (const [a, b] of ps) { g.beginPath(); g.arc(X(a), Y(b), 3.6, 0, Math.PI * 2); g.fill(); }
+  // frontera: ningún otro plan es a la vez más barato y más seguro
+  const orden = ps.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const fr = []; let mejor = Infinity;
+  for (const p of orden) if (p[1] < mejor) { fr.push(p); mejor = p[1]; }
+  g.strokeStyle = 'oklch(0.626 0.205 254.947)'; g.lineWidth = 2; g.lineJoin = 'round';
+  g.beginPath(); fr.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke();
+  // el que te conviene
+  const px = X(p0.sobre7), py = Y(p0.p95);
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 10, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'oklch(0.626 0.205 254.947)'; g.beginPath(); g.arc(px, py, 7.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'oklch(0.247 0.006 258.361)'; g.font = '600 17px Inter'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillText('El que te conviene', px + 18, py - 4);
+  g.fillStyle = 'oklch(0.506 0.01 264.477)'; g.font = '500 15px Inter';
+  g.fillText(p0.n, px + 18, py + 17);
+};
+
+// 5 · catálogo como columnas de cuadritos
+(() => {
+  const ancho = 18, lado = 5, paso = 7;
+  document.getElementById('waffle').innerHTML = D.catalogo.map(([n, k]) => {
+    const filas = Math.ceil(k / ancho);
+    let celdas = '';
+    for (let i = 0; i < k; i++) {
+      const fila = Math.floor(i / ancho), col = i % ancho;
+      celdas += `<span style="position:absolute;left:${col * paso}px;bottom:${fila * paso}px;width:${lado}px;height:${lado}px;border-radius:1.5px;background:${COLOR[n]}"></span>`;
+    }
+    return `<div style="display:flex;flex-direction:column;gap:14px;width:${ancho * paso}px">
+      <div style="position:relative;height:${filas * paso}px">${celdas}</div>
+      <div><p style="font-size:15px;font-weight:600;white-space:nowrap">${n.replace('Colmena Golden Cross', 'Colmena').replace('Nueva Más Vida', 'Nueva Más Vida')}</p><p class="tnum" style="font-size:15px;color:var(--ink-2);margin-top:2px">${k} planes</p></div>
+    </div>`;
+  }).join('');
+})();
+Promise.all([document.fonts.load('500 15px Inter'), document.fonts.load('600 17px Inter')]).then(() => document.fonts.ready).then(() => { disp(); document.body.dataset.listo = '1'; });
 </script>
 </body>
 </html>
