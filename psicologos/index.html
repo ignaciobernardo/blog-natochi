@@ -21,7 +21,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/psicologos/assets/index-KdFV9IFV.js"></script>
+  <meta name="color-scheme" content="light dark" />
+  <style>html{background:oklch(96.1% .002 247.84)}html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:oklch(23.1% .004 264.487)}html:not(.dark){--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}</style>
+  <script>
+    // Antes del primer pintado: el tema que la persona eligió, o si no, el del sistema.
+    (function () {
+      try {
+        var g = localStorage.getItem("psicologos-tema");
+        var oscuro = g ? g === "oscuro" : matchMedia("(prefers-color-scheme: dark)").matches;
+        if (oscuro) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="/psicologos/assets/index-DJbBaTUR.js"></script>
   <link rel="stylesheet" crossorigin href="/psicologos/assets/index-BFFt3wAD.css">
 </head>
 <body>
