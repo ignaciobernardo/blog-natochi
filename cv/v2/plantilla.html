@@ -52,7 +52,7 @@ main{position:relative;z-index:1;min-height:100svh}
 #lab-experience{top:57.85%}
 #lab-projects{top:64.7%}
 
-.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 150px);width:min(500px,calc(100vw - var(--tx) - var(--tw) * .768 - 150px - var(--F) - 24px));
+.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 150px);width:min(560px,calc(100vw - var(--tx) - var(--tw) * .768 - 150px - var(--F) - 24px));
   padding:84px 0 110px}
 h1.name,h2,.t{font-size:1em;font-weight:700}
 section{scroll-margin-top:56px}
@@ -79,28 +79,7 @@ a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em}
 a:hover{text-decoration-thickness:1.6px}
 .mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2C8 2.6 14 2 30 2.4 46 2.8 60 1.6 76 1.8 88 1.9 95 1.5 100 1.9 96 3.6 88 4.4 74 4.3 58 4.1 44 4.9 28 4.6 14 4.4 6 4.1 0 3.2Z' fill='%23b8bbc3'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 5px;padding-bottom:3px}
 
-/* the collage. Without JS the photos are a plain grid after the text. */
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
-.wall figure{position:relative}
-.wall img{display:block;width:100%;height:auto;filter:grayscale(1)}
-.wall figcaption{font-size:12.5px;margin-top:4px}
-.js .wall{display:block;position:relative;margin:0}
-.js .wall figure{position:absolute;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.2,.85,.25,1)}
-.js .wall img,.js .wall figcaption{display:none}
-.js .wall canvas{display:block;width:100%;height:100%}
-.js .wall .hb{position:absolute;inset:0;opacity:0;transition:opacity .12s}
-.js .wall figure.big{z-index:20 !important}
-.js .wall figure.big .hb{opacity:1}
-.wide .wall{position:fixed}
-.note{position:absolute;z-index:21;max-width:320px;font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .18s}
-/* the paper is cleared only around the note's letters (a thick stroke under them), like the home's clearDoc */
-.note .h,.note .t{display:block}
-.note .h{position:absolute;left:0;top:0;right:0;color:var(--paper);-webkit-text-stroke:9px var(--paper)}
-.note .t{position:relative}
-.note.on{opacity:1;transition-delay:.2s}
-.note svg{display:block;margin:2px 0 0 18px}
-
-/* narrow screens: the tree scrolls with the page, then the text, then the collage */
+/* narrow screens: the tree scrolls with the page, then the text */
 @media (max-width:979px){
   :root{--F:9px;--th:380px;--tx:calc(var(--F) - var(--tw) * .3)}
   body{font-size:14px}
@@ -111,7 +90,7 @@ a:hover{text-decoration-thickness:1.6px}
 @page{size:A4;margin:12mm 15mm}
 @media print{
   :root{--ink:#1c1917;--paper:#fff;color-scheme:light}
-  .grain,.frame,.tree,.wall,.note{display:none !important}
+  .grain,.frame,.tree{display:none !important}
   body{font-size:10.5px;line-height:1.42;min-height:0}
   main{min-height:0}
   .col{margin:0 !important;padding:0 !important;width:auto !important}
@@ -133,214 +112,10 @@ a:hover{text-decoration-thickness:1.6px}
     <div class="text">
 {{CONTENIDO}}
     </div>
-    <div class="wall">
-      <figure><img src="img/genstream.jpg" width="1000" height="750" alt=""><figcaption>the gen stream cohort</figcaption></figure>
-      <figure><img src="img/agus-cowork.jpg" width="1000" height="667" alt=""><figcaption>coworking with agus while contracting for kairos</figcaption></figure>
-      <figure><img src="img/course-rooftop.jpg" width="1000" height="667" alt=""><figcaption>running the course</figcaption></figure>
-      <figure><img src="img/course-group.jpg" width="1000" height="667" alt=""><figcaption>the people who came</figcaption></figure>
-      <figure><img src="img/debate-panel.jpg" width="1000" height="667" alt=""><figcaption>superintelligence debate</figcaption></figure>
-      <figure><img src="img/debate-audience.jpg" width="1000" height="667" alt=""><figcaption>the audience voted live every round</figcaption></figure>
-      <figure><img src="img/forum-talk.jpg" width="1000" height="667" alt=""><figcaption>agustín at platanus forum '26</figcaption></figure>
-      <figure><img src="img/forum-audience.jpg" width="1000" height="667" alt=""><figcaption>100 founders listening</figcaption></figure>
-      <figure><img src="img/london.jpg" width="1000" height="667" alt=""><figcaption>random pic in london</figcaption></figure>
-      <figure><img src="img/sf.jpg" width="1000" height="667" alt=""><figcaption>in sf</figcaption></figure>
-      <figure><img src="img/hack-audience.jpg" width="1000" height="667" alt=""><figcaption>platanus hack 26, santiago</figcaption></figure>
-      <figure><img src="img/hack-kairos.jpg" width="1000" height="667" alt=""><figcaption>presenting the cool sponsors</figcaption></figure>
-    </div>
   </div>
-  <p class="note" aria-hidden="true"><span class="h"></span><span class="t"></span><svg width="40" height="26" viewBox="0 0 40 26" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2a282c" stroke-width="6"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></g><g stroke="#b8bbc3" stroke-width="1.6"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></g></svg></p>
 </main>
 <script>
 (() => {
-  const INK = [184, 187, 195], PAPER = [42, 40, 44];
-  const DOT = 3;   // halftone period in screen px, like the home's print
-  const PAD = 22;  // room around a photo for its tape
-  const main = document.querySelector('main'), col = document.querySelector('.col');
-  const wall = document.querySelector('.wall'), note = document.querySelector('.note');
-  const rnd = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
-  // tape like the home's: one strip across the top, or across one or two corners
-  const TAPES = [['tc'], ['tl', 'tr'], ['tl'], ['tc'], ['tr'], ['tl', 'br'], ['tc'], ['tr'], ['tl', 'tr'], ['tc'], ['tl'], ['tr', 'bl']];
-
-  const figs = [...wall.querySelectorAll('figure')].map((el, i) => {
-    const img = el.querySelector('img');
-    const f = { el, img, i, ar: +img.getAttribute('width') / +img.getAttribute('height'), cap: el.querySelector('figcaption').textContent, tapes: TAPES[i % TAPES.length] };
-    f.r = (rnd(i, 1) < 0.5 ? -1 : 1) * (0.8 + rnd(i, 2) * 3.4);
-    el.style.setProperty('--r', f.r.toFixed(2) + 'deg');
-    f.small = document.createElement('canvas');
-    f.big = document.createElement('canvas');
-    f.big.className = 'hb';
-    el.append(f.small, f.big);
-    f.ready = img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok) => { img.onload = ok; img.onerror = ok; });
-    return f;
-  });
-
-  // a torn strip of tape, centered on (cx, cy), in css px of the canvas
-  function tapePath(c, cx, cy, len, th, ang, seed) {
-    c.save(); c.translate(cx, cy); c.rotate(ang); c.beginPath();
-    const hl = len / 2, ht = th / 2;
-    c.moveTo(-hl + rnd(seed, 1) * 1.5, -ht);
-    c.lineTo(hl - rnd(seed, 2) * 1.5, -ht);
-    c.lineTo(hl + (rnd(seed, 11) - 0.5) * 2, 0);
-    c.lineTo(hl - rnd(seed, 3) * 1.5, ht);
-    c.lineTo(-hl + rnd(seed, 4) * 1.5, ht);
-    c.lineTo(-hl + (rnd(seed, 12) - 0.5) * 2, 0);
-    c.closePath(); c.fill(); c.restore();
-  }
-
-  // photo + tape printed together: one silver dot per screen cell, light parts
-  // get big dots; the photo hides what is under it, the tape lets it show
-  function print(f, cv, w, h, scale) {
-    const dpr = devicePixelRatio, k = dpr * scale;
-    const W = Math.round((w + PAD * 2) * k), H = Math.round((h + PAD * 2) * k);
-    if (cv.width === W && cv.height === H && cv.done) return;
-    cv.width = W; cv.height = H; cv.done = true;
-    const c = cv.getContext('2d', { willReadFrequently: true });
-    c.drawImage(f.img, PAD * k, PAD * k, w * k, h * k);
-    const photo = c.getImageData(0, 0, W, H).data;
-    c.clearRect(0, 0, W, H);
-    c.setTransform(k, 0, 0, k, 0, 0);
-    c.fillStyle = '#fff';
-    const L = 42, T = 12;
-    for (const [j, t] of f.tapes.entries()) {
-      const s = f.i * 7 + j;
-      const a = (rnd(s, 4) - 0.5) * 0.14;
-      if (t === 'tc') tapePath(c, PAD + w / 2 + (rnd(s, 5) - 0.5) * w * 0.25, PAD + 1, L + 4, T, a, s);
-      if (t === 'tl') tapePath(c, PAD + 4, PAD + 4, L, T, -0.76 + a, s);
-      if (t === 'tr') tapePath(c, PAD + w - 4, PAD + 4, L, T, 0.76 + a, s);
-      if (t === 'br') tapePath(c, PAD + w - 4, PAD + h - 4, L, T, -0.76 + a, s);
-      if (t === 'bl') tapePath(c, PAD + 4, PAD + h - 4, L, T, 0.76 + a, s);
-    }
-    const tape = c.getImageData(0, 0, W, H).data;
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    const out = c.createImageData(W, H), p = out.data;
-    const P = DOT * dpr, q = (2 * Math.PI) / P, ca = Math.cos(Math.PI / 4) * q, sa = Math.sin(Math.PI / 4) * q;
-    const x0 = PAD * k, y0 = PAD * k, x1 = (PAD + w) * k, y1 = (PAD + h) * k;
-    let seed = 1 + f.i * 7919;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const o = (y * W + x) * 4;
-      const inPhoto = x >= x0 && x < x1 && y >= y0 && y < y1;
-      const ta = tape[o + 3] / 255;
-      if (!inPhoto && ta < 0.01) continue;
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      const r1 = seed / 4294967296;
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      const sand = ((seed / 4294967296) < 0.64 ? 0.9 : 0.08) * ta;  // the tape's ink
-      let a = 0;
-      if (inPhoto) {
-        const lum = Math.pow(photo[o] / 255, 1.45);
-        const s = 0.5 - (Math.cos(x * ca - y * sa) + Math.cos(x * sa + y * ca)) * 0.25 + (r1 - 0.5) * 0.22;
-        a = Math.min(1, Math.max(0, (lum - s) * 5 + 0.5));
-        a = a * (1 - ta * 0.8) + sand;
-        a = Math.min(1, a);
-        p[o] = PAPER[0] + (INK[0] - PAPER[0]) * a; p[o + 1] = PAPER[1] + (INK[1] - PAPER[1]) * a; p[o + 2] = PAPER[2] + (INK[2] - PAPER[2]) * a; p[o + 3] = 255;
-      } else {
-        p[o] = INK[0]; p[o + 1] = INK[1]; p[o + 2] = INK[2]; p[o + 3] = sand * 255;
-      }
-    }
-    c.putImageData(out, 0, 0);
-  }
-
-  // the collage: an irregular grid, every photo nudged and tilted a little and
-  // overlapping its neighbours, like the home's "me"
-  const boxes = new Map();
-  // Wide screens: the text scrolls, the tree and the collage stay put beside it.
-  function layout() {
-    unzoom();
-    const root = document.documentElement;
-    const F = parseFloat(getComputedStyle(root).getPropertyValue('--F')) || 16;
-    const vh = innerHeight;
-    const cr = col.getBoundingClientRect();
-    const room = innerWidth - F - 28 - (cr.right + 44);
-    const wide = innerWidth >= 980 && room >= 240;
-    document.body.classList.toggle('wide', wide);
-    const A = wide ? room : cr.width;
-    const Hmax = wide ? vh - 2 * F - 56 : 1e9;
-    let n = 2, w = Math.min(cr.width / 2 * 0.9, 999);
-    if (wide) {
-      let best = -1;
-      for (let k = 2; k <= 4; k++) {
-        const rows = Math.ceil(figs.length / k), cw = A / k;
-        const byH = ((Hmax - 18 - 10 * (rows - 1)) / ((rows - 1) * 0.92 + 1.3)) * 1.45;
-        const ww = Math.min(cw * 0.92, 190, byH);
-        const score = ww * (1 - 0.04 * rows);
-        if (score > best) { best = score; n = k; w = ww; }
-      }
-    }
-    const cw = A / n;
-    let y = 0, rowH = 0, bottom = 0;
-    figs.forEach((f, i) => {
-      const c = i % n;
-      if (c === 0 && i) { y += rowH * 0.92 + 10; rowH = 0; }
-      const h = w / f.ar;
-      const x = c * cw + (cw - w) / 2 + (rnd(i, 6) - 0.5) * (cw - w + 16);
-      const yy = y + 9 + (rnd(i, 7) - 0.5) * 18 + (c % 2 ? h * 0.3 : 0);
-      rowH = Math.max(rowH, h);
-      Object.assign(f.el.style, { left: x - PAD + 'px', top: yy - PAD + 'px', width: w + PAD * 2 + 'px', height: h + PAD * 2 + 'px', zIndex: 1 + Math.floor(rnd(i, 8) * 9) });
-      boxes.set(f, { x, y: yy, w, h });
-      bottom = Math.max(bottom, yy + h);
-    });
-    if (wide) {
-      const wt = Math.max(F + 28, (vh - bottom) / 2);
-      Object.assign(wall.style, { left: cr.right + 44 + 'px', top: wt + 'px', width: A + 'px', height: bottom + 'px', marginTop: '' });
-    } else {
-      Object.assign(wall.style, { left: '', top: '', width: '', height: bottom + 30 + 'px', marginTop: '44px' });
-    }
-    for (const f of figs) f.ready.then(() => { const b = boxes.get(f); print(f, f.small, b.w, b.h, 1); });
-  }
-
-  // the mouse (or a tap) enlarges and straightens a photo and shows its note
-  let zoomed = null;
-  function zoom(f) {
-    if (zoomed === f) return;
-    unzoom();
-    zoomed = f;
-    const b = boxes.get(f), wr = wall.getBoundingClientRect(), mr = main.getBoundingClientRect();
-    const F = 16, maxW = Math.min(560, innerWidth - 2 * F - 32);
-    const S = Math.max(1.3, Math.min(maxW / b.w, (innerHeight - 2 * F - 150) / b.h));
-    const W = b.w * S, H = b.h * S;
-    const cx = wr.left + b.x + b.w / 2, cy = wr.top + b.y + b.h / 2;
-    const nx = Math.min(Math.max(cx, F + 16 + W / 2), innerWidth - F - 16 - W / 2);
-    const ny = Math.min(Math.max(cy, F + 90 + H / 2), innerHeight - F - 20 - H / 2);
-    f.el.style.transform = `translate(${nx - cx}px,${ny - cy}px) scale(${S}) rotate(0deg)`;
-    f.el.classList.add('big');
-    f.ready.then(() => print(f, f.big, b.w, b.h, S));
-    // the note goes above the photo, on the side away from the text, so it
-    // never lands on a line of the list
-    note.querySelector('.h').textContent = note.querySelector('.t').textContent = f.cap;
-    note.style.left = '0px';  // measure it with room to spare, not squeezed against an edge
-    const nw = note.offsetWidth, nh = note.offsetHeight;
-    const tr = col.getBoundingClientRect();
-    const L = nx - W / 2, R = nx + W / 2, T = ny - H / 2, B = ny + H / 2;
-    const spots = [[R - nw, T - nh + 4], [L, T - nh + 4], [R - nw, B + 6], [L, B + 6]];
-    const clear = ([x, y]) => y > F && y + nh < innerHeight - F && (x > tr.right + 8 || x + nw < tr.left - 8 || y + nh < tr.top - 4 || y > tr.bottom + 4);
-    const [x, y] = spots.find(clear) || spots[0];
-    note.style.left = x - mr.left + 'px';
-    note.style.top = y - mr.top + 'px';
-    note.classList.add('on');
-  }
-  function unzoom() {
-    if (!zoomed) return;
-    zoomed.el.classList.remove('big');
-    zoomed.el.style.transform = '';
-    note.classList.remove('on');
-    zoomed = null;
-  }
-  // a click puts an enlarged photo back; it stays small until the mouse leaves
-  // it, so the next photo is easy to reach
-  let dismissed = null;
-  for (const f of figs) {
-    f.el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && dismissed !== f && zoom(f));
-    f.el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; if (dismissed === f) dismissed = null; if (zoomed === f) unzoom(); });
-    f.el.addEventListener('click', (e) => {
-      if (zoomed === f) { unzoom(); if (e.pointerType === 'mouse') dismissed = f; }
-      else if (e.pointerType !== 'mouse') zoom(f);
-    });
-  }
-  addEventListener('keydown', (e) => e.key === 'Escape' && unzoom());
-  addEventListener('scroll', () => { unzoom(); mark(); }, { passive: true });
-
-  let t;
-  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 120); });
   // the label of the section being read is the open one
   const secs = [...document.querySelectorAll('section[id]')].filter((s) => document.getElementById('lab-' + s.id));
   function mark() {
@@ -348,9 +123,9 @@ a:hover{text-decoration-thickness:1.6px}
     const on = end ? secs[secs.length - 1] : secs.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop() || secs[0];
     for (const s of secs) document.getElementById('lab-' + s.id).classList.toggle('on', s === on);
   }
-  layout();
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
   mark();
-  document.fonts && document.fonts.ready.then(layout);
 })();
 </script>
 <script src="/js/views.js" defer></script>

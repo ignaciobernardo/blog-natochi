@@ -26,5 +26,4 @@ for h, body in zip(secs[::2], secs[1::2]):
     head += f'<section id="{ids[h]}">\n<h2>{h}</h2>{body}</section>\n\n'
 v = hashlib.sha256(open(CV + '/tree.webp', 'rb').read()).hexdigest()[:8]
 out = rd(D + '/plantilla.html').replace('{{V}}', v).replace('{{CONTENIDO}}', head.strip())
-out = out.replace('src="img/', 'src="/ais/img/')
 open(CV + '/index.html', 'w', encoding='utf-8').write(out)
