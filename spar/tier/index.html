@@ -51,7 +51,8 @@
   .ghost { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; background: #383838; }
   body.dragging, body.dragging * { cursor: grabbing !important; }
 
-  .info { position: sticky; top: 24px; background: var(--row); padding: 20px; max-height: calc(100vh - 48px); overflow: auto; }
+  .info { position: sticky; top: 24px; display: grid; gap: 16px; align-content: start; max-height: calc(100vh - 48px); overflow: auto; }
+  .card { position: relative; min-width: 0; background: var(--row); padding: 20px; }
   .info .hint { margin: 0; color: var(--dim); }
   .info .hint + .hint { margin-top: 12px; }
   .info h2 { font-size: 20px; line-height: 1.2; font-weight: 500; margin: 0 36px 0 0; }
@@ -59,6 +60,7 @@
   .info .meta { color: var(--dim); margin-top: 8px; font-size: 15px; }
   .info h3 { font-size: 15px; font-weight: 500; margin: 16px 0 0; }
   .info h3 + p { margin-top: 2px; }
+  .card > h3:first-child { margin-top: 0; }
   .close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; font-size: 22px; color: var(--dim); }
   .letters { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 18px; }
   .letters button { height: 40px; border-radius: 6px; background: var(--c); color: #121212; }
@@ -80,7 +82,8 @@
     h1 { font-size: 27px; }
     .save { margin-left: 0; }
     .cols { grid-template-columns: minmax(0, 1fr); }
-    .info { position: fixed; z-index: 20; top: auto; left: 8px; right: 8px; bottom: 8px; max-height: 62vh; background: #262626; border-radius: 14px; box-shadow: 0 10px 40px #000; padding: 16px; }
+    .info { position: fixed; z-index: 20; top: auto; left: 8px; right: 8px; bottom: 8px; max-height: 62vh; gap: 10px; background: #000; border-radius: 14px; box-shadow: 0 10px 40px #000; }
+    .card { background: #262626; border-radius: 14px; padding: 16px; }
     .info.empty { display: none; }
     .tier { grid-template-columns: 44px 1fr; }
     .chip { width: 86px; }
@@ -344,11 +347,11 @@ const org = (o) => {
 function drawInfo() {
   info.classList.toggle("empty", !selected);
   if (!selected) {
-    info.innerHTML = `<p class="hint">Drag a project to a row, or select it to read about it here.</p><p class="hint">With a project selected, press its letter or 1 to 7 to rank it. Arrows move it, and Backspace takes it out.</p>`;
+    info.innerHTML = `<div class="card"><p class="hint">Drag a project to a row, or select it to read about it here.</p><p class="hint">With a project selected, press its letter or 1 to 7 to rank it. Arrows move it, and Backspace takes it out.</p></div>`;
     return;
   }
   const p = P[selected], l = tierOf(selected), pick = list.picks.includes(selected), n = notes[selected] || {}, q = QUESTIONS[selected];
-  info.innerHTML = `
+  info.innerHTML = `<div class="card">
     <button class="close" data-act="close" aria-label="Close">×</button>
     <h2>${esc(p.t)}</h2>
     <p class="meta">${esc(p.m)} · ${q ? `${q} question${q > 1 ? "s" : ""}` : "no questions of its own"}${p.few ? " · few applications so far" : ""}</p>
@@ -362,8 +365,10 @@ function drawInfo() {
     <p>${out(SPAR + p.id + "/", "Open on SPAR")}</p>
     ${n.why ? `<h3>Why you</h3><p>${esc(n.why)}</p>` : ""}
     ${n.watch ? `<h3>Watch out</h3><p>${esc(n.watch)}</p>` : ""}
+    </div>
+    <div class="card">
     <h3>${MENTORS[selected].length > 1 ? "Mentors" : "Mentor"}</h3>
-    ${MENTORS[selected].map(([name, who, orgs, url]) => `<div class="mentor"><p>${url ? out(url, name) : esc(name)}</p><p class="who">${esc(who)}</p><div class="orgs">${orgs.split(" ").map(org).join("")}</div></div>`).join("")}`;
+    ${MENTORS[selected].map(([name, who, orgs, url]) => `<div class="mentor"><p>${url ? out(url, name) : esc(name)}</p><p class="who">${esc(who)}</p><div class="orgs">${orgs.split(" ").map(org).join("")}</div></div>`).join("")}</div>`;
 }
 const select = (k) => { selected = k; draw(); drawInfo(); info.scrollTop = 0; };
 
