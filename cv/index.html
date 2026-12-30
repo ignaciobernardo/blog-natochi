@@ -48,15 +48,15 @@ main{position:relative;z-index:1;min-height:100svh}
 .tree .lab a:hover{text-decoration:underline 1px;text-underline-offset:.3em}
 .tree .lab.on{font-weight:700}
 .tree .lab.on a::after{content:"."}
-#lab-transition{top:51%}
-#lab-experience{top:57.85%}
+#lab-experience{top:51%}
+#lab-transition{top:57.85%}
 #lab-projects{top:64.7%}
 
-.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 150px);width:calc(100vw - var(--tx) - var(--tw) * .768 - 150px - var(--F) - 48px);
-  padding:84px 0 110px}
+.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 178px);width:calc(100vw - var(--tx) - var(--tw) * .768 - 178px - var(--F) - 48px);
+  padding:84px 0 70px}
 h1.name,h2,.t{font-size:1em;font-weight:700}
-section{scroll-margin-top:56px}
-section+section,header+section{margin-top:2.6em}
+@media screen{.js .panel:not(.open){display:none}}
+section+section,.panel{margin-top:2.6em}
 h2{margin-bottom:.7em}
 h2::after{content:"."}
 .entry+.entry{margin-top:1.5em}
@@ -97,7 +97,7 @@ a:hover{text-decoration-thickness:1.6px}
   .text{-webkit-mask-image:none;mask-image:none}
   .mark{background:none}
   .dates{margin-left:auto;flex-basis:auto}
-  section+section,header+section{margin-top:1.5em}
+  section+section,.panel{margin-top:1.5em}
   .entry+.entry{margin-top:.8em}
   .lg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -106,7 +106,7 @@ a:hover{text-decoration-thickness:1.6px}
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="frame" aria-hidden="true"></div>
-<nav class="tree"><p class="lab on" id="lab-transition"><a href="#transition">career transition</a></p><p class="lab" id="lab-experience"><a href="#experience">experience</a></p><p class="lab" id="lab-projects"><a href="#projects">projects</a></p></nav>
+<nav class="tree"><p class="lab on" id="lab-experience"><a href="#experience">working experience</a></p><p class="lab" id="lab-transition"><a href="#transition">career transition</a></p><p class="lab" id="lab-projects"><a href="#projects">projects &amp; awards</a></p></nav>
 <main>
   <div class="col">
     <div class="text">
@@ -115,24 +115,9 @@ a:hover{text-decoration-thickness:1.6px}
   <p class="contact"><a href="mailto:cv@natochi.cv">cv@natochi.cv</a> · <a href="https://natochi.cv" target="_blank" rel="noopener">natochi.cv</a> · <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">linkedin.com/in/natochi</a> · <a href="https://x.com/natochi_" target="_blank" rel="noopener">x.com/natochi_</a></p>
 </header>
 
-<section id="transition">
-<h2>Career transition into AI safety</h2>
-
-<div class="head lead"><span class="about">Alongside full-time work.</span><span class="dates">Aug 2026 – Present</span></div>
-<ul>
-  <li>Awarded a grant from <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span> (<a href="https://bluedot.org/grants/stof" target="_blank" rel="noopener">Short Timelines Orientation Fund</a>) to move into AI safety operations and program management.</li>
-  <li>Design development contractor for <span class="lw"><span class="lg" style="--l:url(/cv/tinta/kairos.png)" aria-hidden="true"></span><a href="https://kairos-project.org/" target="_blank" rel="noopener">Kairos</a></span> and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/m3.png)" aria-hidden="true"></span><a href="https://m3fellowship.com/" target="_blank" rel="noopener">M3 Fellowship</a></span>.</li>
-  <li>Selected for <span class="lw"><span class="lg" style="--l:url(/cv/tinta/genstream.png)" aria-hidden="true"></span><a href="https://genstream.org/" target="_blank" rel="noopener">Gen Stream</a></span> (<span class="mark">3% acceptance rate</span>); helped plan the program's next cohort.</li>
-  <li>Completed the <a href="https://bluedot.org/courses/agi-strategy" target="_blank" rel="noopener">AGI Strategy</a> course by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span> and ran a version at home.</li>
-  <li>Led 6 hackathons in 8 countries in 2026 with AI safety and def/acc tracks, sponsored by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/kairos.png)" aria-hidden="true"></span><a href="https://kairos-project.org/" target="_blank" rel="noopener">Kairos</a></span> and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span>: ~3k applicants, 860 participants and an <span class="mark">85 NPS</span>. A BlueDot <a href="https://bluedot.org/grants/rapid" target="_blank" rel="noopener">rapid grant</a> now funds 20 <span class="nw">one-on-one</span> calls routing participants in Chile into AI safety.</li>
-  <li>Ran two ~100-person events: an <a href="https://agi.platan.us/" target="_blank" rel="noopener">AI safety debate</a> (200 applicants) and <a href="https://forum.platan.us/" target="_blank" rel="noopener">a talk</a> by <span class="nw"><a href="https://www.linkedin.com/in/agucova/" target="_blank" rel="noopener">Agustín Covarrubias</a> (Kairos).</span></li>
-  <li>Coworked at <span class="lw"><span class="lg" style="--l:url(/cv/tinta/lisa.png)" aria-hidden="true"></span><a href="https://www.safeai.org.uk/" target="_blank" rel="noopener">LISA</a></span> (London) and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/constellation.png)" aria-hidden="true"></span><a href="https://constellation.org/" target="_blank" rel="noopener">Constellation</a></span> (Berkeley).</li>
-</ul>
-
-</section>
-
-<section id="experience">
-<h2>Experience</h2>
+<div class="panel" id="p-experience">
+<section>
+<h2>Working experience</h2>
 
 <div class="entry">
   <div class="head"><span class="lw"><span class="lg" style="--l:url(/cv/tinta/platanus.png)" aria-hidden="true"></span><a class="t" href="https://platan.us/" target="_blank" rel="noopener">Platanus</a></span><span class="role">Generalist</span><span class="dates">Feb 2026 – Dec 2026</span></div>
@@ -172,8 +157,28 @@ a:hover{text-decoration-thickness:1.6px}
 </div>
 
 </section>
+</div>
 
-<section id="projects">
+<div class="panel" id="p-transition">
+<section>
+<h2>Career transition into AI safety</h2>
+
+<div class="head lead"><span class="about">Alongside full-time work.</span><span class="dates">Aug 2026 – Present</span></div>
+<ul>
+  <li>Awarded a grant from <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span> (<a href="https://bluedot.org/grants/stof" target="_blank" rel="noopener">Short Timelines Orientation Fund</a>) to move into AI safety operations and program management.</li>
+  <li>Design development contractor for <span class="lw"><span class="lg" style="--l:url(/cv/tinta/kairos.png)" aria-hidden="true"></span><a href="https://kairos-project.org/" target="_blank" rel="noopener">Kairos</a></span> and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/m3.png)" aria-hidden="true"></span><a href="https://m3fellowship.com/" target="_blank" rel="noopener">M3 Fellowship</a></span>.</li>
+  <li>Selected for <span class="lw"><span class="lg" style="--l:url(/cv/tinta/genstream.png)" aria-hidden="true"></span><a href="https://genstream.org/" target="_blank" rel="noopener">Gen Stream</a></span> (<span class="mark">3% acceptance rate</span>); helped plan the program's next cohort.</li>
+  <li>Completed the <a href="https://bluedot.org/courses/agi-strategy" target="_blank" rel="noopener">AGI Strategy</a> course by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span> and ran a version at home.</li>
+  <li>Led 6 hackathons in 8 countries in 2026 with AI safety and def/acc tracks, sponsored by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/kairos.png)" aria-hidden="true"></span><a href="https://kairos-project.org/" target="_blank" rel="noopener">Kairos</a></span> and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span>: ~3k applicants, 860 participants and an <span class="mark">85 NPS</span>. A BlueDot <a href="https://bluedot.org/grants/rapid" target="_blank" rel="noopener">rapid grant</a> now funds 20 <span class="nw">one-on-one</span> calls routing participants in Chile into AI safety.</li>
+  <li>Ran two ~100-person events: an <a href="https://agi.platan.us/" target="_blank" rel="noopener">AI safety debate</a> (200 applicants) and <a href="https://forum.platan.us/" target="_blank" rel="noopener">a talk</a> by <span class="nw"><a href="https://www.linkedin.com/in/agucova/" target="_blank" rel="noopener">Agustín Covarrubias</a> (Kairos).</span></li>
+  <li>Coworked at <span class="lw"><span class="lg" style="--l:url(/cv/tinta/lisa.png)" aria-hidden="true"></span><a href="https://www.safeai.org.uk/" target="_blank" rel="noopener">LISA</a></span> (London) and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/constellation.png)" aria-hidden="true"></span><a href="https://constellation.org/" target="_blank" rel="noopener">Constellation</a></span> (Berkeley).</li>
+</ul>
+
+</section>
+</div>
+
+<div class="panel" id="p-projects">
+<section>
 <h2>Projects</h2>
 
 <div class="entry">
@@ -185,8 +190,7 @@ a:hover{text-decoration-thickness:1.6px}
 </div>
 
 </section>
-
-<section id="awards">
+<section>
 <h2>Awards</h2>
 
 <ul>
@@ -194,21 +198,24 @@ a:hover{text-decoration-thickness:1.6px}
 </ul>
 
 </section>
+</div>
     </div>
   </div>
 </main>
 <script>
 (() => {
-  // the label of the section being read is the open one
-  const secs = [...document.querySelectorAll('section[id]')].filter((s) => document.getElementById('lab-' + s.id));
-  function mark() {
-    const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && innerWidth >= 980;
-    const on = end ? secs[secs.length - 1] : secs.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop() || secs[0];
-    for (const s of secs) document.getElementById('lab-' + s.id).classList.toggle('on', s === on);
+  // each label on the tree opens its own text and closes the others, like the home
+  const ids = ['experience', 'transition', 'projects'];
+  function show() {
+    const h = location.hash.slice(1), on = ids.includes(h) ? h : ids[0];
+    for (const id of ids) {
+      document.getElementById('p-' + id).classList.toggle('open', id === on);
+      document.getElementById('lab-' + id).classList.toggle('on', id === on);
+    }
+    scrollTo(0, 0);
   }
-  addEventListener('scroll', mark, { passive: true });
-  addEventListener('resize', mark);
-  mark();
+  addEventListener('hashchange', show);
+  show();
 })();
 </script>
 <script src="/js/views.js" defer></script>

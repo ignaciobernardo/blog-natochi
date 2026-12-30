@@ -48,15 +48,15 @@ main{position:relative;z-index:1;min-height:100svh}
 .tree .lab a:hover{text-decoration:underline 1px;text-underline-offset:.3em}
 .tree .lab.on{font-weight:700}
 .tree .lab.on a::after{content:"."}
-#lab-transition{top:51%}
-#lab-experience{top:57.85%}
+#lab-experience{top:51%}
+#lab-transition{top:57.85%}
 #lab-projects{top:64.7%}
 
-.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 150px);width:calc(100vw - var(--tx) - var(--tw) * .768 - 150px - var(--F) - 48px);
-  padding:84px 0 110px}
+.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 178px);width:calc(100vw - var(--tx) - var(--tw) * .768 - 178px - var(--F) - 48px);
+  padding:84px 0 70px}
 h1.name,h2,.t{font-size:1em;font-weight:700}
-section{scroll-margin-top:56px}
-section+section,header+section{margin-top:2.6em}
+@media screen{.js .panel:not(.open){display:none}}
+section+section,.panel{margin-top:2.6em}
 h2{margin-bottom:.7em}
 h2::after{content:"."}
 .entry+.entry{margin-top:1.5em}
@@ -97,7 +97,7 @@ a:hover{text-decoration-thickness:1.6px}
   .text{-webkit-mask-image:none;mask-image:none}
   .mark{background:none}
   .dates{margin-left:auto;flex-basis:auto}
-  section+section,header+section{margin-top:1.5em}
+  section+section,.panel{margin-top:1.5em}
   .entry+.entry{margin-top:.8em}
   .lg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -106,7 +106,7 @@ a:hover{text-decoration-thickness:1.6px}
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="frame" aria-hidden="true"></div>
-<nav class="tree"><p class="lab on" id="lab-transition"><a href="#transition">career transition</a></p><p class="lab" id="lab-experience"><a href="#experience">experience</a></p><p class="lab" id="lab-projects"><a href="#projects">projects</a></p></nav>
+<nav class="tree"><p class="lab on" id="lab-experience"><a href="#experience">working experience</a></p><p class="lab" id="lab-transition"><a href="#transition">career transition</a></p><p class="lab" id="lab-projects"><a href="#projects">projects &amp; awards</a></p></nav>
 <main>
   <div class="col">
     <div class="text">
@@ -116,16 +116,18 @@ a:hover{text-decoration-thickness:1.6px}
 </main>
 <script>
 (() => {
-  // the label of the section being read is the open one
-  const secs = [...document.querySelectorAll('section[id]')].filter((s) => document.getElementById('lab-' + s.id));
-  function mark() {
-    const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && innerWidth >= 980;
-    const on = end ? secs[secs.length - 1] : secs.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop() || secs[0];
-    for (const s of secs) document.getElementById('lab-' + s.id).classList.toggle('on', s === on);
+  // each label on the tree opens its own text and closes the others, like the home
+  const ids = ['experience', 'transition', 'projects'];
+  function show() {
+    const h = location.hash.slice(1), on = ids.includes(h) ? h : ids[0];
+    for (const id of ids) {
+      document.getElementById('p-' + id).classList.toggle('open', id === on);
+      document.getElementById('lab-' + id).classList.toggle('on', id === on);
+    }
+    scrollTo(0, 0);
   }
-  addEventListener('scroll', mark, { passive: true });
-  addEventListener('resize', mark);
-  mark();
+  addEventListener('hashchange', show);
+  show();
 })();
 </script>
 <script src="/js/views.js" defer></script>
