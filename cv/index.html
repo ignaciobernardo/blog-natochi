@@ -1,473 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cv - ernesto bernardo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ernesto Ignacio Bernardo · CV</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://natochi.cv/cv/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://natochi.cv/cv/">
+<meta property="og:title" content="Ernesto Ignacio Bernardo · CV">
+<meta name="twitter:card" content="summary">
+<!-- CV v2. A mention is <a class="m" href="…" data-logo="file">Name</a>; the script below dresses it.
+     Default ("flecha", after noahzender.com): name, logo, faint arrow.
+     ?estilo=tinta (after matthewhamilton.dev): logo before the name, on a tint of the brand's colour.
+     PDF: ./pdf.sh (default) or ./pdf.sh tinta (headless Chrome, A4). -->
+<style>
+@font-face{font-family:Geist;src:url(v2/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:block;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Geist;src:url(v2/fonts/geist-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:block;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://natochi.cv/cv">
-    <meta property="og:title" content="ernesto ignacio bernardo — cv">
-    <meta property="og:description" content="dropout, builder, fund manager.">
-    <meta property="og:image" content="https://natochi.cv/og-image.png">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://natochi.cv/cv">
-    <meta property="twitter:title" content="ernesto ignacio bernardo — cv">
-    <meta property="twitter:description" content="dropout, builder, fund manager.">
-    <meta property="twitter:image" content="https://natochi.cv/og-image.png">
+:root{--bg:#fafaf9;--ink:#1c1917;--body:#44403c;--mut:#78716c;--faint:#d6d3d1;--line:#a8a29e}
+*{box-sizing:border-box}
+html{font-size:16px;background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--mut);font-family:Geist,ui-sans-serif,system-ui,sans-serif;line-height:1.625;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{max-width:44rem;margin:0 auto;padding:5rem 2rem 7rem}
+p{margin:0}
+a{color:inherit}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+h1{margin:0;font-size:1rem;font-weight:500;letter-spacing:-.025em;color:var(--ink)}
+.contact{margin-top:.125rem}
+.contact a{text-decoration:none}
+.contact a:hover{color:var(--ink)}
 
-    <style>
-        @page { size: A4; margin: 0; }
+h2{margin:3.25rem 0 .75rem;font-size:1rem;font-weight:500;letter-spacing:-.025em;color:var(--mut)}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+.entry+.entry{margin-top:1.375rem}
+.t{color:var(--ink);font-weight:600}
+/* entry head: company (semibold) · role (ink) ............ dates (grey) */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem}
+.role{color:var(--ink)}
+.role::before{content:"·";color:var(--line);margin-right:.5rem}
+.dates{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.about{color:var(--mut)}
+/* what I did reads darker than what the company is */
+li{color:var(--body)}
+.entry ul,.lead+ul{margin-top:.375rem}
 
-        ::selection { background: #ff8800; color: #1a1a1a; }
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;padding-left:1.05em}
+li::before{content:"•";position:absolute;left:.1em;color:var(--line)}
+li+li{margin-top:.25rem}
 
-        html, body {
-            background-color: #1a1a1a;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
+/* a name: semibold ink, its logo, a faint arrow */
+.m{display:inline-flex;align-items:center;gap:.25rem;vertical-align:baseline;color:var(--ink);font-weight:600;text-decoration:none;text-underline-offset:2px;text-decoration-color:var(--line)}
+.m:hover{text-decoration:underline}
+.m img{width:1rem;height:1rem;border-radius:3px;object-fit:contain;transform:translateY(-1px)}
+.m .ar{color:var(--faint);font-size:.75rem;line-height:1;font-weight:400}
+.m:hover .ar{color:var(--mut)}
+/* tinta: logo first, the name on a light wash of the brand colour */
+.tinta .m{display:inline;white-space:nowrap;padding:.08em .24em;background:color-mix(in srgb,var(--c,#78716c) 17%,transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color .15s ease-out,box-shadow .15s ease-out}
+.tinta .m:hover{text-decoration:none;background:color-mix(in srgb,var(--c,#78716c) 30%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c,#78716c) 30%,transparent)}
+.tinta .m img{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-right:.3em;border-radius:2px;transform:none}
+/* a plain link inside a sentence */
+.u{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:2px}
+.u:hover{color:var(--ink);text-decoration-color:var(--line)}
+.nw{white-space:nowrap}
 
-        body {
-            font-family: 'IBM Plex Mono', monospace;
-            color: #e5e5e5;
-            font-size: 11.5px;
-            line-height: 1.65;
-            padding: 1.5cm 1.8cm;
-            min-height: 100vh;
-        }
+@media screen and (max-width:560px){
+  main{padding:3rem 1.25rem 5rem}
+  .dates{margin-left:0;flex-basis:100%}
+}
 
-        /* ── Back link (screen only) ── */
-        .back-link {
-            font-size: 10px;
-            color: rgba(229,229,229,0.35);
-            margin-bottom: 1.8cm;
-            display: block;
-        }
-
-        .back-link a {
-            color: rgba(229,229,229,0.35);
-            text-decoration: none;
-            transition: color 0.2s, background-color 0.2s;
-        }
-
-        .back-link a:hover {
-            color: #e5e5e5;
-            background-color: #FF8800;
-        }
-
-        /* ── Cal link (screen only) ── */
-        .cal-link {
-            position: fixed;
-            top: 1.5cm;
-            right: 1.8cm;
-            font-size: 10px;
-            color: rgba(229,229,229,0.35);
-            text-decoration: none;
-            text-align: right;
-            line-height: 1.5;
-            z-index: 100;
-            transition: color 0.2s;
-        }
-
-        .cal-link span {
-            color: #FF8800;
-            text-decoration: underline;
-            transition: color 0.2s, background-color 0.2s;
-        }
-
-        .cal-link:hover span {
-            color: #e5e5e5;
-            background-color: #FF8800;
-            text-decoration: none;
-        }
-
-        @media (max-width: 600px) { .cal-link { display: none; } }
-
-        /* ── Name ── */
-        .cv-name {
-            font-size: 20px;
-            font-weight: 700;
-            color: #e5e5e5;
-            margin-bottom: 5px;
-        }
-
-        .cv-name a {
-            color: #e5e5e5;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(229,229,229,0.3);
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .cv-name a:hover { color: #FF8800; border-color: #FF8800; }
-
-        .cv-name-sub {
-            font-size: 10px;
-            color: rgba(229,229,229,0.35);
-            margin-bottom: 22px;
-        }
-
-        .cv-name-sub a {
-            color: #FF8800;
-            text-decoration: underline;
-            transition: color 0.2s, background-color 0.2s;
-            padding: 1px 3px;
-        }
-
-        .cv-name-sub a:hover {
-            color: #e5e5e5;
-            background-color: #FF8800;
-            text-decoration: none;
-        }
-
-        /* ── Sections ── */
-        .cv-section-label {
-            font-size: 9px;
-            font-weight: 400;
-            color: rgba(229,229,229,0.3);
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            padding-bottom: 5px;
-            border-bottom: 1px solid rgba(229,229,229,0.1);
-            margin: 20px 0 11px 0;
-        }
-
-        /* ── Entry grid ── */
-        .cv-entry {
-            display: grid;
-            grid-template-columns: 175px 1fr;
-            gap: 0 16px;
-            margin-bottom: 13px;
-        }
-
-        .cv-company {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #FF8800;
-            text-decoration: underline;
-            display: block;
-            line-height: 1.4;
-            transition: color 0.2s, background-color 0.2s;
-            padding: 0 3px;
-            margin-left: -3px;
-        }
-
-        .cv-company:hover {
-            color: #e5e5e5;
-            background-color: #FF8800;
-            text-decoration: none;
-        }
-
-        .cv-company-plain {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #e5e5e5;
-            display: block;
-            line-height: 1.4;
-        }
-
-        .cv-role {
-            font-size: 10.5px;
-            color: #e5e5e5;
-            display: block;
-            line-height: 1.4;
-        }
-
-        .cv-meta {
-            font-size: 10px;
-            color: rgba(229,229,229,0.35);
-            display: block;
-            line-height: 1.5;
-            margin-top: 1px;
-        }
-
-        /* ── Bullets ── */
-        .cv-bullets {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .cv-bullets li {
-            font-size: 11px;
-            color: #d4d4d4;
-            line-height: 1.65;
-            padding-left: 12px;
-            position: relative;
-            margin-bottom: 2px;
-        }
-
-        .cv-bullets li::before {
-            content: '-';
-            position: absolute;
-            left: 0;
-            color: rgba(229,229,229,0.25);
-        }
-
-        .cv-bullets li a {
-            color: #FF8800;
-            text-decoration: underline;
-            padding: 1px 3px;
-            transition: color 0.2s, background-color 0.2s;
-        }
-
-        .cv-bullets li a:hover {
-            color: #e5e5e5;
-            background-color: #FF8800;
-            text-decoration: none;
-        }
-
-        /* ── Other things ── */
-        .cv-other-item {
-            font-size: 11px;
-            color: #d4d4d4;
-            line-height: 1.65;
-            padding-left: 12px;
-            position: relative;
-            margin-bottom: 4px;
-        }
-
-        .cv-other-item::before {
-            content: '-';
-            position: absolute;
-            left: 0;
-            color: rgba(229,229,229,0.25);
-        }
-
-        .cv-other-item a {
-            color: #FF8800;
-            text-decoration: underline;
-            padding: 1px 3px;
-            transition: color 0.2s, background-color 0.2s;
-        }
-
-        .cv-other-item a:hover {
-            color: #e5e5e5;
-            background-color: #FF8800;
-            text-decoration: none;
-        }
-
-        /* ── Footer ── */
-        .cv-footer {
-            margin-top: 22px;
-            padding-top: 8px;
-            border-top: 1px solid rgba(229,229,229,0.1);
-            font-size: 10px;
-            color: rgba(229,229,229,0.3);
-        }
-
-        .cv-footer a {
-            color: #FF8800;
-            text-decoration: underline;
-            padding: 1px 3px;
-            transition: color 0.2s, background-color 0.2s;
-        }
-
-        .cv-footer a:hover {
-            color: #e5e5e5;
-            background-color: #FF8800;
-            text-decoration: none;
-        }
-
-        /* ── Stamps (screen only) ── */
-        .stamps-footer {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            pointer-events: none;
-            z-index: 10;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s, visibility 0.3s;
-        }
-
-        .stamp {
-            position: fixed;
-            width: 150px;
-            height: 180px;
-            cursor: grab;
-            pointer-events: all;
-            transform: rotate(var(--rotation, 0deg));
-            transition: transform 0.2s, box-shadow 0.2s;
-            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
-        }
-
-        .stamp:active { cursor: grabbing; z-index: 100; }
-        .stamp img { width: 100%; height: 100%; display: block; object-fit: contain; }
-
-        /* ── Responsive ── */
-        @media (max-width: 600px) {
-            body { padding: 1.2rem; }
-            .cv-entry { grid-template-columns: 1fr; gap: 0.3rem 0; }
-        }
-
-        /* ── Print ── */
-        @media print {
-            .back-link, .cal-link, .stamps-footer { display: none !important; }
-
-            body { padding: 1.5cm 1.8cm; min-height: unset; }
-
-            .cv-company, .cv-bullets li a, .cv-other-item a, .cv-footer a {
-                background: none !important;
-                padding: 0 !important;
-            }
-        }
-    </style>
+@page{size:A4;margin:0}
+@media print{
+  html{font-size:13.4px}
+  body{line-height:1.45}
+  main{max-width:none;padding:13mm 16mm 0}
+  h2{margin:1.5rem 0 .4rem}
+  .entry+.entry{margin-top:.8rem}
+  .entry ul,.lead+ul{margin-top:.15rem}
+  li+li{margin-top:.1rem}
+}
+</style>
 </head>
 <body>
-    <a class="cal-link" href="https://cal.com/natochi" target="_blank" rel="noopener">got a <span>question</span>?<br>book 30min</a>
+<main>
 
-    <span class="back-link"><a href="/">&#8592; Index</a></span>
+<header>
+  <h1>Ernesto Ignacio Bernardo</h1>
+  <p class="contact"><a href="mailto:cv@natochi.cv">cv@natochi.cv</a> · <a href="https://natochi.cv">natochi.cv</a> · <a href="https://www.linkedin.com/in/natochi/">linkedin.com/in/natochi</a> · <a href="https://x.com/natochi_">x.com/natochi_</a></p>
+</header>
 
-    <p class="cv-name">
-        <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">Ernesto Ignacio Bernardo</a>
-    </p>
-    <p class="cv-name-sub">
-        natochi.cv &nbsp;·&nbsp;
-        <a href="mailto:ernesto@indies.cl">ernesto@indies.cl</a> &nbsp;·&nbsp;
-        <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">linkedin</a> &nbsp;·&nbsp;
-        <a href="https://x.com/natochi_" target="_blank" rel="noopener">twitter</a>
-    </p>
+<h2>Career transition into AI safety</h2>
 
-    <!-- Experience -->
-    <p class="cv-section-label">Experience</p>
+<div class="head lead"><span class="about">Alongside full-time work.</span><span class="dates">Aug 2026 – Present</span></div>
+<ul>
+  <li>Awarded a 22k USD grant from <a class="m" href="https://bluedot.org/" data-logo="bluedot.svg">BlueDot</a> (<a class="u" href="https://bluedot.org/grants/stof">Short Timelines Orientation Fund</a>) to move into AI safety operations and program management.</li>
+  <li>Design development contractor for <a class="m" href="https://kairos-project.org/" data-logo="kairos.svg">Kairos</a> and <a class="m" href="https://m3fellowship.com/" data-logo="m3.svg">M3 Fellowship</a>.</li>
+  <li>Selected for <a class="m" href="https://genstream.org/" data-logo="genstream.png">Gen Stream</a> (3% acceptance rate); helped plan the program's next cohort.</li>
+  <li>Completed the <a class="u" href="https://bluedot.org/courses/agi-strategy">AGI Strategy</a> course by <a class="m" href="https://bluedot.org/" data-logo="bluedot.svg">BlueDot</a> and ran a version at home.</li>
+  <li>Led 6 hackathons in 8 countries in 2026 with AI safety and def/acc tracks, sponsored by <a class="m" href="https://kairos-project.org/" data-logo="kairos.svg">Kairos</a> and <a class="m" href="https://bluedot.org/" data-logo="bluedot.svg">BlueDot</a>: ~3k applicants, 860 participants and an 85 NPS. A BlueDot <a class="u" href="https://bluedot.org/grants/rapid">rapid grant</a> now funds 20 <span class="nw">one-on-one</span> calls routing participants in Chile into AI safety.</li>
+  <li>Ran two ~100-person events: an <a class="u" href="https://agi.platan.us/">AI safety debate</a> (200 applicants) and <a class="u" href="https://forum.platan.us/">a talk</a> by <span class="nw"><a class="m" href="https://www.linkedin.com/in/agucova/">Agustín Covarrubias</a> (Kairos).</span></li>
+  <li>Coworked at <a class="m" href="https://www.safeai.org.uk/" data-logo="lisa.png">LISA</a> (London) and <a class="m" href="https://constellation.org/" data-logo="constellation.svg">Constellation</a> (Berkeley).</li>
+</ul>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <a href="https://amigos.sh/" target="_blank" rel="noopener" class="cv-company">Amigos Fund</a>
-            <span class="cv-role">Founder</span>
-            <span class="cv-meta">LatAm · 4/2026 - Present</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>Micro-grant fund for young people building scrappy solutions to important problems.</li>
-            <li>1 week in and we already have 3k USD in committed grant funds.</li>
-        </ul>
-    </div>
+<h2>Experience</h2>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <a href="https://www.zavu.dev/" target="_blank" rel="noopener" class="cv-company">Zavu (Backed by 500)</a>
-            <span class="cv-role">Advisor</span>
-            <span class="cv-meta">San Francisco, US · 2/2026 - Present</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>Helping with founding team hiring and dev community strategy.</li>
-        </ul>
-    </div>
+<div class="entry">
+  <div class="head"><a class="m t" href="https://platan.us/" data-logo="platanus.svg">Platanus</a><span class="role">Generalist</span><span class="dates">Feb 2026 – Dec 2026</span></div>
+  <p class="about">Latin American accelerator fund with a &lt;1% acceptance rate (~0.6% this year).</p>
+  <ul>
+    <li>Owned growth, comms, events, ops, programs and design.</li>
+    <li>Co-led <a class="m" href="https://hack.platan.us/" data-logo="platanus.svg">Platanus Hack</a>, Latin America's largest hackathon overall: secured 170k+ USD in sponsorships and 100k USD in credits from <a class="m" href="https://www.anthropic.com/" data-logo="anthropic.png">Anthropic</a>, <a class="m" href="https://supabase.com/" data-logo="supabase.png">Supabase</a>, <a class="m" href="https://vercel.com/" data-logo="vercel.png">Vercel</a>, <a class="m" href="https://kairos-project.org/" data-logo="kairos.svg">Kairos</a> and others.</li>
+    <li>Built an <a class="u" href="https://kernel.platan.us/">angel co-investing program</a> from scratch: 42k USD committed by the first cohort in six days.</li>
+  </ul>
+</div>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <a href="https://platan.us/" target="_blank" rel="noopener" class="cv-company">Platanus</a>
-            <span class="cv-role">Generalist</span>
-            <span class="cv-meta">LatAm · 2/2026 - Present</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>Leading the <a href="https://hack.platan.us/" target="_blank" rel="noopener">biggest hackathon in LatAm</a>: in two months, secured 100k+ USD in sponsorships + 70k in credits from Anthropic, Supabase, Vercel, etc.</li>
-            <li>Created an <a href="https://kernel.platan.us/" target="_blank" rel="noopener">Angel Co-Investing program</a> from scratch. In just 6 days: 42k USD in committed funds from first cohort applicants.</li>
-            <li>Already scouted my first investment 1 month in (we normally do 10 to 15 investments a year).</li>
-        </ul>
-    </div>
+<div class="entry">
+  <div class="head"><a class="m t" href="https://www.indies.cl/" data-logo="indies.svg">Indies</a><span class="role">Co-founder</span><span class="dates">Jul 2025 – Dec 2026</span></div>
+  <p class="about">Latin America's largest builder community, with 3k+ members.</p>
+  <ul>
+    <li>Ran the region's largest <a class="u" href="https://hack.indies.la/">social-impact hackathon</a>: 1.4k+ applicants, 10k USD raised and 45k USD in credits, with events in five countries simultaneously.</li>
+    <li>Ran <a class="m" href="https://hackinfrafuturo.cl/" data-logo="infra.svg">Hack Infra Futuro</a>, Chile's largest 24-hour hackathon (500+ people), with <a class="m" href="https://velum-labs.com/" data-logo="velum.svg">Velum Labs</a>, <span class="nw">a <a class="m" href="https://www.ycombinator.com/" data-logo="yc.png">YC</a> company</span>; raised 30k+ USD and was covered by <a class="m" href="https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-12-07&amp;NewsID=570454&amp;BodyID=0&amp;PaginaId=14" data-logo="lun.png">Las Últimas Noticias</a>.</li>
+    <li>4k USD in grants, ~1k participants in hackathons and events, <a class="u" href="https://www.df.cl/df-mas/punto-de-partida/indies-los-veinteaneros-que-quieren-financiar-ideas-locas">regional media coverage</a>.</li>
+  </ul>
+</div>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <a href="https://www.indies.cl/" target="_blank" rel="noopener" class="cv-company">Indies.cl</a>
-            <span class="cv-role">Co-founder</span>
-            <span class="cv-meta">Santiago, CL · 07/2025 - Present</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>LatAm's largest builder community (3k+ members).</li>
-            <li>Building the <a href="https://hack.indies.la/" target="_blank" rel="noopener">biggest hackathon for social impact</a>. 1.4k+ applicants. 10k USD raised &amp; 45k in credits. Events in 5 countries simultaneously.</li>
-            <li>Organizing a 500-1k participant IRL hackathon, sponsored by <a href="https://www.ycombinator.com/" target="_blank" rel="noopener">Y Combinator</a> and <a href="https://velum-labs.com/" target="_blank" rel="noopener">Velum Labs</a>.</li>
-        </ul>
-    </div>
+<div class="entry">
+  <div class="head"><a class="m t" href="https://www.asimov.cl/" data-logo="asimov.jpg">Asimov Consultores</a><span class="role">Generalist</span><span class="dates">Feb 2024 – Nov 2025</span></div>
+  <p class="about">Software, design and AI consultancy for public and private organizations.</p>
+  <ul>
+    <li>Closed 3M+ USD in contracts with public institutions and international companies with a three-person team, and project-managed several of them; single-handedly opened six new countries.</li>
+    <li>First-ever recipient of the company's full-ride university scholarship.</li>
+  </ul>
+</div>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <a href="https://3x10.lat/" target="_blank" rel="noopener" class="cv-company">3x10</a>
-            <span class="cv-role">Co-founder</span>
-            <span class="cv-meta">LatAm · 10/2025 - 3/2026</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>Gave $4k in grants. <a href="https://www.df.cl/df-mas/punto-de-partida/indies-los-veinteaneros-que-quieren-financiar-ideas-locas" target="_blank" rel="noopener">Regional media coverage</a>.</li>
-            <li>~1k participants in hackathons and events.</li>
-        </ul>
-    </div>
+<div class="entry">
+  <div class="head"><span class="t">Dropshipping Business</span><span class="role">Founder</span><span class="dates">Jan 2020 – Jan 2023</span></div>
+  <p class="about">Direct-to-consumer e-commerce.</p>
+  <ul>
+    <li>At 17, built it from scratch to 250k+ USD in sales with two part-time employees.</li>
+  </ul>
+</div>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <a href="https://www.asimov.cl/" target="_blank" rel="noopener" class="cv-company">Asimov Consultores</a>
-            <span class="cv-role">Generalist</span>
-            <span class="cv-meta">Santiago, CL · 02/2024 - 11/2025</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>Closed contracts worth over $3M USD including public institutions and international companies. Opened 6 new countries.</li>
-            <li>First-ever recipient of the company's full-ride university scholarship program.</li>
-        </ul>
-    </div>
+<h2>Projects</h2>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <span class="cv-company-plain">First big business :D</span>
-            <span class="cv-meta">Santiago, CL · 01/2020 - 01/2023</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>At 17, built and scaled a D2C dropshipping business from scratch to over 250k in sales with 2 part-time employees.</li>
-        </ul>
-    </div>
+<div class="entry">
+  <div class="head"><a class="m t" href="https://amigos.sh/" data-logo="amigos.png">Amigos</a><span class="role">Founder</span><span class="dates">Dec 2026 – Present</span></div>
+  <p class="about">Micro-grant fund for young people building scrappy solutions to important problems.</p>
+  <ul>
+    <li>Fiscally sponsored by <a class="m" href="https://hackclub.com/" data-logo="hackclub.png">The Hack Foundation</a> (d.b.a. Hack Club); raising the grant fund, with 3k USD committed in the first&nbsp;week.</li>
+  </ul>
+</div>
 
-    <!-- Education -->
-    <p class="cv-section-label">Education</p>
+<h2>Awards</h2>
 
-    <div class="cv-entry">
-        <div class="cv-entry-left">
-            <span class="cv-company-plain">Bachelor's in Psychology (Dropout)</span>
-            <span class="cv-meta">Viña del Mar, CL · 04/2020 - 10/2022</span>
-        </div>
-        <ul class="cv-bullets">
-            <li>Organized the first cognitive neuroscience and coding extracurricular on campus.</li>
-        </ul>
-    </div>
+<ul>
+  <li>2nd of 52 teams at <a class="m" href="https://hack.platan.us/" data-logo="platanus.svg">Platanus Hack</a> (Dec 2025). 1k applicants; also 2nd in public voting (660+ votes). Won 10k USD in <a class="m" href="https://aws.amazon.com/" data-logo="aws.png">AWS</a> credits and ~1k USD (<a class="u" href="https://hack.platan.us/25/vote/themis">project</a>).</li>
+</ul>
 
-    <!-- Other things -->
-    <p class="cv-section-label">Other things</p>
-
-    <p class="cv-other-item">2nd out of 52 teams @ <a href="https://hack.platan.us/" target="_blank" rel="noopener">Platanus hack</a> (200+ participants, 1k applicants). Won 10k in AWS credits and ~$1k cash. Check <a href="https://hack.platan.us/25/vote/themis" target="_blank" rel="noopener">the project</a> &amp; 2nd in public voting (+660 votes). (12/2025).</p>
-    <p class="cv-other-item">1st place: inter-school robotics competition — low-cost vending machine in C++ and Arduino. (06/2019).</p>
-    <p class="cv-other-item">Completed <a href="https://bluedot.org/courses/agi-strategy" target="_blank" rel="noopener">AGI Strategy</a> by BlueDot Impact — a 25-hour cohort-based course on AI risk and the strategic landscape.</p>
-
-    <div class="cv-footer">
-        <a href="mailto:ernesto@indies.cl">ernesto@indies.cl</a> &nbsp;·&nbsp;
-        <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">linkedin.com/in/natochi</a> &nbsp;·&nbsp;
-        <a href="https://x.com/natochi_" target="_blank" rel="noopener">x.com/natochi_</a> &nbsp;·&nbsp;
-        <a href="https://natochi.cv">natochi.cv</a>
-    </div>
-
-    <footer class="stamps-footer">
-        <div class="stamp" data-stamp="1" style="--rotation: -5deg;"><img src="/stamps/stamp1.PNG" alt="Stamp 1"></div>
-        <div class="stamp" data-stamp="2" style="--rotation: 8deg;"><img src="/stamps/stamp2.PNG" alt="Stamp 2"></div>
-        <div class="stamp" data-stamp="3" style="--rotation: -3deg;"><img src="/stamps/stamp3.PNG" alt="Stamp 3"></div>
-        <div class="stamp" data-stamp="4" style="--rotation: 6deg;"><img src="/stamps/stamp4.PNG" alt="Stamp 4"></div>
-        <div class="stamp" data-stamp="5" style="--rotation: -7deg;"><img src="/stamps/stamp5.PNG" alt="Stamp 5"></div>
-        <div class="stamp" data-stamp="6" style="--rotation: 4deg;"><img src="/stamps/stamp6.PNG" alt="Stamp 6"></div>
-        <div class="stamp" data-stamp="7" style="--rotation: -6deg;"><img src="/stamps/stamp7.PNG" alt="Stamp 7"></div>
-        <div class="stamp" data-stamp="8" style="--rotation: 9deg;"><img src="/stamps/stamp8.PNG" alt="Stamp 8"></div>
-        <div class="stamp" data-stamp="9" style="--rotation: -4deg;"><img src="/stamps/stamp9.PNG" alt="Stamp 9"></div>
-        <div class="stamp" data-stamp="10" style="--rotation: 7deg;"><img src="/stamps/stamp10.PNG" alt="Stamp 10"></div>
-        <div class="stamp" data-stamp="11" style="--rotation: -2deg;"><img src="/stamps/stamp11.PNG" alt="Stamp 11"></div>
-        <div class="stamp" data-stamp="12" style="--rotation: 5deg;"><img src="/stamps/stamp12.PNG" alt="Stamp 12"></div>
-        <div class="stamp" data-stamp="13" style="--rotation: -8deg;"><img src="/stamps/stamp13.PNG" alt="Stamp 13"></div>
-        <div class="stamp" data-stamp="14" style="--rotation: 3deg;"><img src="/stamps/stamp14.PNG" alt="Stamp 14"></div>
-        <div class="stamp" data-stamp="15" style="--rotation: -6deg;"><img src="/stamps/stamp15.PNG" alt="Stamp 15"></div>
-        <div class="stamp" data-stamp="16" style="--rotation: 10deg;"><img src="/stamps/stamp16.PNG" alt="Stamp 16"></div>
-        <div class="stamp" data-stamp="17" style="--rotation: -1deg;"><img src="/stamps/stamp17.PNG" alt="Stamp 17"></div>
-        <div class="stamp" data-stamp="18" style="--rotation: 6deg;"><img src="/stamps/stamp18.PNG" alt="Stamp 18"></div>
-    </footer>
-
-    <script src="/script.js"></script>
+</main>
+<script>
+// brand colour per logo (dominant colour of each icon; black icons get a grey wash)
+const COLOR = {
+  'kairos.svg': '#332197', 'm3.svg': '#1c1917', 'platanus.svg': '#f2c200', 'indies.svg': '#ff9a2e', 'asimov.jpg': '#ed2839',
+  'amigos.png': '#465a40', 'anthropic.png': '#d97757', 'supabase.png': '#3ecf8e', 'vercel.png': '#1c1917', 'bluedot.svg': '#0037ff',
+  'genstream.png': '#1c1917', 'lisa.png': '#1c1917', 'constellation.svg': '#1c1917', 'infra.svg': '#6d4aff', 'velum.svg': '#7c3aed',
+  'yc.png': '#ff6600', 'lun.png': '#0c226a', 'hackclub.png': '#eb364f', 'aws.png': '#ff9900',
+};
+const flecha = new URLSearchParams(location.search).get('estilo') !== 'tinta';
+document.documentElement.classList.add(flecha ? 'flecha' : 'tinta');
+for (const a of document.querySelectorAll('a.m')) {
+  const name = a.textContent; a.textContent = '';
+  const b = document.createElement('b'); b.textContent = name; b.style.fontWeight = 'inherit';
+  const logo = a.dataset.logo && Object.assign(new Image(), { src: 'v2/logos/' + a.dataset.logo, alt: '' });
+  if (logo) logo.setAttribute('aria-hidden', 'true');
+  if (flecha) {
+    // name, logo, faint arrow
+    a.append(b); if (logo) a.append(logo);
+    const s = document.createElement('span'); s.className = 'ar'; s.textContent = '↗'; s.setAttribute('aria-hidden', 'true'); a.append(s);
+  } else {
+    // logo, name, on the brand's wash
+    if (logo) a.append(logo); a.append(b);
+    if (COLOR[a.dataset.logo]) a.style.setProperty('--c', COLOR[a.dataset.logo]);
+  }
+  a.target = '_blank'; a.rel = 'noopener';
+}
+</script>
 <script src="/js/views.js" defer></script>
 </body>
 </html>
