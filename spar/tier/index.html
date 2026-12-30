@@ -144,6 +144,7 @@ const P = {
   goodheart: { id: "01m9w2sff1fwvt1ka41gh9vw1p", n: "AI for epistemics", t: "AI for Epistemics: AI decision-making tools & platforms, AI fact-checking, decision-making evals and more", l: "goodheart.svg", m: "GoodheartLabs · 5+ h/week · 6 fellows · 15:00 to 4:00 PT", d: "Build AI tools that help people decide better, such as a ranking of public figures' predictions or community notes written by AI." },
   groundless: { id: "01m9w2tpcne92afrcndwkvej5d", few: 1, n: "Groundless", t: "Examining LLM Assistance in Theoretical Research", l: "groundless.png", m: "Groundless · 10+ h/week · 5 fellows · 7:00 to 11:00 PT", d: "Interview theoretical researchers about how they use LLMs and publish what they learn, for example as a site of workflows." },
   ramify: { id: "01m9w2sy4dewhbe8ps4mrhqqev", n: "Ramify", t: "Automated insightmaxxing for collective security and strategic stability", l: "ramify.svg", m: "Ramify · 10+ h/week · 4 fellows · no set hours", d: "A startup that uses AI to find unnoticed insights across public science and companies' private knowledge. The listing takes profiles from engineering to dealmaking and operations. The mentor is anonymous." },
+  jannis: { id: "01m9w2wex7ene9d6xpfs38d689", few: 1, n: "Campaigning", t: "Measuring the effectiveness of institutional interventions for supporting AI safety campaigning", l: "mats.png", m: "Jannis Kirschner, MATS · 20+ h/week · 3 to 5 fellows · 7:00 to 11:00 PT", d: "Research what moves decision makers by talking to members of Congress, campaigns and researchers." },
   etak: { id: "01m9w2sh95fbs8dpq4hyj7pebd", n: "Etak Labs", t: "Evals for human understanding under AI advice", l: "etak.svg", m: "Etak Labs · 10+ h/week, 35+ for domain fellows · 4 to 6 fellows · UK hours", d: "Build a benchmark that measures whether people understand the decisions they make with AI help." },
   deals: { id: "01m9w2wvave1eax24jg9n46y9x", n: "Deals with AIs", t: "Making deals with AIs", l: "pivotal.svg", m: "Pivotal Research · 10+ h/week · 3 fellows · no set hours", d: "Run experiments with LLMs on whether making deals with models reduces misaligned behavior. Experience running LLM experiments is required." },
   sira: { id: "01m9w2wqw0ekwsvwq7g1p7d2sw", n: "Emotional reliance", t: "Emotional reliance on AI: understanding risks and prioritizing user wellbeing", l: "sira.svg", m: "SIRA · 10+ h/week · 3 fellows · hours to be decided", d: "Interviews, a small user study and an evaluation of conversations about leaning on AI for emotional support." },
@@ -153,12 +154,6 @@ const P = {
   unigroups: { id: "01m9w2y4kxfe9bna724h4xsxm1", few: 1, n: "University groups", t: "Testing new models for University AI Safety groups", l: "80000hours.png", m: "Jake McKinnon · 12+ h/week · 2 fellows · no set hours", d: "Test new formats in university AI safety groups so people stay: projects instead of reading groups, competition, community." },
   ml4good: { id: "01mb3ga936eq5ttmkyh1v31qm1", n: "ML4Good bootcamp", t: "Designing a new AI safety bootcamp: technical alignment or professors", l: "ml4good.svg", m: "ML4Good · 10+ h/week · 2 fellows · no set hours", d: "Help design a new AI safety bootcamp, either technical or for professors: curriculum, marketing and finding participants." },
   cisai: { id: "01m9w2wjvefxj82sm75634n0db", few: 1, n: "Pluralistic Futures", t: "Pluralistic Futures Fellowship", l: "cisai.png", m: "Cape Institute for Safe AI · 10+ h/week, 20+ for operations · 3 fellows · 4:00 to 10:00 PT", d: "Design and run a three-month fellowship in Cape Town as project manager or in operations." },
-  govaccel: { id: "01m9w2wc1xejr9ssgyg5nsq0rw", n: "Governance Accelerator", t: "Launch AI Safety Governance Accelerator", l: "lens.svg", m: "Lens Academy · 20+ h/week · 5 fellows · no set hours", d: "Design and pilot a six-week online program for people who want to work in AI policy, from the plan to the first cohort." },
-  verifyaccel: { id: "01m9w2vqfkes4915xd1akp2e2e", n: "Verification Accelerator", t: "Launch Compute Verification Accelerator", l: "lens.svg", m: "Lens Academy · 20+ h/week · 5 fellows · no set hours", d: "Build and pilot a six-week online program for people who want to work on checking how AI compute is used." },
-  arenamod: { id: "01m9w2tws3fk2spf9pkzm17323", n: "ARENA modules", t: "Creating ARENA modules for high-need, high-impact areas", l: "arena.png", m: "ARENA · 10+ h/week · 6 fellows · 1:00 to 9:00 PT", d: "In teams of two or three, make a new course module on a topic ARENA does not teach yet, such as verification or forecasting." },
-  synesis: { id: "01m9w30eqce2qvng04rbmxqjtm", n: "Synesis", t: "Making Chinese AI Policy Signals Legible and Accessible", l: "synesis.png", m: "Project Synesis · 10+ h/week · 3 fellows · no set hours", d: "Improve a site that collects and translates Chinese AI policy documents: search, interface, and feedback from the researchers who use it." },
-  dashboard: { id: "01m9w2wcqqfgr92kyvrnjyjrwn", n: "Forecast dashboard", t: "LLM Forecasting Dashboard for Digital Minds Questions", l: "digitalminds.png", m: "Digital minds researchers · 10+ h/week · 1 fellow · 8:00 to 18:00 PT", d: "Build a public dashboard, updated by itself, of AI forecasts on questions about digital minds. Requires a coding background." },
-  seacourse: { id: "01m9w2txdgery91z8s6f32474c", n: "Southeast Asia course", t: "Designing a Technical Governance Course for Southeast Asia", l: "safeaiph.png", m: "Safe AI Philippines · 10+ h/week · 4 fellows · 2:00 to 8:00 PT", d: "Write one module or one country's cases for an AI governance course that any group in the region can run." },
 };
 // organizations: name, logo, site
 const ORG = {
@@ -222,13 +217,9 @@ const ORG = {
   "ml4good": ["ML4Good", "ml4good.svg", "https://ml4good.org/"],
   "cisai": ["Cape Institute for Safe AI", "cisai.png", "https://www.cisai.co/"],
   "arcadia": ["Arcadia Impact", "arcadia.png", "https://www.arcadiaimpact.org/alignment"],
-  "synesis": ["Project Synesis", "synesis.png", "https://project-synesis.org/"],
-  "safeaiph": ["Safe AI Philippines", "safeaiph.png", "https://safeai.ph/"],
-  "digitalminds": ["Cambridge Digital Minds", "digitalminds.png", "https://digitalminds.cam/"],
 };
 // mentors: name, who they are, organizations, own page
 const JAKE = [["Jake McKinnon", "Former advisor at 80,000 Hours. Ran Stanford EA, spent several years at CEA and now advises the Stanford and Berkeley groups.", "80k stanford berkeley cea", ""]], AIGI = [["Oxford Martin AI Governance Initiative", "AI governance center at the University of Oxford.", "aigi oxford", ""]];
-const LENS = [["Luc Brinkman", "Founder and CEO.", "lens", ""], ["Elias Schlie", "Course Quality Lead.", "lens", ""], ["Turner Halle", "Operations Lead.", "lens", ""], ["Mark Kagach", "Strategy Lead.", "lens", ""]];
 const MENTORS = {
   swan: [["Stephanie Wan", "Founded Swan Fellows. Former MATS fellow with BlueDot, worked at Two Sigma and Ramp Labs, and is an a16z scout.", "swan yale mats bluedot twosigma ramp a16z", "https://www.linkedin.com/in/stephaniewan07/"]],
   speakers: JAKE,
@@ -247,24 +238,19 @@ const MENTORS = {
   goodheart: [["Jim Maar", "Works on AI for epistemics. Published interpretability research with Neel Nanda.", "goodheart", "https://www.linkedin.com/in/jim-maar-%F0%9F%94%B8-362220251/"], ["Nathan Young", "Builds Community Notes for Everything with Jim. Forecaster at Swift Centre and former comms contractor at Epoch AI.", "goodheart epoch", ""]],
   groundless: [["Groundless team", "Grew out of MIRI's Agent Foundations team. Advised by people from AI Objectives Institute, FHI and PIBBSS, and supported by MATS, PIBBSS and AI Safety Camp.", "groundless miri pibbss mats aoi fhi aisc", ""]],
   ramify: [["Anonymous mentor", "SPAR does not show a name.", "ramify", ""]],
+  jannis: [["Jannis Kirschner", "MATS fellow, mentor at Heron and field builder with BlueDot and SASH.", "mats heron bluedot sash", ""]],
   etak: [["Alex Csaky", "Founder of Etak Labs. Astra Fellow at Constellation and former contractor at Forethought.", "etak constellation forethought", "https://www.linkedin.com/in/alexcsaky"], ["Sharif Kazemi", "MATS fellow. Studies how governments use AI. Former GovAI fellow and strategy lead for an applied AI lab at the World Bank.", "mats govai worldbank", "https://sharif-kazemi.com/"]],
   deals: [["Mark Keavney", "Research fellow at Pivotal. Psychology PhD from Stanford and 20 years in UX.", "pivotal stanford spar", "https://www.linkedin.com/in/markkeavney"]],
   sira: [["SIRA team", "Led by Emilio Barkett, with organizers from ARENA and PIBBSS and mentors at Stanford GSB and Oxford.", "sira stanford oxford bluedot arena pibbss", ""]],
-  lens: LENS,
+  lens: [["Luc Brinkman", "Founder and CEO.", "lens", ""], ["Elias Schlie", "Course Quality Lead.", "lens", ""], ["Turner Halle", "Operations Lead.", "lens", ""], ["Mark Kagach", "Strategy Lead.", "lens", ""]],
   audiences: [["Nick Stockton", "Producer of the 80,000 Hours Podcast. Helped launch a media platform at the Center for AI Safety after about 15 years as a journalist.", "80k cais", "https://www.linkedin.com/in/nick-stockton-8a907a30/"]],
   geodesic: [["Ben Maltbie", "Member of Technical Staff.", "geodesic", ""], ["Alexandra Narin", "Chief Operating Officer.", "geodesic", ""], ["Puria Radmard", "Member of Technical Staff.", "geodesic", ""]],
   unigroups: JAKE,
   ml4good: [["ML4Good team", "Runs AI safety bootcamps, with a core team of four and more than 25 teachers.", "ml4good", ""]],
   cisai: [["Leo Hyams", "Co-founder and Executive Director of CISAI. Former MATS fellow in field building.", "cisai mats", "https://leohyams.xyz"]],
-  govaccel: LENS,
-  verifyaccel: LENS,
-  arenamod: [["David Quarel", "PhD student at the Australian National University. Taught at several ARENA programs.", "arena", ""], ["Laurence Wroe", "Works at ARENA. Former particle accelerator physicist at CERN.", "arena", "https://www.linkedin.com/in/laurence-wroe/"]],
-  synesis: [["Celeste Li", "Does research on China and co-founded Babel, which translates AI safety writing into Chinese.", "synesis", ""], ["Yilin Huang", "Researches US and China AI governance at Concordia AI and MATS.", "synesis mats", "https://www.linkedin.com/in/yilin-huang-ais/"]],
-  dashboard: [["Lucius Caviola", "Assistant Professor at the University of Cambridge. Studies how people see AI systems that may have minds.", "digitalminds", ""], ["Bradford Saad", "Philosopher and senior research fellow at Oxford.", "oxford digitalminds", "https://meditationsondigitalminds.substack.com/"]],
-  seacourse: [["Lion de Leon", "Accelerator Lead.", "safeaiph", ""], ["Lenz Dagohoy", "Co-founder and Programs Director.", "safeaiph", ""], ["Anya Habana", "Accelerator Lead.", "safeaiph", ""]],
 };
 // how many questions of its own each application has
-const QUESTIONS = {swan: 0, speakers: 2, macroscopic: 3, heron: 2, effthesis: 2, verification: 0, worried: 2, mox: 0, elasticity: 1, forwardpass: 2, bluedot: 3, mckinnon: 2, mangrove: 2, goodheart: 1, groundless: 4, ramify: 0, etak: 4, deals: 3, sira: 2, mox2: 0, lens: 6, audiences: 3, geodesic: 3, unigroups: 1, ml4good: 1, cisai: 2, govaccel: 6, verifyaccel: 6, arenamod: 2, synesis: 2, dashboard: 2, seacourse: 4};
+const QUESTIONS = {swan: 0, speakers: 2, macroscopic: 3, heron: 2, effthesis: 2, verification: 0, worried: 2, mox: 0, elasticity: 1, forwardpass: 2, bluedot: 3, mckinnon: 2, mangrove: 2, goodheart: 1, groundless: 4, ramify: 0, jannis: 4, etak: 4, deals: 3, sira: 2, mox2: 0, lens: 6, audiences: 3, geodesic: 3, unigroups: 1, ml4good: 1, cisai: 2};
 // what each project says on SPAR about money, being hired and being there in person. 1: it says so, 0: possible, not promised
 const TERMS = {
   macroscopic: { pay: [1, "Hourly stipend, where they can legally pay you"], job: [1, "Full-time offer if you do well"] },
@@ -274,8 +260,6 @@ const TERMS = {
   lens: { pay: [0, "No stipend by default, possible for strong applicants"], job: [1, "Uses SPAR to try people out and hires strong ones"] },
   sira: { pay: [0, "Stipend only if their fundraising works out"] },
   swan: { place: [0, "The event is in San Francisco or Berkeley, being there is not stated as required"] },
-  govaccel: { pay: [0, "No stipend by default, possible for strong applicants"], job: [1, "Uses SPAR to try people out and hires strong ones"] },
-  verifyaccel: { pay: [0, "No stipend by default, possible for strong applicants"], job: [1, "Uses SPAR to try people out and hires strong ones"] },
 };
 const TIERS = { S: "#ff7f7f", A: "#ffbf7f", B: "#ffff7f", C: "#7fff7f", D: "#7fbfff", E: "#7f7fff", F: "#ff7fff" };
 const L = Object.keys(TIERS), IDS = Object.keys(P);
