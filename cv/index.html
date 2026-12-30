@@ -1,137 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ernesto Ignacio Bernardo · CV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>cv · ernesto ignacio bernardo</title>
+<meta name="description" content="career transition into ai safety, experience and projects.">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="canonical" href="https://natochi.cv/cv/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://natochi.cv/cv/">
-<meta property="og:title" content="Ernesto Ignacio Bernardo · CV">
+<meta property="og:title" content="cv · ernesto ignacio bernardo">
+<meta property="og:description" content="career transition into ai safety, experience and projects.">
 <meta name="twitter:card" content="summary">
-<!-- CV v2. A mention is <a class="m" href="…" data-logo="file">Name</a>; the script below dresses it.
-     Default ("flecha", after noahzender.com): name, logo, faint arrow.
-     ?estilo=tinta (after matthewhamilton.dev): logo before the name, on a tint of the brand's colour.
-     PDF: ./pdf.sh (default) or ./pdf.sh tinta (headless Chrome, A4). -->
+<meta name="twitter:title" content="cv · ernesto ignacio bernardo">
+<meta name="twitter:description" content="career transition into ai safety, experience and projects.">
+<link rel="preload" href="/tree/fonts/LibreFranklin-v20.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = 'js';</script>
 <style>
-@font-face{font-family:Geist;src:url(v2/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:block;
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Geist;src:url(v2/fonts/geist-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:block;
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* natochi.cv/cv: the natochi.cv home with the cv open, after natochi.cv/ais.
+   GENERATED: the text lives in cv/v2/index.html and the look in cv/v2/plantilla.html;
+   run cv/v2/publicar.sh. */
+@font-face{font-family:"Libre Franklin";src:url(/tree/fonts/LibreFranklin-v20.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--paper:#2a282c;--ink:#b8bbc3;--frame:#121113;--bevel:#1c1b1e;--F:16px;
+  --th:clamp(560px,calc(100svh - 2 * var(--F)),860px);--tw:calc(var(--th) * .4608);--tx:calc(var(--F) - var(--tw) * .2);
+  color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);overflow-x:clip}
+body{min-height:100svh;background:var(--paper);color:var(--ink);font:500 15px/1.6 "Libre Franklin","Helvetica Neue",Arial,sans-serif;text-transform:lowercase;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--paper)}
 
-:root{--bg:#fafaf9;--ink:#1c1917;--body:#44403c;--mut:#78716c;--faint:#d6d3d1;--line:#a8a29e}
-*{box-sizing:border-box}
-html{font-size:16px;background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;background:var(--bg);color:var(--mut);font-family:Geist,ui-sans-serif,system-ui,sans-serif;line-height:1.625;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-main{max-width:44rem;margin:0 auto;padding:5rem 2rem 7rem}
-p{margin:0}
-a{color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .55 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.frame{position:fixed;inset:0;pointer-events:none;z-index:3;border:var(--F) solid var(--frame)}
+.frame::before{content:"";position:absolute;inset:-2px;border:1px solid var(--bevel)}
+.frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 9px rgba(0,0,0,.42)}
 
-h1{margin:0;font-size:1rem;font-weight:500;letter-spacing:-.025em;color:var(--ink)}
-.contact{margin-top:.125rem}
-.contact a{text-decoration:none}
-.contact a:hover{color:var(--ink)}
+main{position:relative;z-index:1;min-height:100svh}
+.text{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 .6 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 .6 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
+  -webkit-mask-size:120px;mask-size:120px}
 
-h2{margin:3.25rem 0 .75rem;font-size:1rem;font-weight:500;letter-spacing:-.025em;color:var(--mut)}
+/* the tree stays put on the left, standing on the bottom of the sheet; its
+   label is the page title */
+.tree{position:fixed;z-index:2;left:var(--tx);bottom:calc(var(--F) - 2px);width:var(--tw);height:var(--th);background:url(tree.webp?v=53dcedc5) 0 0/100% 100% no-repeat;pointer-events:none}
+.tree .lab{position:absolute;left:76.8%;transform:translateY(-50%);margin:0;font-size:15px;font-weight:500;white-space:nowrap;line-height:1}
+.tree .lab a{pointer-events:auto;text-decoration:none;display:inline-block;padding:12px 18px 12px 0}
+.tree .lab a:hover{text-decoration:underline 1px;text-underline-offset:.3em}
+.tree .lab.on{font-weight:700}
+.tree .lab.on a::after{content:"."}
+#lab-transition{top:51%}
+#lab-experience{top:57.85%}
+#lab-projects{top:64.7%}
 
-.entry+.entry{margin-top:1.375rem}
-.t{color:var(--ink);font-weight:600}
-/* entry head: company (semibold) · role (ink) ............ dates (grey) */
-.head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem}
-.role{color:var(--ink)}
-.role::before{content:"·";color:var(--line);margin-right:.5rem}
-.dates{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
-.about{color:var(--mut)}
-/* what I did reads darker than what the company is */
-li{color:var(--body)}
-.entry ul,.lead+ul{margin-top:.375rem}
+.col{position:relative;margin-left:calc(var(--tx) + var(--tw) * .768 + 150px);width:min(500px,calc(100vw - var(--tx) - var(--tw) * .768 - 150px - var(--F) - 24px));
+  padding:84px 0 110px}
+h1.name,h2,.t{font-size:1em;font-weight:700}
+section{scroll-margin-top:56px}
+section+section,header+section{margin-top:2.6em}
+h2{margin-bottom:.7em}
+h2::after{content:"."}
+.entry+.entry{margin-top:1.5em}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45em}
+.role::before{content:"· "}
+.dates{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.head+ul,.about+ul{margin-top:.35em}
+.nw,.lw{white-space:nowrap}
+.lw>a{white-space:normal}
+.nw a{white-space:nowrap}
+/* a name carries its logo in the same ink, like the home's "me" */
+.lg{display:inline-block;width:1.15em;height:1.15em;margin-right:.32em;vertical-align:-.2em;background:var(--ink);-webkit-mask:var(--l) center/contain no-repeat;mask:var(--l) center/contain no-repeat}
+ul{list-style:none}
+li{position:relative;padding-left:1.1em}
+li+li{margin-top:.3em}
+li::before{content:"·";position:absolute;left:.25em}
+.end{margin-top:1.8em}
 
-ul{list-style:none;margin:0;padding:0}
-li{position:relative;padding-left:1.05em}
-li::before{content:"•";position:absolute;left:.1em;color:var(--line)}
-li+li{margin-top:.25rem}
+a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em}
+a:hover{text-decoration-thickness:1.6px}
+.mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2C8 2.6 14 2 30 2.4 46 2.8 60 1.6 76 1.8 88 1.9 95 1.5 100 1.9 96 3.6 88 4.4 74 4.3 58 4.1 44 4.9 28 4.6 14 4.4 6 4.1 0 3.2Z' fill='%23b8bbc3'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 5px;padding-bottom:3px}
 
-/* a name: semibold ink, its logo, a faint arrow */
-.m{display:inline-flex;align-items:center;gap:.25rem;vertical-align:baseline;color:var(--ink);font-weight:600;text-decoration:none;text-underline-offset:2px;text-decoration-color:var(--line)}
-.m:hover{text-decoration:underline}
-.m img{width:1rem;height:1rem;border-radius:3px;object-fit:contain;transform:translateY(-1px)}
-.m .ar{color:var(--faint);font-size:.75rem;line-height:1;font-weight:400}
-.m:hover .ar{color:var(--mut)}
-/* tinta: logo first, the name on a light wash of the brand colour */
-.tinta .m{display:inline;white-space:nowrap;padding:.08em .24em;background:color-mix(in srgb,var(--c,#78716c) 17%,transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color .15s ease-out,box-shadow .15s ease-out}
-.tinta .m:hover{text-decoration:none;background:color-mix(in srgb,var(--c,#78716c) 30%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c,#78716c) 30%,transparent)}
-.tinta .m img{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-right:.3em;border-radius:2px;transform:none}
-/* a plain link inside a sentence */
-.u{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:2px}
-.u:hover{color:var(--ink);text-decoration-color:var(--line)}
-.nw{white-space:nowrap}
+/* the collage. Without JS the photos are a plain grid after the text. */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.wall figure{position:relative}
+.wall img{display:block;width:100%;height:auto;filter:grayscale(1)}
+.wall figcaption{font-size:12.5px;margin-top:4px}
+.js .wall{display:block;position:relative;margin:0}
+.js .wall figure{position:absolute;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.2,.85,.25,1)}
+.js .wall img,.js .wall figcaption{display:none}
+.js .wall canvas{display:block;width:100%;height:100%}
+.js .wall .hb{position:absolute;inset:0;opacity:0;transition:opacity .12s}
+.js .wall figure.big{z-index:20 !important}
+.js .wall figure.big .hb{opacity:1}
+.wide .wall{position:fixed}
+.note{position:absolute;z-index:21;max-width:320px;font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .18s}
+/* the paper is cleared only around the note's letters (a thick stroke under them), like the home's clearDoc */
+.note .h,.note .t{display:block}
+.note .h{position:absolute;left:0;top:0;right:0;color:var(--paper);-webkit-text-stroke:9px var(--paper)}
+.note .t{position:relative}
+.note.on{opacity:1;transition-delay:.2s}
+.note svg{display:block;margin:2px 0 0 18px}
 
-@media screen and (max-width:560px){
-  main{padding:3rem 1.25rem 5rem}
+/* narrow screens: the tree scrolls with the page, then the text, then the collage */
+@media (max-width:979px){
+  :root{--F:9px;--th:380px;--tx:calc(var(--F) - var(--tw) * .3)}
+  body{font-size:14px}
+  .tree{position:absolute;top:calc(var(--F) + 8px);bottom:auto}
+  .col{margin:0 auto;width:calc(100% - 2 * var(--F) - 36px);padding:calc(var(--th) + var(--F) + 20px) 0 70px}
   .dates{margin-left:0;flex-basis:100%}
 }
-
-@page{size:A4;margin:0}
+@page{size:A4;margin:12mm 15mm}
 @media print{
-  html{font-size:13.4px}
-  body{line-height:1.45}
-  main{max-width:none;padding:13mm 16mm 0}
-  h2{margin:1.5rem 0 .4rem}
-  .entry+.entry{margin-top:.8rem}
-  .entry ul,.lead+ul{margin-top:.15rem}
-  li+li{margin-top:.1rem}
+  :root{--ink:#1c1917;--paper:#fff;color-scheme:light}
+  .grain,.frame,.tree,.wall,.note{display:none !important}
+  body{font-size:10.5px;line-height:1.42;min-height:0}
+  main{min-height:0}
+  .col{margin:0 !important;padding:0 !important;width:auto !important}
+  .text{-webkit-mask-image:none;mask-image:none}
+  .mark{background:none}
+  .dates{margin-left:auto;flex-basis:auto}
+  section+section,header+section{margin-top:1.5em}
+  .entry+.entry{margin-top:.8em}
+  .lg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>
+<nav class="tree"><p class="lab on" id="lab-transition"><a href="#transition">career transition</a></p><p class="lab" id="lab-experience"><a href="#experience">experience</a></p><p class="lab" id="lab-projects"><a href="#projects">projects</a></p></nav>
 <main>
-
+  <div class="col">
+    <div class="text">
 <header>
-  <h1>Ernesto Ignacio Bernardo</h1>
-  <p class="contact"><a href="mailto:cv@natochi.cv">cv@natochi.cv</a> · <a href="https://natochi.cv">natochi.cv</a> · <a href="https://www.linkedin.com/in/natochi/">linkedin.com/in/natochi</a> · <a href="https://x.com/natochi_">x.com/natochi_</a></p>
+  <h1 class="name">Ernesto Ignacio Bernardo</h1>
+  <p class="contact"><a href="mailto:cv@natochi.cv">cv@natochi.cv</a> · <a href="https://natochi.cv" target="_blank" rel="noopener">natochi.cv</a> · <a href="https://www.linkedin.com/in/natochi/" target="_blank" rel="noopener">linkedin.com/in/natochi</a> · <a href="https://x.com/natochi_" target="_blank" rel="noopener">x.com/natochi_</a></p>
 </header>
 
+<section id="transition">
 <h2>Career transition into AI safety</h2>
 
 <div class="head lead"><span class="about">Alongside full-time work.</span><span class="dates">Aug 2026 – Present</span></div>
 <ul>
-  <li>Awarded a 22k USD grant from <a class="m" href="https://bluedot.org/" data-logo="bluedot.svg">BlueDot</a> (<a class="u" href="https://bluedot.org/grants/stof">Short Timelines Orientation Fund</a>) to move into AI safety operations and program management.</li>
-  <li>Design development contractor for <a class="m" href="https://kairos-project.org/" data-logo="kairos.svg">Kairos</a> and <a class="m" href="https://m3fellowship.com/" data-logo="m3.svg">M3 Fellowship</a>.</li>
-  <li>Selected for <a class="m" href="https://genstream.org/" data-logo="genstream.png">Gen Stream</a> (3% acceptance rate); helped plan the program's next cohort.</li>
-  <li>Completed the <a class="u" href="https://bluedot.org/courses/agi-strategy">AGI Strategy</a> course by <a class="m" href="https://bluedot.org/" data-logo="bluedot.svg">BlueDot</a> and ran a version at home.</li>
-  <li>Led 6 hackathons in 8 countries in 2026 with AI safety and def/acc tracks, sponsored by <a class="m" href="https://kairos-project.org/" data-logo="kairos.svg">Kairos</a> and <a class="m" href="https://bluedot.org/" data-logo="bluedot.svg">BlueDot</a>: ~3k applicants, 860 participants and an 85 NPS. A BlueDot <a class="u" href="https://bluedot.org/grants/rapid">rapid grant</a> now funds 20 <span class="nw">one-on-one</span> calls routing participants in Chile into AI safety.</li>
-  <li>Ran two ~100-person events: an <a class="u" href="https://agi.platan.us/">AI safety debate</a> (200 applicants) and <a class="u" href="https://forum.platan.us/">a talk</a> by <span class="nw"><a class="m" href="https://www.linkedin.com/in/agucova/">Agustín Covarrubias</a> (Kairos).</span></li>
-  <li>Coworked at <a class="m" href="https://www.safeai.org.uk/" data-logo="lisa.png">LISA</a> (London) and <a class="m" href="https://constellation.org/" data-logo="constellation.svg">Constellation</a> (Berkeley).</li>
+  <li>Awarded a grant from <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span> (<a href="https://bluedot.org/grants/stof" target="_blank" rel="noopener">Short Timelines Orientation Fund</a>) to move into AI safety operations and program management.</li>
+  <li>Design development contractor for <span class="lw"><span class="lg" style="--l:url(/cv/tinta/kairos.png)" aria-hidden="true"></span><a href="https://kairos-project.org/" target="_blank" rel="noopener">Kairos</a></span> and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/m3.png)" aria-hidden="true"></span><a href="https://m3fellowship.com/" target="_blank" rel="noopener">M3 Fellowship</a></span>.</li>
+  <li>Selected for <span class="lw"><span class="lg" style="--l:url(/cv/tinta/genstream.png)" aria-hidden="true"></span><a href="https://genstream.org/" target="_blank" rel="noopener">Gen Stream</a></span> (<span class="mark">3% acceptance rate</span>); helped plan the program's next cohort.</li>
+  <li>Completed the <a href="https://bluedot.org/courses/agi-strategy" target="_blank" rel="noopener">AGI Strategy</a> course by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span> and ran a version at home.</li>
+  <li>Led 6 hackathons in 8 countries in 2026 with AI safety and def/acc tracks, sponsored by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/kairos.png)" aria-hidden="true"></span><a href="https://kairos-project.org/" target="_blank" rel="noopener">Kairos</a></span> and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/bluedot.png)" aria-hidden="true"></span><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot</a></span>: ~3k applicants, 860 participants and an <span class="mark">85 NPS</span>. A BlueDot <a href="https://bluedot.org/grants/rapid" target="_blank" rel="noopener">rapid grant</a> now funds 20 <span class="nw">one-on-one</span> calls routing participants in Chile into AI safety.</li>
+  <li>Ran two ~100-person events: an <a href="https://agi.platan.us/" target="_blank" rel="noopener">AI safety debate</a> (200 applicants) and <a href="https://forum.platan.us/" target="_blank" rel="noopener">a talk</a> by <span class="nw"><a href="https://www.linkedin.com/in/agucova/" target="_blank" rel="noopener">Agustín Covarrubias</a> (Kairos).</span></li>
+  <li>Coworked at <span class="lw"><span class="lg" style="--l:url(/cv/tinta/lisa.png)" aria-hidden="true"></span><a href="https://www.safeai.org.uk/" target="_blank" rel="noopener">LISA</a></span> (London) and <span class="lw"><span class="lg" style="--l:url(/cv/tinta/constellation.png)" aria-hidden="true"></span><a href="https://constellation.org/" target="_blank" rel="noopener">Constellation</a></span> (Berkeley).</li>
 </ul>
 
+</section>
+
+<section id="experience">
 <h2>Experience</h2>
 
 <div class="entry">
-  <div class="head"><a class="m t" href="https://platan.us/" data-logo="platanus.svg">Platanus</a><span class="role">Generalist</span><span class="dates">Feb 2026 – Dec 2026</span></div>
+  <div class="head"><span class="lw"><span class="lg" style="--l:url(/cv/tinta/platanus.png)" aria-hidden="true"></span><a class="t" href="https://platan.us/" target="_blank" rel="noopener">Platanus</a></span><span class="role">Generalist</span><span class="dates">Feb 2026 – Dec 2026</span></div>
   <p class="about">Latin American accelerator fund with a &lt;1% acceptance rate (~0.6% this year).</p>
   <ul>
     <li>Owned growth, comms, events, ops, programs and design.</li>
-    <li>Co-led <a class="m" href="https://hack.platan.us/" data-logo="platanus.svg">Platanus Hack</a>, Latin America's largest hackathon overall: secured 170k+ USD in sponsorships and 100k USD in credits from <a class="m" href="https://www.anthropic.com/" data-logo="anthropic.png">Anthropic</a>, <a class="m" href="https://supabase.com/" data-logo="supabase.png">Supabase</a>, <a class="m" href="https://vercel.com/" data-logo="vercel.png">Vercel</a>, <a class="m" href="https://kairos-project.org/" data-logo="kairos.svg">Kairos</a> and others.</li>
-    <li>Built an <a class="u" href="https://kernel.platan.us/">angel co-investing program</a> from scratch: 42k USD committed by the first cohort in six days.</li>
+    <li>Co-led <span class="lw"><span class="lg" style="--l:url(/cv/tinta/platanus.png)" aria-hidden="true"></span><a href="https://hack.platan.us/" target="_blank" rel="noopener">Platanus Hack</a></span>, Latin America's largest hackathon overall: secured <span class="mark">170k+ USD</span> in sponsorships and 100k USD in credits from <span class="lw"><span class="lg" style="--l:url(/cv/tinta/anthropic.png)" aria-hidden="true"></span><a href="https://www.anthropic.com/" target="_blank" rel="noopener">Anthropic</a></span>, <span class="lw"><span class="lg" style="--l:url(/cv/tinta/supabase.png)" aria-hidden="true"></span><a href="https://supabase.com/" target="_blank" rel="noopener">Supabase</a></span>, <span class="lw"><span class="lg" style="--l:url(/cv/tinta/vercel.png)" aria-hidden="true"></span><a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a></span>, <span class="lw"><span class="lg" style="--l:url(/cv/tinta/kairos.png)" aria-hidden="true"></span><a href="https://kairos-project.org/" target="_blank" rel="noopener">Kairos</a></span> and others.</li>
+    <li>Built an <a href="https://kernel.platan.us/" target="_blank" rel="noopener">angel co-investing program</a> from scratch: 42k USD committed by the first cohort in six days.</li>
   </ul>
 </div>
 
 <div class="entry">
-  <div class="head"><a class="m t" href="https://www.indies.cl/" data-logo="indies.svg">Indies</a><span class="role">Co-founder</span><span class="dates">Jul 2025 – Dec 2026</span></div>
+  <div class="head"><span class="lw"><span class="lg" style="--l:url(/cv/tinta/indies.png)" aria-hidden="true"></span><a class="t" href="https://www.indies.cl/" target="_blank" rel="noopener">Indies</a></span><span class="role">Co-founder</span><span class="dates">Jul 2025 – Dec 2026</span></div>
   <p class="about">Latin America's largest builder community, with 3k+ members.</p>
   <ul>
-    <li>Ran the region's largest <a class="u" href="https://hack.indies.la/">social-impact hackathon</a>: 1.4k+ applicants, 10k USD raised and 45k USD in credits, with events in five countries simultaneously.</li>
-    <li>Ran <a class="m" href="https://hackinfrafuturo.cl/" data-logo="infra.svg">Hack Infra Futuro</a>, Chile's largest 24-hour hackathon (500+ people), with <a class="m" href="https://velum-labs.com/" data-logo="velum.svg">Velum Labs</a>, <span class="nw">a <a class="m" href="https://www.ycombinator.com/" data-logo="yc.png">YC</a> company</span>; raised 30k+ USD and was covered by <a class="m" href="https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-12-07&amp;NewsID=570454&amp;BodyID=0&amp;PaginaId=14" data-logo="lun.png">Las Últimas Noticias</a>.</li>
-    <li>4k USD in grants, ~1k participants in hackathons and events, <a class="u" href="https://www.df.cl/df-mas/punto-de-partida/indies-los-veinteaneros-que-quieren-financiar-ideas-locas">regional media coverage</a>.</li>
+    <li>Ran the region's largest <a href="https://hack.indies.la/" target="_blank" rel="noopener">social-impact hackathon</a>: 1.4k+ applicants, 10k USD raised and 45k USD in credits, with events in five countries simultaneously.</li>
+    <li>Ran <span class="lw"><span class="lg" style="--l:url(/cv/tinta/infra.png)" aria-hidden="true"></span><a href="https://hackinfrafuturo.cl/" target="_blank" rel="noopener">Hack Infra Futuro</a></span>, Chile's largest 24-hour hackathon (500+ people), with <span class="lw"><span class="lg" style="--l:url(/cv/tinta/velum.png)" aria-hidden="true"></span><a href="https://velum-labs.com/" target="_blank" rel="noopener">Velum Labs</a></span>, <span class="nw">a <span class="lw"><span class="lg" style="--l:url(/cv/tinta/yc.png)" aria-hidden="true"></span><a href="https://www.ycombinator.com/" target="_blank" rel="noopener">YC</a></span> company</span>; raised 30k+ USD and was covered by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/lun.png)" aria-hidden="true"></span><a href="https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-12-07&amp;NewsID=570454&amp;BodyID=0&amp;PaginaId=14" target="_blank" rel="noopener">Las Últimas Noticias</a></span>.</li>
+    <li>4k USD in grants, ~1k participants in hackathons and events, <a href="https://www.df.cl/df-mas/punto-de-partida/indies-los-veinteaneros-que-quieren-financiar-ideas-locas" target="_blank" rel="noopener">regional media coverage</a>.</li>
   </ul>
 </div>
 
 <div class="entry">
-  <div class="head"><a class="m t" href="https://www.asimov.cl/" data-logo="asimov.jpg">Asimov Consultores</a><span class="role">Generalist</span><span class="dates">Feb 2024 – Nov 2025</span></div>
+  <div class="head"><span class="lw"><span class="lg" style="--l:url(/cv/tinta/asimov.png)" aria-hidden="true"></span><a class="t" href="https://www.asimov.cl/" target="_blank" rel="noopener">Asimov Consultores</a></span><span class="role">Generalist</span><span class="dates">Feb 2024 – Nov 2025</span></div>
   <p class="about">Software, design and AI consultancy for public and private organizations.</p>
   <ul>
-    <li>Closed 3M+ USD in contracts with public institutions and international companies with a three-person team, and project-managed several of them; single-handedly opened six new countries.</li>
+    <li>Closed <span class="mark">3M+ USD</span> in contracts with public institutions and international companies with a three-person team, and project-managed several of them; single-handedly opened six new countries.</li>
     <li>First-ever recipient of the company's full-ride university scholarship.</li>
   </ul>
 </div>
@@ -140,53 +188,253 @@ li+li{margin-top:.25rem}
   <div class="head"><span class="t">Dropshipping Business</span><span class="role">Founder</span><span class="dates">Jan 2020 – Jan 2023</span></div>
   <p class="about">Direct-to-consumer e-commerce.</p>
   <ul>
-    <li>At 17, built it from scratch to 250k+ USD in sales with two part-time employees.</li>
+    <li>At 17, built it from scratch to <span class="mark">250k+ USD</span> in sales with two part-time employees.</li>
   </ul>
 </div>
 
+</section>
+
+<section id="projects">
 <h2>Projects</h2>
 
 <div class="entry">
-  <div class="head"><a class="m t" href="https://amigos.sh/" data-logo="amigos.png">Amigos</a><span class="role">Founder</span><span class="dates">Dec 2026 – Present</span></div>
+  <div class="head"><span class="lw"><span class="lg" style="--l:url(/cv/tinta/amigos.png)" aria-hidden="true"></span><a class="t" href="https://amigos.sh/" target="_blank" rel="noopener">Amigos</a></span><span class="role">Founder</span><span class="dates">Dec 2026 – Present</span></div>
   <p class="about">Micro-grant fund for young people building scrappy solutions to important problems.</p>
   <ul>
-    <li>Fiscally sponsored by <a class="m" href="https://hackclub.com/" data-logo="hackclub.png">The Hack Foundation</a> (d.b.a. Hack Club); raising the grant fund, with 3k USD committed in the first&nbsp;week.</li>
+    <li>Fiscally sponsored by <span class="lw"><span class="lg" style="--l:url(/cv/tinta/hackclub.png)" aria-hidden="true"></span><a href="https://hackclub.com/" target="_blank" rel="noopener">The Hack Foundation</a></span> (d.b.a. Hack Club); raising the grant fund, with 3k USD committed in the first&nbsp;week.</li>
   </ul>
 </div>
 
+</section>
+
+<section id="awards">
 <h2>Awards</h2>
 
 <ul>
-  <li>2nd of 52 teams at <a class="m" href="https://hack.platan.us/" data-logo="platanus.svg">Platanus Hack</a> (Dec 2025). 1k applicants; also 2nd in public voting (660+ votes). Won 10k USD in <a class="m" href="https://aws.amazon.com/" data-logo="aws.png">AWS</a> credits and ~1k USD (<a class="u" href="https://hack.platan.us/25/vote/themis">project</a>).</li>
+  <li>2nd of 52 teams at <span class="lw"><span class="lg" style="--l:url(/cv/tinta/platanus.png)" aria-hidden="true"></span><a href="https://hack.platan.us/" target="_blank" rel="noopener">Platanus Hack</a></span> (Dec 2025). 1k applicants; also 2nd in public voting (660+ votes). Won 10k USD in <span class="lw"><span class="lg" style="--l:url(/cv/tinta/aws.png)" aria-hidden="true"></span><a href="https://aws.amazon.com/" target="_blank" rel="noopener">AWS</a></span> credits and ~1k USD (<a href="https://hack.platan.us/25/vote/themis" target="_blank" rel="noopener">project</a>).</li>
 </ul>
 
+</section>
+    </div>
+    <div class="wall">
+      <figure><img src="/ais/img/genstream.jpg" width="1000" height="750" alt=""><figcaption>the gen stream cohort</figcaption></figure>
+      <figure><img src="/ais/img/agus-cowork.jpg" width="1000" height="667" alt=""><figcaption>coworking with agus while contracting for kairos</figcaption></figure>
+      <figure><img src="/ais/img/course-rooftop.jpg" width="1000" height="667" alt=""><figcaption>running the course</figcaption></figure>
+      <figure><img src="/ais/img/course-group.jpg" width="1000" height="667" alt=""><figcaption>the people who came</figcaption></figure>
+      <figure><img src="/ais/img/debate-panel.jpg" width="1000" height="667" alt=""><figcaption>superintelligence debate</figcaption></figure>
+      <figure><img src="/ais/img/debate-audience.jpg" width="1000" height="667" alt=""><figcaption>the audience voted live every round</figcaption></figure>
+      <figure><img src="/ais/img/forum-talk.jpg" width="1000" height="667" alt=""><figcaption>agustín at platanus forum '26</figcaption></figure>
+      <figure><img src="/ais/img/forum-audience.jpg" width="1000" height="667" alt=""><figcaption>100 founders listening</figcaption></figure>
+      <figure><img src="/ais/img/london.jpg" width="1000" height="667" alt=""><figcaption>random pic in london</figcaption></figure>
+      <figure><img src="/ais/img/sf.jpg" width="1000" height="667" alt=""><figcaption>in sf</figcaption></figure>
+      <figure><img src="/ais/img/hack-audience.jpg" width="1000" height="667" alt=""><figcaption>platanus hack 26, santiago</figcaption></figure>
+      <figure><img src="/ais/img/hack-kairos.jpg" width="1000" height="667" alt=""><figcaption>presenting the cool sponsors</figcaption></figure>
+    </div>
+  </div>
+  <p class="note" aria-hidden="true"><span class="h"></span><span class="t"></span><svg width="40" height="26" viewBox="0 0 40 26" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2a282c" stroke-width="6"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></g><g stroke="#b8bbc3" stroke-width="1.6"><path d="M3 3c9 1 17 4 21 12"/><path d="M19 13l5 3 2-6"/></g></svg></p>
 </main>
 <script>
-// brand colour per logo (dominant colour of each icon; black icons get a grey wash)
-const COLOR = {
-  'kairos.svg': '#332197', 'm3.svg': '#1c1917', 'platanus.svg': '#f2c200', 'indies.svg': '#ff9a2e', 'asimov.jpg': '#ed2839',
-  'amigos.png': '#465a40', 'anthropic.png': '#d97757', 'supabase.png': '#3ecf8e', 'vercel.png': '#1c1917', 'bluedot.svg': '#0037ff',
-  'genstream.png': '#1c1917', 'lisa.png': '#1c1917', 'constellation.svg': '#1c1917', 'infra.svg': '#6d4aff', 'velum.svg': '#7c3aed',
-  'yc.png': '#ff6600', 'lun.png': '#0c226a', 'hackclub.png': '#eb364f', 'aws.png': '#ff9900',
-};
-const flecha = new URLSearchParams(location.search).get('estilo') !== 'tinta';
-document.documentElement.classList.add(flecha ? 'flecha' : 'tinta');
-for (const a of document.querySelectorAll('a.m')) {
-  const name = a.textContent; a.textContent = '';
-  const b = document.createElement('b'); b.textContent = name; b.style.fontWeight = 'inherit';
-  const logo = a.dataset.logo && Object.assign(new Image(), { src: 'v2/logos/' + a.dataset.logo, alt: '' });
-  if (logo) logo.setAttribute('aria-hidden', 'true');
-  if (flecha) {
-    // name, logo, faint arrow
-    a.append(b); if (logo) a.append(logo);
-    const s = document.createElement('span'); s.className = 'ar'; s.textContent = '↗'; s.setAttribute('aria-hidden', 'true'); a.append(s);
-  } else {
-    // logo, name, on the brand's wash
-    if (logo) a.append(logo); a.append(b);
-    if (COLOR[a.dataset.logo]) a.style.setProperty('--c', COLOR[a.dataset.logo]);
+(() => {
+  const INK = [184, 187, 195], PAPER = [42, 40, 44];
+  const DOT = 3;   // halftone period in screen px, like the home's print
+  const PAD = 22;  // room around a photo for its tape
+  const main = document.querySelector('main'), col = document.querySelector('.col');
+  const wall = document.querySelector('.wall'), note = document.querySelector('.note');
+  const rnd = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
+  // tape like the home's: one strip across the top, or across one or two corners
+  const TAPES = [['tc'], ['tl', 'tr'], ['tl'], ['tc'], ['tr'], ['tl', 'br'], ['tc'], ['tr'], ['tl', 'tr'], ['tc'], ['tl'], ['tr', 'bl']];
+
+  const figs = [...wall.querySelectorAll('figure')].map((el, i) => {
+    const img = el.querySelector('img');
+    const f = { el, img, i, ar: +img.getAttribute('width') / +img.getAttribute('height'), cap: el.querySelector('figcaption').textContent, tapes: TAPES[i % TAPES.length] };
+    f.r = (rnd(i, 1) < 0.5 ? -1 : 1) * (0.8 + rnd(i, 2) * 3.4);
+    el.style.setProperty('--r', f.r.toFixed(2) + 'deg');
+    f.small = document.createElement('canvas');
+    f.big = document.createElement('canvas');
+    f.big.className = 'hb';
+    el.append(f.small, f.big);
+    f.ready = img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok) => { img.onload = ok; img.onerror = ok; });
+    return f;
+  });
+
+  // a torn strip of tape, centered on (cx, cy), in css px of the canvas
+  function tapePath(c, cx, cy, len, th, ang, seed) {
+    c.save(); c.translate(cx, cy); c.rotate(ang); c.beginPath();
+    const hl = len / 2, ht = th / 2;
+    c.moveTo(-hl + rnd(seed, 1) * 1.5, -ht);
+    c.lineTo(hl - rnd(seed, 2) * 1.5, -ht);
+    c.lineTo(hl + (rnd(seed, 11) - 0.5) * 2, 0);
+    c.lineTo(hl - rnd(seed, 3) * 1.5, ht);
+    c.lineTo(-hl + rnd(seed, 4) * 1.5, ht);
+    c.lineTo(-hl + (rnd(seed, 12) - 0.5) * 2, 0);
+    c.closePath(); c.fill(); c.restore();
   }
-  a.target = '_blank'; a.rel = 'noopener';
-}
+
+  // photo + tape printed together: one silver dot per screen cell, light parts
+  // get big dots; the photo hides what is under it, the tape lets it show
+  function print(f, cv, w, h, scale) {
+    const dpr = devicePixelRatio, k = dpr * scale;
+    const W = Math.round((w + PAD * 2) * k), H = Math.round((h + PAD * 2) * k);
+    if (cv.width === W && cv.height === H && cv.done) return;
+    cv.width = W; cv.height = H; cv.done = true;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(f.img, PAD * k, PAD * k, w * k, h * k);
+    const photo = c.getImageData(0, 0, W, H).data;
+    c.clearRect(0, 0, W, H);
+    c.setTransform(k, 0, 0, k, 0, 0);
+    c.fillStyle = '#fff';
+    const L = 42, T = 12;
+    for (const [j, t] of f.tapes.entries()) {
+      const s = f.i * 7 + j;
+      const a = (rnd(s, 4) - 0.5) * 0.14;
+      if (t === 'tc') tapePath(c, PAD + w / 2 + (rnd(s, 5) - 0.5) * w * 0.25, PAD + 1, L + 4, T, a, s);
+      if (t === 'tl') tapePath(c, PAD + 4, PAD + 4, L, T, -0.76 + a, s);
+      if (t === 'tr') tapePath(c, PAD + w - 4, PAD + 4, L, T, 0.76 + a, s);
+      if (t === 'br') tapePath(c, PAD + w - 4, PAD + h - 4, L, T, -0.76 + a, s);
+      if (t === 'bl') tapePath(c, PAD + 4, PAD + h - 4, L, T, 0.76 + a, s);
+    }
+    const tape = c.getImageData(0, 0, W, H).data;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    const out = c.createImageData(W, H), p = out.data;
+    const P = DOT * dpr, q = (2 * Math.PI) / P, ca = Math.cos(Math.PI / 4) * q, sa = Math.sin(Math.PI / 4) * q;
+    const x0 = PAD * k, y0 = PAD * k, x1 = (PAD + w) * k, y1 = (PAD + h) * k;
+    let seed = 1 + f.i * 7919;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const o = (y * W + x) * 4;
+      const inPhoto = x >= x0 && x < x1 && y >= y0 && y < y1;
+      const ta = tape[o + 3] / 255;
+      if (!inPhoto && ta < 0.01) continue;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const r1 = seed / 4294967296;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const sand = ((seed / 4294967296) < 0.64 ? 0.9 : 0.08) * ta;  // the tape's ink
+      let a = 0;
+      if (inPhoto) {
+        const lum = Math.pow(photo[o] / 255, 1.45);
+        const s = 0.5 - (Math.cos(x * ca - y * sa) + Math.cos(x * sa + y * ca)) * 0.25 + (r1 - 0.5) * 0.22;
+        a = Math.min(1, Math.max(0, (lum - s) * 5 + 0.5));
+        a = a * (1 - ta * 0.8) + sand;
+        a = Math.min(1, a);
+        p[o] = PAPER[0] + (INK[0] - PAPER[0]) * a; p[o + 1] = PAPER[1] + (INK[1] - PAPER[1]) * a; p[o + 2] = PAPER[2] + (INK[2] - PAPER[2]) * a; p[o + 3] = 255;
+      } else {
+        p[o] = INK[0]; p[o + 1] = INK[1]; p[o + 2] = INK[2]; p[o + 3] = sand * 255;
+      }
+    }
+    c.putImageData(out, 0, 0);
+  }
+
+  // the collage: an irregular grid, every photo nudged and tilted a little and
+  // overlapping its neighbours, like the home's "me"
+  const boxes = new Map();
+  // Wide screens: the text scrolls, the tree and the collage stay put beside it.
+  function layout() {
+    unzoom();
+    const root = document.documentElement;
+    const F = parseFloat(getComputedStyle(root).getPropertyValue('--F')) || 16;
+    const vh = innerHeight;
+    const cr = col.getBoundingClientRect();
+    const room = innerWidth - F - 28 - (cr.right + 44);
+    const wide = innerWidth >= 980 && room >= 240;
+    document.body.classList.toggle('wide', wide);
+    const A = wide ? room : cr.width;
+    const Hmax = wide ? vh - 2 * F - 56 : 1e9;
+    let n = 2, w = Math.min(cr.width / 2 * 0.9, 999);
+    if (wide) {
+      let best = -1;
+      for (let k = 2; k <= 4; k++) {
+        const rows = Math.ceil(figs.length / k), cw = A / k;
+        const byH = ((Hmax - 18 - 10 * (rows - 1)) / ((rows - 1) * 0.92 + 1.3)) * 1.45;
+        const ww = Math.min(cw * 0.92, 190, byH);
+        const score = ww * (1 - 0.04 * rows);
+        if (score > best) { best = score; n = k; w = ww; }
+      }
+    }
+    const cw = A / n;
+    let y = 0, rowH = 0, bottom = 0;
+    figs.forEach((f, i) => {
+      const c = i % n;
+      if (c === 0 && i) { y += rowH * 0.92 + 10; rowH = 0; }
+      const h = w / f.ar;
+      const x = c * cw + (cw - w) / 2 + (rnd(i, 6) - 0.5) * (cw - w + 16);
+      const yy = y + 9 + (rnd(i, 7) - 0.5) * 18 + (c % 2 ? h * 0.3 : 0);
+      rowH = Math.max(rowH, h);
+      Object.assign(f.el.style, { left: x - PAD + 'px', top: yy - PAD + 'px', width: w + PAD * 2 + 'px', height: h + PAD * 2 + 'px', zIndex: 1 + Math.floor(rnd(i, 8) * 9) });
+      boxes.set(f, { x, y: yy, w, h });
+      bottom = Math.max(bottom, yy + h);
+    });
+    if (wide) {
+      const wt = Math.max(F + 28, (vh - bottom) / 2);
+      Object.assign(wall.style, { left: cr.right + 44 + 'px', top: wt + 'px', width: A + 'px', height: bottom + 'px', marginTop: '' });
+    } else {
+      Object.assign(wall.style, { left: '', top: '', width: '', height: bottom + 30 + 'px', marginTop: '44px' });
+    }
+    for (const f of figs) f.ready.then(() => { const b = boxes.get(f); print(f, f.small, b.w, b.h, 1); });
+  }
+
+  // the mouse (or a tap) enlarges and straightens a photo and shows its note
+  let zoomed = null;
+  function zoom(f) {
+    if (zoomed === f) return;
+    unzoom();
+    zoomed = f;
+    const b = boxes.get(f), wr = wall.getBoundingClientRect(), mr = main.getBoundingClientRect();
+    const F = 16, maxW = Math.min(560, innerWidth - 2 * F - 32);
+    const S = Math.max(1.3, Math.min(maxW / b.w, (innerHeight - 2 * F - 150) / b.h));
+    const W = b.w * S, H = b.h * S;
+    const cx = wr.left + b.x + b.w / 2, cy = wr.top + b.y + b.h / 2;
+    const nx = Math.min(Math.max(cx, F + 16 + W / 2), innerWidth - F - 16 - W / 2);
+    const ny = Math.min(Math.max(cy, F + 90 + H / 2), innerHeight - F - 20 - H / 2);
+    f.el.style.transform = `translate(${nx - cx}px,${ny - cy}px) scale(${S}) rotate(0deg)`;
+    f.el.classList.add('big');
+    f.ready.then(() => print(f, f.big, b.w, b.h, S));
+    // the note goes above the photo, on the side away from the text, so it
+    // never lands on a line of the list
+    note.querySelector('.h').textContent = note.querySelector('.t').textContent = f.cap;
+    note.style.left = '0px';  // measure it with room to spare, not squeezed against an edge
+    const nw = note.offsetWidth, nh = note.offsetHeight;
+    const tr = col.getBoundingClientRect();
+    const L = nx - W / 2, R = nx + W / 2, T = ny - H / 2, B = ny + H / 2;
+    const spots = [[R - nw, T - nh + 4], [L, T - nh + 4], [R - nw, B + 6], [L, B + 6]];
+    const clear = ([x, y]) => y > F && y + nh < innerHeight - F && (x > tr.right + 8 || x + nw < tr.left - 8 || y + nh < tr.top - 4 || y > tr.bottom + 4);
+    const [x, y] = spots.find(clear) || spots[0];
+    note.style.left = x - mr.left + 'px';
+    note.style.top = y - mr.top + 'px';
+    note.classList.add('on');
+  }
+  function unzoom() {
+    if (!zoomed) return;
+    zoomed.el.classList.remove('big');
+    zoomed.el.style.transform = '';
+    note.classList.remove('on');
+    zoomed = null;
+  }
+  // a click puts an enlarged photo back; it stays small until the mouse leaves
+  // it, so the next photo is easy to reach
+  let dismissed = null;
+  for (const f of figs) {
+    f.el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && dismissed !== f && zoom(f));
+    f.el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; if (dismissed === f) dismissed = null; if (zoomed === f) unzoom(); });
+    f.el.addEventListener('click', (e) => {
+      if (zoomed === f) { unzoom(); if (e.pointerType === 'mouse') dismissed = f; }
+      else if (e.pointerType !== 'mouse') zoom(f);
+    });
+  }
+  addEventListener('keydown', (e) => e.key === 'Escape' && unzoom());
+  addEventListener('scroll', () => { unzoom(); mark(); }, { passive: true });
+
+  let t;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 120); });
+  // the label of the section being read is the open one
+  const secs = [...document.querySelectorAll('section[id]')].filter((s) => document.getElementById('lab-' + s.id));
+  function mark() {
+    const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && innerWidth >= 980;
+    const on = end ? secs[secs.length - 1] : secs.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop() || secs[0];
+    for (const s of secs) document.getElementById('lab-' + s.id).classList.toggle('on', s === on);
+  }
+  layout();
+  mark();
+  document.fonts && document.fonts.ready.then(layout);
+})();
 </script>
 <script src="/js/views.js" defer></script>
 </body>
