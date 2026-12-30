@@ -31,12 +31,13 @@
   .board { background: #000; padding: 6px; display: grid; gap: 6px; user-select: none; -webkit-user-select: none; }
   .board[inert] { opacity: .5; }
   .tier { display: grid; grid-template-columns: 72px 1fr; gap: 6px; }
-  .letter { display: grid; place-items: center; font-size: 20px; color: #121212; background: var(--c); }
+  .letter { position: relative; display: grid; place-items: center; font-size: 20px; color: #121212; background: var(--c); }
+  .letter small { position: absolute; right: 6px; bottom: 4px; font-size: 12px; }
   .zone { background: var(--row); min-height: 82px; padding: 3px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; }
   .zone.over { background: var(--lift); }
   .pool-title { font-size: 15px; font-weight: 400; margin: 10px 8px 4px; }
 
-  .chip { width: 100px; height: 76px; padding: 5px 4px 0; display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative; cursor: grab; border-radius: 8px; }
+  .chip { scroll-margin: 12px; width: 100px; height: 76px; padding: 5px 4px 0; display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative; cursor: grab; border-radius: 8px; }
   .chip:hover { background: #383838; }
   .chip.on { outline: 2px solid #fff; outline-offset: -2px; }
   .chip img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 8px; flex: none; pointer-events: none; }
@@ -77,6 +78,7 @@
     .info.empty { display: none; }
     .tier { grid-template-columns: 44px 1fr; }
     .chip { width: 86px; }
+    .letter small { display: none; }
   }
 </style>
 </head>
@@ -218,7 +220,7 @@ const chip = (k) => {
 };
 function draw() {
   const focus = document.activeElement?.dataset?.k, rest = pool();
-  board.innerHTML = L.map((l) => `<div class="tier"><div class="letter" style="--c:${TIERS[l]}">${l}</div><div class="zone" data-l="${l}">${list.tiers[l].map(chip).join("")}</div></div>`).join("")
+  board.innerHTML = L.map((l) => `<div class="tier"><div class="letter" style="--c:${TIERS[l]}">${l}<small aria-hidden="true">${L.indexOf(l) + 1}</small></div><div class="zone" data-l="${l}">${list.tiers[l].map(chip).join("")}</div></div>`).join("")
     + `<h2 class="pool-title">${rest.length ? `Unranked: ${rest.length}` : "Everything is ranked."}</h2><div class="zone" data-l="">${rest.map(chip).join("")}</div>`;
   if (focus) board.querySelector(`[data-k="${focus}"]`)?.focus({ preventScroll: true });
   $("sum").textContent = !list.picks.length ? "Spring 2027. Applications close January 13."
@@ -228,7 +230,7 @@ function draw() {
 function drawInfo() {
   info.classList.toggle("empty", !selected);
   if (!selected) {
-    info.innerHTML = `<p class="hint">Drag a project to a row, or select it to read about it here.</p><p class="hint">With the keyboard, press S, A, B, C, D, E or F on a selected project. Backspace takes it out.</p>`;
+    info.innerHTML = `<p class="hint">Drag a project to a row, or select it to read about it here.</p><p class="hint">With a project selected, press its letter or 1 to 7 to rank it. Arrows move it, and Backspace takes it out.</p>`;
     return;
   }
   const p = P[selected], l = tierOf(selected), pick = list.picks.includes(selected), n = notes[selected] || {};
@@ -276,16 +278,37 @@ info.addEventListener("click", (e) => {
   drawInfo();
   info.querySelector(`[data-act="${act}"]`)?.focus();
 });
+// arrows: up and down change row (the pool is the last one), left and right change the order inside it.
+// The pool has no order of its own, so there left and right go to the project beside it.
+function arrow(k, key) {
+  const l = tierOf(k), side = key === "ArrowLeft" ? -1 : key === "ArrowRight" ? 1 : 0;
+  const row = l ? list.tiers[l] : pool(), i = row.indexOf(k);
+  if (side) {
+    const j = i + side;
+    if (j < 0 || j >= row.length) return k;
+    if (!l) return row[j];
+    [row[i], row[j]] = [row[j], row[i]];
+  } else {
+    const rows = [...L, ""], to = rows[rows.indexOf(l) + (key === "ArrowUp" ? -1 : 1)];
+    if (to === undefined) return k;
+    if (l) row.splice(i, 1);
+    if (to) list.tiers[to].splice(i, 0, k);     // same column, or the end of a shorter row
+  }
+  changed();
+  return k;
+}
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") return drag ? drop(false) : selected && select(null);
-  const k = document.activeElement?.closest?.(".chip")?.dataset.k;
-  if (!k || drag || e.metaKey || e.ctrlKey || e.altKey) return;
-  const l = e.key.toUpperCase();
-  if (!TIERS[l] && e.key !== "Backspace") return;
+  const k = document.activeElement?.closest?.(".chip")?.dataset.k || selected;
+  if (!k || drag || board.inert || e.metaKey || e.ctrlKey || e.altKey) return;
+  const up = e.key.toUpperCase(), l = TIERS[up] ? up : /^[1-7]$/.test(e.key) ? L[e.key - 1] : e.key === "Backspace" ? "" : null;
+  const move = /^Arrow(Up|Down|Left|Right)$/.test(e.key);
+  if (l === null && !move || e.repeat && !move) return;
   e.preventDefault();
-  const next = put(k, TIERS[l] ? l : "");
+  const next = move ? arrow(k, e.key) : put(k, l);
   select(next);
-  board.querySelector(`[data-k="${next}"]`)?.focus({ preventScroll: true });
+  const c = board.querySelector(`[data-k="${next}"]`);
+  c?.focus({ preventScroll: true }); c?.scrollIntoView({ block: "nearest" });
 });
 
 /* ---------- dragging (mouse or pen; on touch, tap a project and choose its letter) ---------- */
