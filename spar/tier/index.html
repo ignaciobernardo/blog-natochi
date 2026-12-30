@@ -67,7 +67,13 @@
   .acts button { height: 40px; padding: 0 14px; border-radius: 8px; background: var(--lift); font-size: 15px; }
   .acts button:hover { background: #3a3a3a; }
   .acts [aria-pressed="true"], .acts [aria-pressed="true"]:hover { background: #fff; color: #121212; }
-  .out { display: inline-block; margin-top: 16px; font-size: 15px; }
+  .mentor + .mentor { margin-top: 16px; }
+  .info .mentor p { margin: 4px 0 0; }
+  .info .mentor .who { color: var(--dim); font-size: 15px; margin: 0; }
+  .orgs { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 6px; }
+  .org { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; text-decoration: none; }
+  a.org:hover { text-decoration: underline; }
+  .org img { width: 26px; height: 26px; object-fit: contain; background: #fff; border-radius: 6px; flex: none; }
 
   @media (max-width: 960px) {
     .page { padding: 20px 14px 40px; }
@@ -136,6 +142,109 @@ const P = {
   cisai: { id: "01m9w2wjvefxj82sm75634n0db", few: 1, n: "Pluralistic Futures", t: "Pluralistic Futures Fellowship", l: "cisai.png", m: "Cape Institute for Safe AI · 10+ h/week, 20+ for operations · 3 fellows · 4:00 to 10:00 PT", d: "Design and run a three-month fellowship in Cape Town as project manager or in operations." },
   arcadia: { id: "01macds490f8zajandats78qze", n: "Policy and comms", t: "Policy, Strategy, and Technical Comms", l: "arcadia.png", m: "Arcadia Impact · 15+ h/week · 3 fellows · no set hours · around £1,125 a month planned", d: "Turn an alignment team's research into something decision makers can use." },
 };
+// organizations: name, logo, site
+const ORG = {
+  "swan": ["Swan Fellows", "swan.png", "https://swanfellows.com/"],
+  "yale": ["Yale", "yale.png", "https://www.yale.edu/"],
+  "mats": ["MATS", "mats.png", "https://www.matsprogram.org/"],
+  "bluedot": ["BlueDot Impact", "bluedot.svg", "https://bluedot.org/"],
+  "twosigma": ["Two Sigma", "twosigma.png", "https://www.twosigma.com/"],
+  "ramp": ["Ramp", "ramp.png", "https://ramp.com/"],
+  "a16z": ["a16z", "a16z.png", "https://a16z.com/"],
+  "80k": ["80,000 Hours", "80000hours.png", "https://80000hours.org/"],
+  "stanford": ["Stanford", "stanford.png", "https://www.stanford.edu/"],
+  "berkeley": ["UC Berkeley", "berkeley.svg", "https://www.berkeley.edu/"],
+  "cea": ["CEA", "cea.png", "https://www.centreforeffectivealtruism.org/"],
+  "macroscopic": ["Macroscopic Ventures", "macroscopic.png", "https://macroscopic.org/"],
+  "heron": ["Heron AI Security", "heron.png", "https://www.heronsec.ai/"],
+  "effectivethesis": ["Effective Thesis", "effectivethesis.png", "https://effectivethesis.org/"],
+  "aigi": ["Oxford Martin AIGI", "aigi.png", "https://aigi.ox.ac.uk/"],
+  "oxford": ["Oxford", "oxford.png", "https://www.ox.ac.uk/"],
+  "mox": ["Mox", "mox.svg", "https://moxsf.com/"],
+  "aisafetysf": ["AI Safety SF", "aisafetysf.png", "https://aisafetysf.org/"],
+  "elasticity": ["Elasticity Institute", "elasticity.svg", "https://elasticity.institute/"],
+  "govai": ["GovAI", "govai.png", "https://www.governance.ai/"],
+  "forwardpass": ["Forward Pass Institute", "forwardpass.svg", "https://forwardpass.institute/"],
+  "constellation": ["Constellation", "constellation.svg", "https://www.constellation.org/"],
+  "redwood": ["Redwood Research", "redwood.svg", "https://www.redwoodresearch.org/"],
+  "mit": ["MIT", "mit.svg", "https://www.mit.edu/"],
+  "mangrove": ["Mangrove", "mangrove.svg", "https://mangrove.one/"],
+  "goodheart": ["GoodheartLabs", "goodheart.svg", "https://goodheartlabs.com/"],
+  "epoch": ["Epoch AI", "epoch.svg", "https://epoch.ai/"],
+  "groundless": ["Groundless", "groundless.png", "https://groundless.ai/"],
+  "miri": ["MIRI", "miri.png", "https://intelligence.org/"],
+  "pibbss": ["PIBBSS", "pibbss.png", "https://princint.ai/"],
+  "aoi": ["AI Objectives Institute", "aoi.png", "https://ai.objectives.institute/"],
+  "fhi": ["Future of Humanity Institute", "fhi.svg", "https://www.futureofhumanityinstitute.org/"],
+  "aisc": ["AI Safety Camp", "aisafetycamp.png", "https://www.aisafety.camp/"],
+  "mycelium": ["Mycelium", "mycelium.png", "https://www.projectmycelium.ai/"],
+  "rochester": ["University of Rochester", "rochester.svg", "https://www.rochester.edu/"],
+  "baish": ["Buenos Aires AI Safety Hub", "baish.png", "https://baish.com.ar/"],
+  "spar": ["SPAR", "spar.svg", "https://sparai.org/"],
+  "hasi": ["Hispanic AI Safety Institute", "hasi.png", "https://hispanicaisafety.org/"],
+  "caish": ["MARS (Cambridge AI Safety Hub)", "caish.png", "https://caish.org/"],
+  "harvard": ["Harvard", "harvard.png", "https://www.harvard.edu/"],
+  "minerva": ["Minerva University", "minerva.png", "https://www.minerva.edu/"],
+  "ramify": ["Ramify", "ramify.svg", "https://ramifylabs.com/"],
+  "sash": ["SASH", "sash.svg", "https://www.aisafety.sg/"],
+  "cesia": ["CeSIA", "cesia.png", "https://cesia.org/en/"],
+  "upenn": ["UPenn", "upenn.png", "https://www.upenn.edu/"],
+  "etak": ["Etak Labs", "etak.svg", "https://etaklabs.com/"],
+  "forethought": ["Forethought", "forethought.svg", "https://www.forethought.org/"],
+  "worldbank": ["World Bank", "worldbank.png", "https://www.worldbank.org/"],
+  "pivotal": ["Pivotal Research", "pivotal.svg", "https://www.pivotal-research.org/"],
+  "sira": ["SIRA", "sira.svg", "https://sira-project.org/"],
+  "arena": ["ARENA", "arena.png", "https://www.arena.education/"],
+  "isha": ["Isha's Substack", "isha.jpg", "https://ishaharris.substack.com/"],
+  "pauseai": ["PauseAI", "pauseai.png", "https://pauseai.info/"],
+  "unilateralist": ["The Unilateralist's Curse", "unilateralist.jpg", "https://unilateralist.substack.com/"],
+  "lens": ["Lens Academy", "lens.svg", "https://lensacademy.org/"],
+  "cais": ["Center for AI Safety", "cais.png", "https://safe.ai/"],
+  "geodesic": ["Geodesic Research", "geodesic.png", "https://geodesicresearch.ai/"],
+  "ml4good": ["ML4Good", "ml4good.svg", "https://ml4good.org/"],
+  "cisai": ["Cape Institute for Safe AI", "cisai.png", "https://www.cisai.co/"],
+  "arcadia": ["Arcadia Impact", "arcadia.png", "https://www.arcadiaimpact.org/alignment"],
+};
+// mentors: name, who they are, organizations, own page
+const JAKE = [["Jake McKinnon", "Former advisor at 80,000 Hours. Ran Stanford EA, spent several years at CEA and now advises the Stanford and Berkeley groups.", "80k stanford berkeley cea", ""]], AIGI = [["Oxford Martin AI Governance Initiative", "AI governance center at the University of Oxford.", "aigi oxford", ""]];
+const MENTORS = {
+  swan: [["Stephanie Wan", "Founded Swan Fellows. Former MATS fellow with BlueDot, worked at Two Sigma and Ramp Labs, and is an a16z scout.", "swan yale mats bluedot twosigma ramp a16z", "https://www.linkedin.com/in/stephaniewan07/"]],
+  speakers: JAKE,
+  macroscopic: [["Macroscopic Ventures team", "A funder of AI safety work.", "macroscopic", ""]],
+  heron: [["Evan Harris", "Research Manager at Heron. Seven years as a software engineer before moving into AI safety.", "heron", "https://evanharris.dev/"]],
+  effthesis: [["Alex Parry", "Leads the Effective Thesis accelerator.", "effectivethesis", ""]],
+  verification: AIGI,
+  worried: JAKE,
+  mox: [["Mox team", "Coworking space and community in the Mission District of San Francisco, with partners such as AI Safety SF.", "mox aisafetysf", ""]],
+  mox2: [["Leilani Bellamy, Jennifer Baik and Austin Chen", "Director, community and events generalist, and founder of Mox.", "mox", ""]],
+  elasticity: [["Cheryl Wu", "Economics PhD candidate at Yale and researcher at GovAI.", "elasticity yale govai", "https://cherylwu3.github.io/"]],
+  forwardpass: [["Forward Pass Institute team", "Research institute in San Francisco on existential risk and the long-term future.", "forwardpass", ""]],
+  bluedot: [["Nixon Hanna", "Runs BlueDot's AGI Strategy course. Former Generator Resident at Constellation, worked on special projects at Redwood and helped run MIT AI Alignment.", "bluedot constellation redwood mit", "https://www.linkedin.com/in/nixon-hanna/"]],
+  mckinnon: JAKE,
+  mangrove: [["Mangrove team", "Platform for contests, hackathons and project management in AI safety.", "mangrove", ""]],
+  goodheart: [["Jim Maar", "Works on AI for epistemics. Published interpretability research with Neel Nanda.", "goodheart", "https://www.linkedin.com/in/jim-maar-%F0%9F%94%B8-362220251/"], ["Nathan Young", "Builds Community Notes for Everything with Jim. Forecaster at Swift Centre and former comms contractor at Epoch AI.", "goodheart epoch", ""]],
+  groundless: [["Groundless team", "Grew out of MIRI's Agent Foundations team. Advised by people from AI Objectives Institute, FHI and PIBBSS, and supported by MATS, PIBBSS and AI Safety Camp.", "groundless miri pibbss mats aoi fhi aisc", ""]],
+  mycelium: [["Mycelium team", "Works where AI safety and animal welfare meet.", "mycelium", ""]],
+  hasi: [["Juan Cadile", "Philosophy PhD at Rochester. Leads readings at the Buenos Aires AI Safety Hub.", "rochester baish spar", "https://juancadile.com"], ["Tobias Martin", "Head of Social Media at MIRI and founder of HASI. Research fellow at MARS, with an M.Ed. from Harvard.", "miri hasi caish harvard minerva", "https://www.linkedin.com/in/tobias-martin/"]],
+  ramify: [["Anonymous mentor", "SPAR does not show a name.", "ramify", ""]],
+  jannis: [["Jannis Kirschner", "MATS fellow, mentor at Heron and field builder with BlueDot and SASH.", "mats heron bluedot sash", ""]],
+  cesia: [["CeSIA team", "Center for AI Security in Paris, led by Charbel-Raphaël Ségerie.", "cesia", ""]],
+  commonground: [["Elena van Stee", "Sociology fellow at Harvard, finishing a PhD at Penn.", "harvard upenn spar", "https://www.elenavanstee.ai/"]],
+  government: AIGI,
+  etak: [["Alex Csaky", "Founder of Etak Labs. Astra Fellow at Constellation and former contractor at Forethought.", "etak constellation forethought", "https://www.linkedin.com/in/alexcsaky"], ["Sharif Kazemi", "MATS fellow. Studies how governments use AI. Former GovAI fellow and strategy lead for an applied AI lab at the World Bank.", "mats govai worldbank", "https://sharif-kazemi.com/"]],
+  deals: [["Mark Keavney", "Research fellow at Pivotal. Psychology PhD from Stanford and 20 years in UX.", "pivotal stanford spar", "https://www.linkedin.com/in/markkeavney"]],
+  sira: [["SIRA team", "Led by Emilio Barkett, with organizers from ARENA and PIBBSS and mentors at Stanford GSB and Oxford.", "sira stanford oxford bluedot arena pibbss", ""]],
+  publicity: [["Isha Harris", "Works in biosecurity. Founded and co-directs PauseAI UK Cambridge.", "isha pauseai", "https://www.linkedin.com/in/isha-harris"], ["Matt Newell", "Engineer in biosecurity. Writes The Unilateralist's Curse.", "unilateralist", "https://www.linkedin.com/in/matthew-newell-uoc/"]],
+  lens: [["Luc Brinkman", "Founder and CEO.", "lens", ""], ["Elias Schlie", "Course Quality Lead.", "lens", ""], ["Turner Halle", "Operations Lead.", "lens", ""], ["Mark Kagach", "Strategy Lead.", "lens", ""]],
+  audiences: [["Nick Stockton", "Producer of the 80,000 Hours Podcast. Helped launch a media platform at the Center for AI Safety after about 15 years as a journalist.", "80k cais", "https://www.linkedin.com/in/nick-stockton-8a907a30/"]],
+  geodesic: [["Ben Maltbie", "Member of Technical Staff.", "geodesic", ""], ["Alexandra Narin", "Chief Operating Officer.", "geodesic", ""], ["Puria Radmard", "Member of Technical Staff.", "geodesic", ""]],
+  unigroups: JAKE,
+  ml4good: [["ML4Good team", "Runs AI safety bootcamps, with a core team of four and more than 25 teachers.", "ml4good", ""]],
+  cisai: [["Leo Hyams", "Co-founder and Executive Director of CISAI. Former MATS fellow in field building.", "cisai mats", "https://leohyams.xyz"]],
+  arcadia: [["Nicole Xing", "Policy and Research Communications.", "arcadia", ""]],
+};
+// how many questions of its own each application has
+const QUESTIONS = {swan: 0, speakers: 2, macroscopic: 3, heron: 2, effthesis: 2, verification: 0, worried: 2, mox: 0, elasticity: 1, forwardpass: 2, bluedot: 3, mckinnon: 2, mangrove: 2, goodheart: 1, groundless: 4, hasi: 2, ramify: 0, jannis: 4, cesia: 0, commonground: 3, government: 0, etak: 4, deals: 3, sira: 2, publicity: 3, mox2: 0, mycelium: 0, lens: 6, audiences: 3, geodesic: 3, unigroups: 1, ml4good: 1, cisai: 2, arcadia: 2};
 const TIERS = { S: "#ff7f7f", A: "#ffbf7f", B: "#ffff7f", C: "#7fff7f", D: "#7fbfff", E: "#7f7fff", F: "#ff7fff" };
 const L = Object.keys(TIERS), IDS = Object.keys(P);
 const $ = (id) => document.getElementById(id);
@@ -227,27 +336,34 @@ function draw() {
     : `Applying to ${list.picks.length}. ${list.top ? `Top choice: ${P[list.top].n}.` : "No top choice yet."} Applications close January 13.`;
   $("copy").hidden = !key;
 }
+const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const org = (o) => {
+  const [name, logo, url] = ORG[o], inner = `<img src="logos/${logo}" alt="">${esc(name)}`;
+  return url ? `<a class="org" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="org">${inner}</span>`;
+};
 function drawInfo() {
   info.classList.toggle("empty", !selected);
   if (!selected) {
     info.innerHTML = `<p class="hint">Drag a project to a row, or select it to read about it here.</p><p class="hint">With a project selected, press its letter or 1 to 7 to rank it. Arrows move it, and Backspace takes it out.</p>`;
     return;
   }
-  const p = P[selected], l = tierOf(selected), pick = list.picks.includes(selected), n = notes[selected] || {};
+  const p = P[selected], l = tierOf(selected), pick = list.picks.includes(selected), n = notes[selected] || {}, q = QUESTIONS[selected];
   info.innerHTML = `
     <button class="close" data-act="close" aria-label="Close">×</button>
     <h2>${esc(p.t)}</h2>
-    <p class="meta">${esc(p.m)}${p.few ? " · few applications so far" : ""}</p>
-    <p>${esc(p.d)}</p>
-    ${n.why ? `<h3>Why you</h3><p>${esc(n.why)}</p>` : ""}
-    ${n.watch ? `<h3>Watch out</h3><p>${esc(n.watch)}</p>` : ""}
+    <p class="meta">${esc(p.m)} · ${q ? `${q} question${q > 1 ? "s" : ""}` : "no questions of its own"}${p.few ? " · few applications so far" : ""}</p>
     <div class="letters">${L.map((x) => `<button data-l="${x}" style="--c:${TIERS[x]}" aria-pressed="${x === l}" aria-label="Tier ${x}">${x}</button>`).join("")}</div>
     <div class="acts">
       <button data-act="pick" aria-pressed="${pick}">Applying</button>
       ${pick ? `<button data-act="top" aria-pressed="${list.top === selected}">Top choice</button>` : ""}
       ${l ? `<button data-l="">Unrank</button>` : ""}
     </div>
-    <a class="out" href="${SPAR}${p.id}/" target="_blank" rel="noopener">Open on SPAR</a>`;
+    <p>${esc(p.d)}</p>
+    <p>${out(SPAR + p.id + "/", "Open on SPAR")}</p>
+    ${n.why ? `<h3>Why you</h3><p>${esc(n.why)}</p>` : ""}
+    ${n.watch ? `<h3>Watch out</h3><p>${esc(n.watch)}</p>` : ""}
+    <h3>${MENTORS[selected].length > 1 ? "Mentors" : "Mentor"}</h3>
+    ${MENTORS[selected].map(([name, who, orgs, url]) => `<div class="mentor"><p>${url ? out(url, name) : esc(name)}</p><p class="who">${esc(who)}</p><div class="orgs">${orgs.split(" ").map(org).join("")}</div></div>`).join("")}`;
 }
 const select = (k) => { selected = k; draw(); drawInfo(); info.scrollTop = 0; };
 
@@ -279,7 +395,16 @@ info.addEventListener("click", (e) => {
   info.querySelector(`[data-act="${act}"]`)?.focus();
 });
 // arrows: up and down change row (the pool is the last one), left and right change the order inside it.
-// The pool has no order of its own, so there left and right go to the project beside it.
+// The pool has no order of its own, so there arrows go to the project beside, above or below.
+// Up from its first line ranks the project in F.
+function nearby(k, dir) {
+  const at = (c) => { const b = c.getBoundingClientRect(); return { k: c.dataset.k, x: b.left, y: b.top }; };
+  const all = [...board.querySelectorAll('.zone[data-l=""] .chip')].map(at), me = all.find((c) => c.k === k);
+  const far = all.filter((c) => (c.y - me.y) * dir > 8);
+  if (!far.length) return null;
+  const y = Math.min(...far.map((c) => Math.abs(c.y - me.y)));
+  return far.filter((c) => Math.abs(c.y - me.y) < y + 8).sort((a, b) => Math.abs(a.x - me.x) - Math.abs(b.x - me.x))[0].k;
+}
 function arrow(k, key) {
   const l = tierOf(k), side = key === "ArrowLeft" ? -1 : key === "ArrowRight" ? 1 : 0;
   const row = l ? list.tiers[l] : pool(), i = row.indexOf(k);
@@ -289,6 +414,10 @@ function arrow(k, key) {
     if (!l) return row[j];
     [row[i], row[j]] = [row[j], row[i]];
   } else {
+    if (!l) {
+      const next = nearby(k, key === "ArrowUp" ? -1 : 1);
+      if (next) return next;
+    }
     const rows = [...L, ""], to = rows[rows.indexOf(l) + (key === "ArrowUp" ? -1 : 1)];
     if (to === undefined) return k;
     if (l) row.splice(i, 1);
