@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPAR tier list, Spring 2027</title>
+<meta name="description" content="Rank SPAR Spring 2027 projects and choose where to apply.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/spar/spar-favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: Saans; src: url(/spar/fonts/saans-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Saans; src: url(/spar/fonts/saans-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  :root { color-scheme: dark; --bg: #121212; --row: #1a1a1a; --lift: #2e2e2e; --text: #f2f2f0; --dim: #a5a5a0; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 Saans, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  .page { max-width: 1440px; margin: 0 auto; padding: 24px 24px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 32px; margin: 0 0 20px; }
+  h1 { font-size: 32px; line-height: 1.1; font-weight: 500; margin: 0; }
+  .sum { margin: 6px 0 0; color: var(--dim); }
+  .save { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 15px; color: var(--dim); }
+  .save button { color: var(--text); background: var(--lift); border-radius: 8px; padding: 0 14px; height: 40px; }
+  .save button:hover { background: #3a3a3a; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .board { background: #000; padding: 6px; display: grid; gap: 6px; user-select: none; -webkit-user-select: none; }
+  .board[inert] { opacity: .5; }
+  .tier { display: grid; grid-template-columns: 72px 1fr; gap: 6px; }
+  .letter { display: grid; place-items: center; font-size: 20px; color: #121212; background: var(--c); }
+  .zone { background: var(--row); min-height: 82px; padding: 3px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; }
+  .zone.over { background: var(--lift); }
+  .pool-title { font-size: 15px; font-weight: 400; margin: 10px 8px 4px; }
+
+  .chip { width: 100px; height: 76px; padding: 5px 4px 0; display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative; cursor: grab; border-radius: 8px; }
+  .chip:hover { background: #383838; }
+  .chip.on { outline: 2px solid #fff; outline-offset: -2px; }
+  .chip img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 8px; flex: none; pointer-events: none; }
+  .chip span { font-size: 12.5px; line-height: 1.15; text-align: center; }
+  .chip.pick::after, .chip.top::after {
+    content: "✓"; position: absolute; top: 1px; left: calc(50% + 9px); width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; color: #121212; font-size: 11px; font-weight: 500; line-height: 18px; text-align: center;
+  }
+  .chip.top::after { content: "1"; }
+  .chip.moving { opacity: .3; }
+  .ghost { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; background: #383838; }
+  body.dragging, body.dragging * { cursor: grabbing !important; }
+
+  .info { position: sticky; top: 24px; background: var(--row); padding: 20px; max-height: calc(100vh - 48px); overflow: auto; }
+  .info .hint { margin: 0; color: var(--dim); }
+  .info .hint + .hint { margin-top: 12px; }
+  .info h2 { font-size: 20px; line-height: 1.2; font-weight: 500; margin: 0 36px 0 0; }
+  .info p { margin: 12px 0 0; }
+  .info .meta { color: var(--dim); margin-top: 8px; font-size: 15px; }
+  .info h3 { font-size: 15px; font-weight: 500; margin: 16px 0 0; }
+  .info h3 + p { margin-top: 2px; }
+  .close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; font-size: 22px; color: var(--dim); }
+  .letters { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 18px; }
+  .letters button { height: 40px; border-radius: 6px; background: var(--c); color: #121212; }
+  .letters [aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 2px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .acts button { height: 40px; padding: 0 14px; border-radius: 8px; background: var(--lift); font-size: 15px; }
+  .acts button:hover { background: #3a3a3a; }
+  .acts [aria-pressed="true"], .acts [aria-pressed="true"]:hover { background: #fff; color: #121212; }
+  .out { display: inline-block; margin-top: 16px; font-size: 15px; }
+
+  @media (max-width: 960px) {
+    .page { padding: 20px 14px 40px; }
+    h1 { font-size: 27px; }
+    .save { margin-left: 0; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .info { position: fixed; z-index: 20; top: auto; left: 8px; right: 8px; bottom: 8px; max-height: 62vh; background: #262626; border-radius: 14px; box-shadow: 0 10px 40px #000; padding: 16px; }
+    .info.empty { display: none; }
+    .tier { grid-template-columns: 44px 1fr; }
+    .chip { width: 86px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>SPAR tier list</h1>
+      <p class="sum" id="sum"></p>
+    </div>
+    <div class="save"><span id="status" role="status"></span><button id="copy" hidden>Copy private link</button></div>
+  </header>
+  <div class="cols">
+    <main class="board" id="board"></main>
+    <aside class="info empty" id="info" aria-label="Project"></aside>
+  </div>
+</div>
+
+<script>
+const SPAR = "https://sparai.org/projects/sp27/spar_project_";
+// n: name on the tile, t: official title, l: logo, m: facts, d: what the project is, few: "fewer applications" on SPAR on Dec 30, 2026
+const P = {
+  swan: { id: "01m9w2yad9exksapv6839vzgcq", n: "Swan Fellows", t: "Swan Fellows 2.0", l: "swan.png", m: "Swan Fellows · 10+ h/week · 4 fellows · no set hours", d: "Run the second edition of a three-day incubator for AI safety founders: website, outreach, interviews, venue and the event itself." },
+  speakers: { id: "01m9w2trcrfcvrkbwnt65yde3c", few: 1, n: "Campus speakers", t: "Bringing credible AI safety voices to every top university", l: "80000hours.png", m: "Jake McKinnon · 15+ h/week · 3 fellows · no set hours", d: "Run a virtual speaker series with lab researchers for AI safety groups at more than 50 universities. Each fellow handles their own universities and speakers." },
+  macroscopic: { id: "01m9w2x4qafgd97jk4pts1pyyk", n: "Macroscopic", t: "Scope and launch one of AI safety's big spending ideas", l: "macroscopic.png", m: "Macroscopic Ventures · 20+ h/week · 2 fellows · 10:00 to 18:00 PT · hourly stipend where legally possible", d: "Take one large funding idea in AI safety, work out what it needs and get it started. They would like to hire strong fellows afterwards." },
+  heron: { id: "01m9w2v39yfm2bsg5jbmzdh6tf", few: 1, n: "Heron", t: "Growing the Field: Help People Break Into AI Security", l: "heron.png", m: "Heron AI Security · 10+ h/week · 2 fellows · 6:00 to 14:00 PT", d: "Operations and community for Heron's spring fellowship: the in-person week around EAG SF, the Demo Day and group conversations." },
+  effthesis: { id: "01m9w2wj54eepr9f9v32qyn0d8", few: 1, n: "Effective Thesis", t: "Own the AI Safety-specific cohort of Effective Thesis' Accelerator programme", l: "effectivethesis.png", m: "Effective Thesis · 10+ h/week · 1 fellow · 1:30 to 9:00 PT", d: "Own the AI safety cohort of an accelerator for students: grow it, manage it and co-run it." },
+  verification: { id: "01mahebj32feva30jesg2w2c59", n: "AI agreements", t: "Making AI Agreements Verifiable", l: "aigi.png", m: "Oxford Martin AIGI · 3+ h/week · no set hours", d: "Help set up a new initiative on AI verification at Oxford: coordination, programme management, fundraising preparation and recruiting." },
+  worried: { id: "01m9w2yt7zfgqsazraa4mxfpeh", few: 1, n: "Newly worried", t: "Helping newly worried people make the case for AI safety well, and getting them to go and do it", l: "80000hours.png", m: "Jake McKinnon · 12+ h/week · 2 fellows · no set hours", d: "Find the AI risk arguments that are easiest to present, train newly worried people to make them, and get them to do it." },
+  mox: { id: "01m9w2wtf9f5ar3wm8597rx5mx", few: 1, n: "Mox onramp", t: "Make Mox the “best grayspace”, transition zone, or onramp for AI Safety", l: "mox.svg", m: "Mox · 20+ h/week in person in San Francisco, 11:00 to 17:00 · 3 fellows · stipend as Generalist intern", d: "Build something at Mox for people moving into AI safety: job fairs, hackathons, open events or incubating founders." },
+  mox2: { id: "01m9w2v1fae0n84fb64bxh68hc", n: "Mox pluralism", t: "Fieldbuilding: Build out pluralism, neglected AIS areas (broad-tent EA)", l: "mox.svg", m: "Mox · 7+ h/week · 1 fellow · no set hours · stipend as Generalist intern", d: "Build community around topics few people work on, such as AI welfare, persuasion and epistemic harm." },
+  elasticity: { id: "01m9w2vmbsf3br220p6a65nhq6", few: 1, n: "Elasticity", t: "Help build the Elasticity Institute, a research group on the economics of transformative AI", l: "elasticity.svg", m: "Elasticity Institute · 20+ h/week · 1 fellow · 9:00 to 17:00 PT", d: "A generalist for a new group of economists: run its seminar series and help with incorporation, accounting and budget." },
+  forwardpass: { id: "01mahebp09f7pt3khrmxzxz2kh", few: 1, n: "Forward Pass", t: "Forward Pass Institute seeks on-site intellectual-institution-builders", l: "forwardpass.svg", m: "Forward Pass Institute · 40+ h/week in person in San Francisco · relocation and stipend offered", d: "Lead a reading group or seminar, write online or design curriculum at an institute that is just starting." },
+  bluedot: { id: "01m9w2t0nteewvbj1nyj0kh6vy", n: "BlueDot platform", t: "Building an AI Safety Context Platform", l: "bluedot.svg", m: "BlueDot Impact · 10+ h/week · 3 fellows · no set hours", d: "Design and build an app for learning about AI safety, to be recommended at the end of the AGI Strategy course. Agents would write most of the code." },
+  mckinnon: { id: "01m9w2vs2peeqvdk0eh62dsxdy", few: 1, n: "AI time machine", t: "Making AI progress impossible to wave away", l: "80000hours.png", m: "Jake McKinnon · 12+ h/week · 2 fellows · no set hours", d: "A “time machine” to try old models next to current ones. One fellow builds the web app, the other makes media about it." },
+  mangrove: { id: "01m9w2wpdre9zrnx32d3y7hfja", few: 1, n: "Mangrove", t: "Developing software to augment local AIS hub operations", l: "mangrove.svg", m: "Mangrove · 15+ h/week · 3 fellows · 11:00 to 20:00 PT", d: "Tools for local AI safety groups, such as a CRM and application management." },
+  goodheart: { id: "01m9w2sff1fwvt1ka41gh9vw1p", n: "AI for epistemics", t: "AI for Epistemics: AI decision-making tools & platforms, AI fact-checking, decision-making evals and more", l: "goodheart.svg", m: "GoodheartLabs · 5+ h/week · 6 fellows · 15:00 to 4:00 PT", d: "Build AI tools that help people decide better, such as a ranking of public figures' predictions or community notes written by AI." },
+  groundless: { id: "01m9w2tpcne92afrcndwkvej5d", few: 1, n: "Groundless", t: "Examining LLM Assistance in Theoretical Research", l: "groundless.png", m: "Groundless · 10+ h/week · 5 fellows · 7:00 to 11:00 PT", d: "Interview theoretical researchers about how they use LLMs and publish what they learn, for example as a site of workflows." },
+  mycelium: { id: "01m9w2tc6gfc39f6tzpjnnqyps", few: 1, n: "Mycelium", t: "Bridging animal advocacy and AI safety public advocacy", l: "mycelium.png", m: "Mycelium · 5+ h/week · San Francisco or New York · no set hours", d: "Connect the animal movement with AI safety activism: map groups, contact them and co-organize at least one event." },
+  hasi: { id: "01m9w2vfsdfwbrb13cje6amk3t", few: 1, n: "Spanish comms", t: "Hispanic AI Safety Comms", l: "hasi.png", m: "Hispanic AI Safety Institute · 10+ h/week · 5 fellows · one weekly meeting", d: "Video explainers about AI safety in Spanish for YouTube, TikTok and Instagram." },
+  ramify: { id: "01m9w2sy4dewhbe8ps4mrhqqev", n: "Ramify", t: "Automated insightmaxxing for collective security and strategic stability", l: "ramify.svg", m: "Ramify · 10+ h/week · 4 fellows · no set hours", d: "A startup that uses AI to find unnoticed insights across public science and companies' private knowledge. The listing takes profiles from engineering to dealmaking and operations. The mentor is anonymous." },
+  jannis: { id: "01m9w2wex7ene9d6xpfs38d689", few: 1, n: "Campaigning", t: "Measuring the effectiveness of institutional interventions for supporting AI safety campaigning", l: "mats.png", m: "Jannis Kirschner, MATS · 20+ h/week · 3 to 5 fellows · 7:00 to 11:00 PT", d: "Research what moves decision makers by talking to members of Congress, campaigns and researchers." },
+  cesia: { id: "01m9w2tv2we1etcdtsaktrh1wc", n: "CeSIA network", t: "CeSIA International Network: launch AI-risk policy advocacy in your country", l: "cesia.png", m: "CeSIA · 10+ h/week · no set hours", d: "Start AI risk policy advocacy in your own country: local allies, meetings with members of parliament, then government." },
+  commonground: { id: "01m9w2vjkgezmtn022k23wagng", few: 1, n: "Common ground", t: "Finding Common Ground on AI Safety: Interviews with Republicans, Democrats, and Independents", l: "harvard.png", m: "Elena van Stee · 10+ h/week · 3 to 4 fellows · 8:00 to 15:00 PT", d: "Recruit and interview Americans across the political spectrum about AI, and write about what they say." },
+  government: { id: "01mahebjwse2csve427zqbxztr", n: "Government AI", t: "Making Government AI Accountable: Technical Safeguards and Policy Implementation", l: "aigi.png", m: "Oxford Martin AIGI · 15+ h/week · Washington, DC preferred", d: "Bring a technical demo on overseeing government use of AI to nontechnical audiences: materials, briefings and coordination." },
+  etak: { id: "01m9w2sh95fbs8dpq4hyj7pebd", n: "Etak Labs", t: "Evals for human understanding under AI advice", l: "etak.svg", m: "Etak Labs · 10+ h/week, 35+ for domain fellows · 4 to 6 fellows · UK hours", d: "Build a benchmark that measures whether people understand the decisions they make with AI help." },
+  deals: { id: "01m9w2wvave1eax24jg9n46y9x", n: "Deals with AIs", t: "Making deals with AIs", l: "pivotal.svg", m: "Pivotal Research · 10+ h/week · 3 fellows · no set hours", d: "Run experiments with LLMs on whether making deals with models reduces misaligned behavior. Experience running LLM experiments is required." },
+  sira: { id: "01m9w2wqw0ekwsvwq7g1p7d2sw", n: "Emotional reliance", t: "Emotional reliance on AI: understanding risks and prioritizing user wellbeing", l: "sira.svg", m: "SIRA · 10+ h/week · 3 fellows · hours to be decided · stipend not guaranteed", d: "Interviews, a small user study and an evaluation of conversations about leaning on AI for emotional support." },
+  publicity: { id: "01m9w2sdgpehm9jkms87qd8nww", n: "Publicity project", t: "AI Safety Publicity Project", l: "isha.jpg", m: "Isha Harris and Matt Newell · 10+ h/week · 6 fellows · 2:00 to 12:00 PT · US work authorization required", d: "Public AI safety campaigns in your city: posters, transit ads and trucks with screens." },
+  lens: { id: "01m9w2x2nyfhfa1spxdqqeccny", n: "Context Accelerator", t: "Run and Improve AI Safety Context Accelerator", l: "lens.svg", m: "Lens Academy · 20+ h/week · 5 fellows · no set hours · stipend only for strong applicants", d: "Run and improve a six-week online program that gives people context on AI safety, and build the 25-hour course that comes before it." },
+  audiences: { id: "01m9w2v4pee9ws9859mvs0wtqq", n: "New audiences", t: "Reaching new audiences for AI safety", l: "80000hours.png", m: "Nick Stockton, 80,000 Hours · 10+ h/week · 3 fellows · 11:00 to 13:00 PT", d: "Find audiences that AI safety is not reaching, work out how to talk to them and test two to four pieces of content." },
+  geodesic: { id: "01m9w2wddye5tsa3h8z5g5wa1a", n: "Explaining AI risk", t: "Making AI Existential Risk Understandable and Empowering Action", l: "geodesic.png", m: "Geodesic Research · 15+ h/week · 2 fellows · UK or US West Coast hours", d: "Make something very simple that explains AI risk to ordinary people and gets them to act: a site, a quiz or short videos. The aim is support for an AI pause." },
+  unigroups: { id: "01m9w2y4kxfe9bna724h4xsxm1", few: 1, n: "University groups", t: "Testing new models for University AI Safety groups", l: "80000hours.png", m: "Jake McKinnon · 12+ h/week · 2 fellows · no set hours", d: "Test new formats in university AI safety groups so people stay: projects instead of reading groups, competition, community." },
+  ml4good: { id: "01mb3ga936eq5ttmkyh1v31qm1", n: "ML4Good bootcamp", t: "Designing a new AI safety bootcamp: technical alignment or professors", l: "ml4good.svg", m: "ML4Good · 10+ h/week · 2 fellows · no set hours", d: "Help design a new AI safety bootcamp, either technical or for professors: curriculum, marketing and finding participants." },
+  cisai: { id: "01m9w2wjvefxj82sm75634n0db", few: 1, n: "Pluralistic Futures", t: "Pluralistic Futures Fellowship", l: "cisai.png", m: "Cape Institute for Safe AI · 10+ h/week, 20+ for operations · 3 fellows · 4:00 to 10:00 PT", d: "Design and run a three-month fellowship in Cape Town as project manager or in operations." },
+  arcadia: { id: "01macds490f8zajandats78qze", n: "Policy and comms", t: "Policy, Strategy, and Technical Comms", l: "arcadia.png", m: "Arcadia Impact · 15+ h/week · 3 fellows · no set hours · around £1,125 a month planned", d: "Turn an alignment team's research into something decision makers can use." },
+};
+const TIERS = { S: "#ff7f7f", A: "#ffbf7f", B: "#ffff7f", C: "#7fff7f", D: "#7fbfff", E: "#7f7fff", F: "#ff7fff" };
+const L = Object.keys(TIERS), IDS = Object.keys(P);
+const $ = (id) => document.getElementById(id);
+const board = $("board"), info = $("info");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+/* ---------- the list, and where it is saved ---------- */
+const API = "/api/spar-tier", KEY = "spar-tier-key", COPY = "spar-tier-copy";
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
+let key = store.get(KEY), list = fix({}), notes = {}, updated = 0;
+let selected = null, pending = false, sending = false, timer = 0;
+
+// a private link carries the key after the #, which browsers never send to a server
+const fromLink = location.hash.match(/^#k=([A-Za-z0-9_-]{22,64})$/);
+if (fromLink) { if (fromLink[1] !== key) store.set(COPY, ""); key = fromLink[1]; store.set(KEY, key); history.replaceState(null, "", location.pathname); }
+addEventListener("hashchange", () => { if (location.hash.startsWith("#k=")) location.reload(); });
+
+function fix(o) {
+  const seen = new Set(), tiers = {};
+  L.forEach((l) => tiers[l] = (o.tiers?.[l] || []).filter((k) => P[k] && !seen.has(k) && seen.add(k)));
+  const picks = (o.picks || []).filter((k) => P[k]);
+  return { tiers, picks, top: picks.includes(o.top) ? o.top : null };
+}
+const say = (t) => $("status").textContent = t;
+
+async function load() {
+  const r = await fetch(API, { headers: { "x-list-key": key }, signal: AbortSignal.timeout(8000) });
+  if (r.status === 404) return false;
+  if (!r.ok) throw new Error(r.status);
+  const o = await r.json();
+  if (pending || drag) return true;            // something changed here meanwhile: that wins
+  list = fix(o); notes = o.notes || {}; updated = o.updated;
+  store.set(COPY, JSON.stringify({ ...list, notes }));
+  return true;
+}
+function changed() {
+  if (!key) {
+    key = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/\+/g, "-").replace(/\//g, "_");
+    store.set(KEY, key);
+  }
+  store.set(COPY, JSON.stringify({ ...list, notes }));
+  pending = true; say("Saving"); draw();
+  clearTimeout(timer); timer = setTimeout(send, 400);
+}
+async function send() {
+  if (!pending || sending) return;
+  clearTimeout(timer); sending = true; pending = false;
+  try {
+    const r = await fetch(API, { method: "PUT", keepalive: true, headers: { "x-list-key": key, "content-type": "application/json" }, body: JSON.stringify(list) });
+    if (!r.ok) throw new Error(r.status);
+    updated = (await r.json()).updated;
+    if (!pending) say("Saved");
+  } catch {
+    pending = true; say("Not saved yet, trying again");
+  }
+  sending = false;
+  if (pending) timer = setTimeout(send, 3000);
+}
+addEventListener("pagehide", send);
+addEventListener("online", send);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return void send();
+  if (key && !pending && !sending) load().then(draw, () => { });
+});
+
+$("copy").onclick = async () => {
+  const link = location.origin + location.pathname + "#k=" + key;
+  try { await navigator.clipboard.writeText(link); say("Copied. Anyone with it can edit your list."); }
+  catch { prompt("Your private link. Anyone with it can edit your list.", link); }
+};
+
+/* ---------- drawing ---------- */
+const tierOf = (k) => L.find((l) => list.tiers[l].includes(k)) || "";
+const pool = () => {
+  const free = IDS.filter((k) => !tierOf(k));
+  return [...free.filter((k) => list.picks.includes(k)), ...free.filter((k) => !list.picks.includes(k))];
+};
+const chip = (k) => {
+  const c = list.top === k ? " top" : list.picks.includes(k) ? " pick" : "";
+  const extra = list.top === k ? ", top choice" : c ? ", applying" : "";
+  return `<button class="chip${c}${selected === k ? " on" : ""}" data-k="${k}" aria-label="${esc(P[k].n + extra)}" title="${esc(P[k].t)}"><img src="logos/${P[k].l}" alt="" draggable="false"><span>${esc(P[k].n)}</span></button>`;
+};
+function draw() {
+  const focus = document.activeElement?.dataset?.k, rest = pool();
+  board.innerHTML = L.map((l) => `<div class="tier"><div class="letter" style="--c:${TIERS[l]}">${l}</div><div class="zone" data-l="${l}">${list.tiers[l].map(chip).join("")}</div></div>`).join("")
+    + `<h2 class="pool-title">${rest.length ? `Unranked: ${rest.length}` : "Everything is ranked."}</h2><div class="zone" data-l="">${rest.map(chip).join("")}</div>`;
+  if (focus) board.querySelector(`[data-k="${focus}"]`)?.focus({ preventScroll: true });
+  $("sum").textContent = !list.picks.length ? "Spring 2027. Applications close January 13."
+    : `Applying to ${list.picks.length}. ${list.top ? `Top choice: ${P[list.top].n}.` : "No top choice yet."} Applications close January 13.`;
+  $("copy").hidden = !key;
+}
+function drawInfo() {
+  info.classList.toggle("empty", !selected);
+  if (!selected) {
+    info.innerHTML = `<p class="hint">Drag a project to a row, or select it to read about it here.</p><p class="hint">With the keyboard, press S, A, B, C, D, E or F on a selected project. Backspace takes it out.</p>`;
+    return;
+  }
+  const p = P[selected], l = tierOf(selected), pick = list.picks.includes(selected), n = notes[selected] || {};
+  info.innerHTML = `
+    <button class="close" data-act="close" aria-label="Close">×</button>
+    <h2>${esc(p.t)}</h2>
+    <p class="meta">${esc(p.m)}${p.few ? " · few applications so far" : ""}</p>
+    <p>${esc(p.d)}</p>
+    ${n.why ? `<h3>Why you</h3><p>${esc(n.why)}</p>` : ""}
+    ${n.watch ? `<h3>Watch out</h3><p>${esc(n.watch)}</p>` : ""}
+    <div class="letters">${L.map((x) => `<button data-l="${x}" style="--c:${TIERS[x]}" aria-pressed="${x === l}" aria-label="Tier ${x}">${x}</button>`).join("")}</div>
+    <div class="acts">
+      <button data-act="pick" aria-pressed="${pick}">Applying</button>
+      ${pick ? `<button data-act="top" aria-pressed="${list.top === selected}">Top choice</button>` : ""}
+      ${l ? `<button data-l="">Unrank</button>` : ""}
+    </div>
+    <a class="out" href="${SPAR}${p.id}/" target="_blank" rel="noopener">Open on SPAR</a>`;
+}
+const select = (k) => { selected = k; draw(); drawInfo(); info.scrollTop = 0; };
+
+/* ---------- ranking ---------- */
+// returns what to look at next: ranking something from the pool moves on to the next unranked one
+function put(k, l) {
+  const rest = pool(), i = rest.indexOf(k);
+  if (tierOf(k) === l) return k;
+  L.forEach((x) => list.tiers[x] = list.tiers[x].filter((y) => y !== k));
+  if (l) list.tiers[l].push(k);
+  changed();
+  if (!l || i < 0) return k;
+  rest.splice(i, 1);
+  return rest.length ? rest[i % rest.length] : k;
+}
+info.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const k = selected, act = b.dataset.act;
+  if (act === "close") return select(null);
+  if (act === "pick") {
+    const on = list.picks.includes(k);
+    list.picks = on ? list.picks.filter((x) => x !== k) : [...list.picks, k];
+    if (on && list.top === k) list.top = null;
+    changed();
+  } else if (act === "top") { list.top = list.top === k ? null : k; changed(); }
+  else return select(put(k, b.dataset.l));
+  drawInfo();
+  info.querySelector(`[data-act="${act}"]`)?.focus();
+});
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return drag ? drop(false) : selected && select(null);
+  const k = document.activeElement?.closest?.(".chip")?.dataset.k;
+  if (!k || drag || e.metaKey || e.ctrlKey || e.altKey) return;
+  const l = e.key.toUpperCase();
+  if (!TIERS[l] && e.key !== "Backspace") return;
+  e.preventDefault();
+  const next = put(k, TIERS[l] ? l : "");
+  select(next);
+  board.querySelector(`[data-k="${next}"]`)?.focus({ preventScroll: true });
+});
+
+/* ---------- dragging (mouse or pen; on touch, tap a project and choose its letter) ---------- */
+let drag = null, justDragged = false;
+board.addEventListener("pointerdown", (e) => {
+  const c = e.target.closest(".chip");
+  justDragged = false;
+  if (!c || e.button || e.pointerType === "touch") return;
+  drag = { c, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, ghost: null };
+});
+function place() {
+  const { c, x, y, ghost, dx, dy } = drag;
+  ghost.style.transform = `translate(${x - dx}px, ${y - dy}px)`;
+  const under = document.elementFromPoint(x, y);
+  const zone = under?.closest(".zone") || under?.closest(".tier")?.querySelector(".zone");
+  board.querySelectorAll(".zone").forEach((z) => z.classList.toggle("over", z === zone));
+  if (!zone) return;
+  const before = [...zone.querySelectorAll(".chip")].filter((o) => o !== c).find((o) => {
+    const r = o.getBoundingClientRect();
+    return y < r.bottom && (y < r.top || x < r.left + r.width / 2);
+  }) || null;
+  if (c.parentNode !== zone || c.nextElementSibling !== before) zone.insertBefore(c, before);
+}
+function autoscroll() {
+  if (!drag?.ghost) return;
+  const edge = 60, y = drag.y, v = y < edge ? y - edge : y > innerHeight - edge ? y - innerHeight + edge : 0;
+  if (v) { scrollBy(0, v / 5); place(); }
+  requestAnimationFrame(autoscroll);
+}
+addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (!drag.ghost) {
+    if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 5) return;
+    const r = drag.c.getBoundingClientRect();
+    drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
+    const g = drag.ghost = drag.c.cloneNode(true);
+    g.classList.add("ghost"); g.classList.remove("on"); g.removeAttribute("data-k"); g.setAttribute("aria-hidden", "true");
+    document.body.append(g);
+    drag.c.classList.add("moving"); document.body.classList.add("dragging");
+    requestAnimationFrame(autoscroll);
+  }
+  place();
+});
+function drop(keep) {
+  if (!drag) return;
+  const { ghost, c } = drag;
+  drag = null;
+  if (!ghost) return;
+  ghost.remove(); document.body.classList.remove("dragging");
+  justDragged = true;                           // the click that follows a drop does not select
+  const before = JSON.stringify(list.tiers);
+  if (keep) board.querySelectorAll(".zone").forEach((z) => { if (z.dataset.l) list.tiers[z.dataset.l] = [...z.querySelectorAll(".chip")].map((x) => x.dataset.k); });
+  selected = keep ? c.dataset.k : selected;
+  if (matchMedia("(max-width: 960px)").matches) selected = null;
+  if (JSON.stringify(list.tiers) !== before) changed(); else draw();
+  drawInfo();
+}
+addEventListener("pointerup", () => drop(true));
+addEventListener("pointercancel", () => drop(false));
+addEventListener("blur", () => drop(false));
+board.addEventListener("click", (e) => {
+  if (justDragged) { justDragged = false; return; }
+  const c = e.target.closest(".chip");
+  if (c) select(selected === c.dataset.k ? null : c.dataset.k);
+});
+
+/* ---------- start ---------- */
+(async () => {
+  try { const c = JSON.parse(store.get(COPY)); if (c) { list = fix(c); notes = c.notes || {}; } } catch { }
+  draw(); drawInfo();
+  if (!key) return;
+  board.inert = true; say("Loading");
+  try { say(await load() ? "Saved" : "This link has no list yet"); }
+  catch { say("Offline: showing the copy on this device"); }
+  board.inert = false;
+  draw(); drawInfo();
+})();
+</script>
+<script src="/js/views.js" defer></script>
+</body>
+</html>
