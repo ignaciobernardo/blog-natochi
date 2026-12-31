@@ -57,7 +57,7 @@ export async function world(stages, { map = 'world.webp', cities = [] } = {}) {
       const x = m.x + m.r * Math.cos(p) * Math.sin(d), y = m.y - m.r * (ca * Math.sin(p) - sa * Math.cos(p) * Math.cos(d));
       const vis = z > .16 && show > .7 && y < cut - 14 && x > 12 && x < W - 12; c.a.classList.toggle('off', !vis); if (!vis) continue;
       c.a.style.transform = `translate(${x}px,${y}px)`;
-      if (!tight && !c.side) { c.f ||= 48 + c.tag.firstChild.offsetWidth + c.tag.querySelector('em').scrollWidth; c.a.classList.toggle('brief', x + c.f > W - 8); }   // no room for the date: the name alone
+      if (!tight && !c.side) { const n = c.f || c.tag.firstChild.offsetWidth; if (!c.f && n) c.f = 48 + n + c.tag.querySelector('em').scrollWidth; c.a.classList.toggle('brief', x + c.f > W - 8); }   // no room for the date: the name alone
       if (tight) { const w = c.w ||= c.tag.offsetWidth; c.tag.style.left = Math.max(10, Math.min(W - 10 - w, x - w / 2)) - x + 'px'; }   // keep the label on screen
     }
   };
