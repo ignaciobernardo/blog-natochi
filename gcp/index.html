@@ -101,7 +101,11 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 /* every text shares one space, as tall as the longest: changing card never moves the page */
 .panels{display:grid}.panels>.panel{grid-area:1/1;align-content:start;transition:opacity .35s .12s}.panels>.panel[hidden]{display:grid;visibility:hidden;opacity:0;transition:none}
 /* a label waits for its photo to go before it comes back */
-.stems button span{transition:opacity .2s .35s}.stems [aria-selected=true] span{transition:opacity .1s}
+.stems button span{transition:opacity .2s .35s,translate .3s}.stems [aria-selected=true] span{transition:opacity .1s}
+/* pointing at a closed card colours it and lifts its name; no width changes, so the big photo holds still however fast you pass */
+.stems button{transition:flex-grow var(--stretch),height var(--stretch),background .18s}
+@media(hover:hover){.stems [aria-selected=false]:hover{flex-grow:1;background:#e4ecb6}}
+@media(hover:hover) and (min-width:761px){.stems [aria-selected=false]:hover span{translate:0 -14px}}
 @media(min-width:761px){.stems{container-type:inline-size}.stems img{inset:0 auto 0 50%;width:66.7cqw;max-width:none;transform:translateX(-50%)}}
 /* the photo is always as wide as the open card, so opening one shows more of it and never enlarges it */
 #turn .strip{container-type:inline-size;--open:38.8cqw}#turn .ph{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
