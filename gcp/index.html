@@ -23,8 +23,6 @@
 #intro .pair{margin-top:32px}#intro .pics{margin:var(--air) 0 var(--slit)}
 .tracks{margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px var(--slit)}.tracks>*{padding-right:clamp(12px,2.4vw,44px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .next{margin-top:auto;padding-top:10px;font-weight:700}
-#dates .lede{margin:14px 0 28px}
-#dates h3+p{margin-top:14px}
 blockquote{margin:0}blockquote footer{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:16px}
 blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 22px}
 .loud>*{background:var(--ink);color:var(--ground);padding:clamp(26px,3.4vw,56px);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(230px,25vw,400px)}
@@ -68,14 +66,21 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 @media(hover:hover) and (min-width:761px){#intro .pop>:hover{flex-grow:1.4}}   /* a short stretch: nobody's face leaves the neighbour's frame */
 /* labels reach past the photo's edge, so no sliver of it shows while a card changes width */
 .pics .cap{bottom:-2px;padding-bottom:6px;white-space:nowrap;max-width:none}.pics>:not(:first-child) .cap{left:-2px;padding-left:18px}
-/* next up: a group walks in over a strip of print */
-.soon{align-items:end}.ask-first{grid-column:span 5;padding-bottom:6px}
-.walk{grid-column:6/-1;position:relative;height:clamp(300px,37vw,600px)}
-.walk::before{content:"";position:absolute;inset:26% 0 0;border-radius:var(--end);background:url(print/clouds.webp) 30% 50%/auto 112%}
-.walk img{position:absolute;bottom:0;left:50%;height:96%;width:auto;max-width:none;transform:translateX(-50%)}
-.past{margin-top:clamp(36px,4.6vw,76px)}.past h3{grid-column:span 5}.past .rows{grid-column:6/-1}
-@media(min-width:761px){.walk{margin-top:calc(clamp(60px,9vw,140px) * -1)}.ask-first{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}.ask-first .btn{margin-top:auto}}
-@media(max-width:760px){.walk{height:78vw}}
+/* next up: one stroke in two pieces, the message and the people, who walk in over the print */
+.bar{display:grid;grid-template-columns:5fr 7fr;gap:var(--slit)}
+.bar .say,.recent>*{--ink:#e6ece7;--ground:#0b110f;background:var(--ground);color:var(--ink)}
+.bar .say{border-radius:var(--end) var(--nib) var(--nib) var(--end);padding:clamp(24px,2.8vw,44px) clamp(20px,2.6vw,40px) clamp(24px,2.8vw,44px) var(--end);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:32px;min-height:clamp(300px,30vw,480px)}
+.walk{position:relative}.walk::before{content:"";position:absolute;inset:0;border-radius:var(--nib) var(--end) var(--end) var(--nib);background:url(print/clouds.webp) 30% 50%/cover}
+.walk img{position:absolute;bottom:0;left:50%;height:124%;width:auto;max-width:none;transform:translateX(-50%)}
+/* recently: a second stroke, low and wide; the days are the big thing and share a line with the city */
+#dates h3{margin:clamp(34px,4vw,62px) 0 clamp(14px,1.4vw,22px)}
+.recent>*{display:grid;grid-template-columns:max-content 1fr;column-gap:clamp(16px,1.9vw,36px);align-items:first baseline;align-content:start;padding:clamp(22px,2.1vw,34px) clamp(16px,1.6vw,28px) clamp(24px,2.3vw,38px)}
+.recent>:first-child{padding-left:calc(var(--end) * .8)}
+.recent b{font:300 clamp(36px,3.5vw,62px)/1 var(--serif);letter-spacing:-.045em;color:#e4ecb6;white-space:nowrap}
+.recent strong{font:400 clamp(23px,2.05vw,34px)/1.1 var(--serif);letter-spacing:-.015em;white-space:nowrap}
+.recent span{font-size:16px;line-height:1.35;color:#a9c4b4;margin-top:4px;text-wrap:balance}.recent i{font-style:normal;white-space:nowrap}
+@media(max-width:1000px){.recent.stroke{flex-direction:column}.recent.stroke>*{flex:none;grid-template-columns:112px 1fr;padding:18px 24px 20px 30px}.recent.stroke>:first-child{border-radius:var(--end) var(--end) var(--nib) var(--nib)}.recent.stroke>:last-child{border-radius:var(--nib) var(--nib) var(--end) var(--end)}}
+@media(max-width:760px){.bar{grid-template-columns:minmax(0,1fr)}.bar .say{order:2;min-height:0;border-radius:var(--nib) var(--nib) var(--end) var(--end);padding:26px 24px 30px}.walk{height:62vw;margin-top:12vw}.walk::before{border-radius:var(--end) var(--end) var(--nib) var(--nib)}.recent.stroke>*{padding:18px 20px 20px 24px;column-gap:10px}}
 /* places: the world rises behind the strip and turns to the one you point at */
 #turn{position:relative;margin:calc(clamp(60px,11vw,170px) * -1) calc(var(--gut) * -1) 0;padding:clamp(230px,33vw,520px) var(--gut) 0}
 #turn .strip{position:relative;pointer-events:none}#turn .strip>*{pointer-events:auto;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -149,14 +154,15 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 
 <section class="sec green" id="dates">
   <h2 class="tab">Next up</h2>
-  <div class="cols soon">
-    <div class="ask-first"><h3>Dates coming soon, for students and professionals</h3><p class="lede">We’re planning 2027 workshops in the US and UK. Register interest to hear first when applications open.</p><a class="btn" href="https://forms.kairos-project.org/gcp/interest">Register interest for 2027<i class="arm"></i></a></div>
+  <div class="bar">
+    <div class="say"><p class="lede">We’re planning 2027 workshops in the US and UK, for students and professionals. Dates coming soon.</p><a class="btn" href="https://forms.kairos-project.org/gcp/interest">Register interest for 2027<i class="arm"></i></a></div>
     <div class="walk"><img src="print/walking.webp" alt="Five attendees on a walk between sessions" loading="lazy"></div>
   </div>
-  <div class="cols past"><h3>Recently</h3><ul class="rows">
-      <li><span>Nov 6–9, 2026</span><div><strong>AI Safety Workshop, London</strong>Mid- and senior-career professionals</div></li>
-      <li><span>Sept 11–14, 2026</span><div><strong>Biosecurity Workshop, Washington, D.C.</strong>Students and professionals</div></li>
-      <li><span>Aug 28–31, 2026</span><div><strong>AI Safety Workshop, Bay Area</strong>Students and recent graduates</div></li></ul></div>
+  <h3>Recently, in 2026</h3>
+  <ul class="stroke recent">
+    <li><b>6–9</b><strong>London</strong><span>Nov</span><span>AI safety, for mid- and <i>senior-career</i> professionals</span></li>
+    <li><b>11–14</b><strong>Washington, D.C.</strong><span>Sept</span><span>Biosecurity, for students and professionals</span></li>
+    <li><b>28–31</b><strong>Bay Area</strong><span>Aug</span><span>AI safety, for students and recent graduates</span></li></ul>
 </section>
 
 <section class="sec night" id="places">
