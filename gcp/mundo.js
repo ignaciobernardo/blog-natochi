@@ -40,11 +40,12 @@ export async function world(stages, { map = 'world.webp', cities = [] } = {}) {
   const lens = { x: 0, y: 0, z: 0, on: 0 }, t0 = performance.now(); let prev = t0;
   const pins = document.createElement('div'); pins.className = 'pins';
   const marks = cities.map(c => { const a = document.createElement('a'); a.className = 'pin ' + (c.side || ''); a.href = c.href || '#places'; a.innerHTML = `<i></i><span class="tag"><b>${c.name}</b><span><em>${c.when}</em></span></span>`; pins.append(a); return { ...c, a, tag: a.lastChild }; });
+  let pull = [0, 0]; const give = (v, m) => m * v / (Math.abs(v) + m), back = (o, m) => { o = Math.max(-m * .9, Math.min(m * .9, o)); return o * m / (m - Math.abs(o)); };   // a locked globe yields less the further it is pulled
   const wrap = a => a - 360 * Math.round(a / 360);
 
   const paint = now => {
     if (!W || !h) return;
-    const s = (now - t0) / 1000, sw = calm.matches ? 0 : amt, L = lon + Math.sin(s * .32) * 7 * sw, A = Math.max(-88, Math.min(88, lat + Math.sin(s * .23) * 2 * sw));
+    const s = (now - t0) / 1000, sw = calm.matches ? 0 : amt, L = lon + Math.sin(s * .32) * (stage.lock ? 2 : 7) * sw, A = Math.max(-88, Math.min(88, lat + Math.sin(s * .23) * (stage.lock ? .6 : 2) * sw));
     const pitch = Math.max(8.5, Math.min(15, m.r * .027));
     gl.uniform3f(U.m, m.x * dpr, m.y * dpr, m.r * dpr); gl.uniform2f(U.at, L * RAD, A * RAD); gl.uniform1f(U.pitch, pitch * dpr); gl.uniform1f(U.show, show); gl.uniform1f(U.sink, stage.sink ? stage.cut() * dpr : 0); gl.uniform1f(U.south, stage.south ? 1 : 0);
     gl.uniform4f(U.lens, lens.x * dpr, lens.y * dpr, lens.z, h * dpr); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -56,11 +57,12 @@ export async function world(stages, { map = 'world.webp', cities = [] } = {}) {
       const x = m.x + m.r * Math.cos(p) * Math.sin(d), y = m.y - m.r * (ca * Math.sin(p) - sa * Math.cos(p) * Math.cos(d));
       const vis = z > .16 && show > .7 && y < cut - 14 && x > 12 && x < W - 12; c.a.classList.toggle('off', !vis); if (!vis) continue;
       c.a.style.transform = `translate(${x}px,${y}px)`;
+      if (!tight && !c.side) { c.f ||= 48 + c.tag.firstChild.offsetWidth + c.tag.querySelector('em').scrollWidth; c.a.classList.toggle('brief', x + c.f > W - 8); }   // no room for the date: the name alone
       if (tight) { const w = c.w ||= c.tag.offsetWidth; c.tag.style.left = Math.max(10, Math.min(W - 10 - w, x - w / 2)) - x + 'px'; }   // keep the label on screen
     }
   };
   const fit = () => {
-    marks.forEach(c => { c.w = 0; c.tag.style.left = ''; }); W = stage.el.clientWidth; h = stage.el.clientHeight; if (!W || !h) return; dpr = Math.min(devicePixelRatio || 1, 2);
+    marks.forEach(c => { c.w = c.f = 0; c.a.classList.remove('brief'); c.tag.style.left = ''; }); W = stage.el.clientWidth; h = stage.el.clientHeight; if (!W || !h) return; dpr = Math.min(devicePixelRatio || 1, 2);
     const w = Math.round(W * dpr), k = Math.round(h * dpr); if (cv.width !== w || cv.height !== k) { cv.width = w; cv.height = k; } gl.viewport(0, 0, w, k);
     Object.assign(m, stage.place(W, h)); const [a, b] = stage.inks || ['#089D5C', '#E3EDB6'];
     gl.uniform3f(U.g, ...rgb(stage.ground)); gl.uniform3f(U.c1, ...rgb(a)); gl.uniform3f(U.c2, ...rgb(b)); paint(performance.now());
@@ -69,15 +71,15 @@ export async function world(stages, { map = 'world.webp', cities = [] } = {}) {
 
   const spot = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * h / b.height]; };
   const on = e => { const [x, y] = spot(e); return Math.hypot(x - m.x, y - m.y) < m.r; };
-  const turn = (x, y) => { lon -= x / RAD; lat = Math.max(-85, Math.min(85, lat + y / RAD)); };
-  cv.onpointerdown = e => { if (!on(e)) return; held = [e.clientX, e.clientY]; vx = vy = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('held'); };
+  const turn = (x, y) => { if (stage.lock) { pull[0] -= x / RAD; pull[1] += y / RAD; lon = to[0] + give(pull[0], stage.lock[0]); lat = to[1] + give(pull[1], stage.lock[1]); return; } lon -= x / RAD; lat = Math.max(-85, Math.min(85, lat + y / RAD)); };
+  cv.onpointerdown = e => { if (!on(e)) return; held = [e.clientX, e.clientY]; vx = vy = 0; if (stage.lock) pull = [back(wrap(lon - to[0]), stage.lock[0]), back(lat - to[1], stage.lock[1])]; cv.setPointerCapture(e.pointerId); cv.classList.add('held'); };
   cv.onpointermove = e => {
     const o = on(e); cv.classList.toggle('over', o); if (e.pointerType !== 'touch') { [lens.x, lens.y] = spot(e); lens.on = o ? 1 : 0; } if (!held) return;
     const x = (e.clientX - held[0]) / m.r, y = (e.clientY - held[1]) / m.r; held = [e.clientX, e.clientY]; turn(x, y); vx = vx * .5 + x * .5; vy = vy * .5 + y * .5; last = performance.now();
   };
   cv.onpointerleave = () => { lens.on = 0; };
-  cv.onpointerup = cv.onpointercancel = () => { if (!held) return; held = null; cv.classList.remove('held'); if (performance.now() - last > 80 || calm.matches) vx = vy = 0; last = performance.now(); };
-  cv.onkeydown = e => { const k = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12] }[e.key]; if (k) { e.preventDefault(); turn(...k); last = performance.now(); } };
+  cv.onpointerup = cv.onpointercancel = () => { if (!held) return; held = null; cv.classList.remove('held'); if (performance.now() - last > 80 || calm.matches) vx = vy = 0; last = performance.now(); if (stage.lock) { vx = vy = 0; last = -1e9; } };
+  cv.onkeydown = e => { const k = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12] }[e.key]; if (k) { e.preventDefault(); if (stage.lock) pull = [0, 0]; turn(...k); last = performance.now() - (stage.lock ? 3500 : 0); } };
 
   function frame(now) {
     requestAnimationFrame(frame); const dt = Math.min(.12, (now - prev) / 1000), f = dt * 60; prev = now; if (!shown) return;

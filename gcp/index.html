@@ -17,22 +17,17 @@
 .spread{display:flex;justify-content:space-between;padding:clamp(12px,1.8vh,20px) var(--gut) 0;font-weight:800;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.01em}
 #hero h1{margin:clamp(22px,4.6vh,56px) auto 0;text-align:center;max-width:16.5em;padding:0 var(--gut)}
 #hero .word{margin:auto var(--gut) 0;width:auto}#hero .word path,#end .word path{pointer-events:auto}
-/* the bar is a drawer of folders: each tab has the colour of the section it opens and the slope of the section shoulders.
-   Tabs only rise, they never change width, and the area you point at stays put, so nothing shakes. */
-#nav{--run:48px;--turn:15px;position:sticky;top:0;z-index:6;overflow:clip;background:var(--night);display:flex;height:54px;font:400 clamp(16px,1.25vw,19px)/1 var(--serif)}
-#nav a{position:relative;flex:1 1 0;height:54px;color:var(--ink);--tab:var(--room)}
-#nav a+a{margin-left:calc(var(--run) * -1 - 6px)}#nav a+a span{padding-left:calc(var(--run) + 22px)}
-#nav a:nth-child(1){z-index:5}#nav a:nth-child(2){z-index:4;--tab:var(--green);color:#0b110f}#nav a:nth-child(3){z-index:3}#nav a:nth-child(4){z-index:2;--tab:var(--band)}#nav a:nth-child(5){z-index:1;--tab:var(--ink);color:var(--night)}
-#nav a::before,#nav a::after{content:"";position:absolute;top:12px;bottom:-14px;background:var(--tab);transition:translate .3s cubic-bezier(.2,.8,.2,1),background .3s}
-#nav a::before{left:0;right:calc(var(--run) + var(--turn));border-top-left-radius:var(--turn)}
-#nav a::after{left:calc(var(--run) + var(--turn));right:0;border-top-right-radius:var(--turn);transform-origin:0 calc(100% - 14px);transform:skewX(var(--lean,49deg))}
-#nav a:last-child::before{right:0}#nav a:last-child::after{display:none}
-#nav span{position:absolute;z-index:1;left:0;top:12px;height:42px;display:flex;align-items:center;padding-left:var(--gut);white-space:nowrap;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
-#nav a:is(:hover,:focus-visible,[aria-current])::before,#nav a:is(:hover,:focus-visible,[aria-current])::after{translate:0 -7px}#nav a:is(:hover,:focus-visible,[aria-current]) span{translate:0 -4px}
-#nav a:focus-visible{outline:0}#nav a:focus-visible span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
-@media(max-width:760px){#nav{--run:25px;--turn:11px;--lean:31deg}#nav a{flex:1 0 auto}#nav span{position:relative;padding:0 19px 0 14px}#nav a+a span{padding-left:calc(var(--run) + 7px)}#nav a:last-child span{padding-right:12px}}
-@media(max-width:460px){#nav{font-size:15px}}@media(max-width:350px){#nav a:nth-child(3){display:none}}
-html{scroll-padding-top:min(120px,53px + var(--edge))}   /* land where the sheet has just met its tab */
+/* the bar is one dark sheet whose lower edge goes up and down: under each name it hangs over the page like a folder tab upside down,
+   with the same slope on both sides, and the two halves of the bar mirror each other around the mark. The one you point at, and the one you are in, come further down. The script draws the edge. */
+#nav{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;height:54px;padding:0 var(--gut);font:400 clamp(16px,1.25vw,19px)/1 var(--serif);pointer-events:none}
+#nav:not(.cut){background:var(--night)}#nav>svg{position:absolute;left:0;top:0;width:100%;height:104px;overflow:hidden;fill:var(--night)}
+/* each half shares its free space in equal parts, the one beside the mark included */
+#nav>div{display:flex;justify-content:space-between}#nav>div:first-of-type::after,#nav>div:last-of-type::before{content:""}
+#nav a{position:relative;pointer-events:auto;display:flex;align-items:center;height:60px;padding:0 10px;margin:0 -10px}#nav span{white-space:nowrap}
+#nav .logo span{display:flex;align-items:center;gap:7px;padding:6px 0 0}#nav .logo b{font-weight:400;font-size:1.16em}#nav .logo small{font-size:.94em;color:var(--ink-2)}#nav .m{width:29px;height:29px;margin-right:2px;color:var(--green)}#nav .k{width:14px;height:18px;color:var(--ink-2);margin-left:1px}
+@media(max-width:760px){#nav a{height:46px;padding:0 6px;margin:0 -6px}#nav .logo b,#nav .logo small,#nav .k{display:none}#nav .logo span{padding:4px 0 0}#nav .m{width:32px;height:32px;margin:0}}
+@media(max-width:560px){#nav .wide{display:none}}
+@media(min-width:761px){html{scroll-padding-top:146px}}
 #intro{padding-top:var(--air)}
 #intro .pair{margin-top:32px}#intro .pics{margin:var(--air) 0 var(--slit)}
 .tracks{margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px var(--slit)}.tracks>*{padding-right:clamp(12px,2.4vw,44px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
@@ -49,7 +44,7 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
   #intro .pair .btn:first-child{border-radius:28px var(--nib) var(--nib) 28px;padding:0 14px 0 20px}#intro .pair .btn.alt{border-radius:var(--nib) 28px 28px var(--nib);padding:0 20px 0 14px}
   .pair .lg{display:none}.pair .sm{display:inline}.pair .arm{width:20px}.pair .btn:hover .arm{width:20px}
 }
-@media(max-width:350px){.recent strong,.recent b{font-size:19px}#intro .pair .arm{display:none}.bar .btn{padding:0 18px 0 16px;gap:10px;font-size:16px}}
+@media(max-width:350px){#intro .pair .arm{display:none}.bar .btn{padding:0 18px 0 16px;gap:10px;font-size:16px}}
 /* questions: the list and the answer panel both hold still; the panel is as tall as the list, or as its longest answer */
 .asks h3{margin:0;border-top:3px solid var(--ink)}.asks button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:64px;padding:14px 0;border:0;background:none;color:inherit;font:400 clamp(21px,1.9vw,28px)/1.2 var(--serif);letter-spacing:-.01em;text-align:left;cursor:pointer}
 .asks a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
@@ -68,7 +63,7 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 #foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:20px var(--gut) 26px;text-align:left;font-size:16px;color:var(--ink-2)}#foot a:hover{text-decoration:underline}
 @media(max-width:760px){.asks button{min-height:0;padding:18px 0 8px;cursor:default;pointer-events:none}.asks .arm{display:none}.asks>div{padding-bottom:22px;color:var(--ink-2)}.asks a{color:var(--ink)}#guests:not(.all) li:nth-child(n+9){display:none}#south{height:34vw}.tracks{row-gap:36px}.tracks>*{padding-right:0}.pics.solo{display:none}.tracks img{display:block!important;border-radius:var(--end) var(--nib) var(--nib) var(--nib);width:100%;height:54vw;object-fit:cover}}
 @media(min-width:761px){.more{display:none}}
-@media(max-width:460px){.wide{display:none}}
+
 
 /* printed world: pins */
 .pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pins[hidden]{display:none}#hero>.pins{position:absolute}
@@ -81,7 +76,7 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 .pin:hover .tag>span,.pin:focus-visible .tag>span,.pick .pin.on .tag>span{grid-template-columns:1fr}
 .pin:hover,.pin:focus-visible,.pick .pin.on{z-index:2}.pin:hover .tag,.pin:focus-visible .tag,.pick .pin.on .tag{background:var(--ink);color:var(--night)}
 .pin:focus-visible{outline:0}.pin:focus-visible .tag{outline:3px solid var(--focus);outline-offset:3px}
-@media(max-width:1000px){.tag>span{display:none}}
+@media(max-width:1000px){.tag>span{display:none}}.pin.brief .tag>span{display:none}
 /* printed photos: the room in dots, the people in colour */
 .print .ppl{z-index:1}
 .pop>*{overflow:visible}.pop .bg{clip-path:inset(var(--pop,30%) 0 0 0 round var(--c1) var(--c2) var(--c3) var(--c4))}.pop .ppl{clip-path:inset(0 0 0 0 round 0 0 var(--c3) var(--c4))}
@@ -93,6 +88,8 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 /* next up: one stroke in two pieces, the message and the people, who walk in over the print */
 .bar{display:grid;grid-template-columns:5fr 7fr;gap:var(--slit)}
 .bar .say,.recent>*{--ink:#e6ece7;--ground:#0b110f;background:var(--ground);color:var(--ink)}
+/* the arrow takes only the room that is left, so the button never leaves the dark block */
+.bar .btn{max-width:100%}.bar .btn .arm{flex:0 1 auto;min-width:16px}
 .bar .say{border-radius:var(--end) var(--nib) var(--nib) var(--end);padding:clamp(24px,2.8vw,44px) clamp(20px,2.6vw,40px) clamp(24px,2.8vw,44px) var(--end);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:32px;min-height:clamp(300px,30vw,480px)}
 .walk{position:relative}.walk::before{content:"";position:absolute;inset:0;border-radius:var(--nib) var(--end) var(--end) var(--nib);background:url(print/clouds.webp) 30% 50%/cover}
 .walk img{position:absolute;bottom:0;left:50%;height:124%;width:auto;max-width:none;transform:translateX(-50%)}
@@ -105,6 +102,8 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 .recent span{grid-column:1/-1;font-size:16px;line-height:1.4;color:#a9c4b4;margin-top:clamp(16px,1.5vw,24px);text-box:trim-both cap alphabetic}
 @media(max-width:1100px){.recent.stroke{flex-direction:column}.recent.stroke>*{flex:none;padding:26px 30px}.recent.stroke>:first-child{border-radius:var(--end) var(--end) var(--nib) var(--nib)}.recent.stroke>:last-child{border-radius:var(--nib) var(--nib) var(--end) var(--end)}}
 @media(max-width:760px){.bar{grid-template-columns:minmax(0,1fr)}.bar .say{order:2;min-height:0;border-radius:var(--nib) var(--nib) var(--end) var(--end);padding:26px 24px 30px}.walk{height:62vw;margin-top:12vw}.walk::before{border-radius:var(--end) var(--end) var(--nib) var(--nib)}.recent.stroke>*{padding:26px 22px 26px 24px}}
+@media(max-width:460px){.recent strong,.recent b{font-size:clamp(17px,5.4vw,23px)}}   /* on a phone the name and its date keep a clear space between them */
+@media(min-width:761px) and (max-width:840px){.bar .btn{padding:0 16px 0 14px;gap:10px;font-size:16px}}
 /* places: the world rises behind the strip and turns to the one you point at */
 #turn{position:relative;margin:calc(clamp(60px,11vw,170px) * -1) calc(var(--gut) * -1) 0;padding:clamp(230px,33vw,520px) var(--gut) 0}
 #turn .strip{position:relative;pointer-events:none}#turn .strip>*{pointer-events:auto;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -146,7 +145,9 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
   <svg class="word" data-word="GCP" role="img" aria-label="GCP"></svg>
 </header>
 <nav id="nav" aria-label="Main">
-  <a href="#workshops"><span>Workshops</span></a><a href="#dates"><span>Dates</span></a><a href="#speakers"><span>Speakers</span></a><a class="wide" href="#faq"><span>FAQ</span></a><a href="https://forms.kairos-project.org/gcp/interest"><span>Express interest</span></a>
+  <div><a href="#workshops"><span>Workshops</span></a><a href="#dates"><span>Dates</span></a><a class="wide" href="#places"><span>Cities</span></a></div>
+  <a class="logo" href="#hero" aria-label="GCP by Kairos, back to the top"><span><svg class="m" viewBox="0 0 27.2652 27.2654" fill="none" aria-hidden="true"><path d="M26.13 13.64C26.19 20.41 20.54 26.12 13.76 26.12C8.03 26.26 2.72 22.11 1.47 16.52C-0.22 9.57 4.54 2.35 11.64 1.29C19.18 0.04 26.18 5.97 26.13 13.62V13.64V13.64Z" stroke="currentColor" stroke-width="2.26" stroke-miterlimit="10"/><path d="M16.93 6.67C16.99 5.41 16.58 4.14 16.00 3.08C13.74 -0.87 11.63 1.99 10.71 5.00C9.36 9.52 9.29 14.53 9.99 19.15C10.35 21.24 11.22 25.24 13.29 26.06C15.02 26.54 16.03 24.45 16.68 22.73C17.47 20.61 17.89 17.34 18.00 14.79C18.11 13.25 18.27 11.29 19.91 10.76C21.15 10.35 22.50 10.74 23.64 11.27C24.43 11.63 25.24 12.10 25.75 12.80C27.46 15.38 22.57 16.83 20.69 17.26C16.99 18.08 13.00 18.16 9.25 17.72C6.89 17.41 2.62 16.62 1.34 14.55C-0.02 11.67 6.08 10.27 8.41 9.93C10.19 9.64 12.06 9.57 13.82 9.50C15.66 9.43 16.86 8.60 16.92 6.68V6.67L16.93 6.67Z" stroke="currentColor" stroke-width="2.26" stroke-miterlimit="10"/></svg><b>GCP</b><small>by</small><svg class="k" viewBox="0 0 29.0977 37.1535" fill="none" aria-hidden="true"><path d="M27.6 18.6C27.6 19.3 27.5 20.0 27.4 20.7C27.2 21.5 27.0 22.2 26.7 22.9C26.3 23.6 26.0 24.3 25.5 24.9C25.1 25.6 24.6 26.2 24.0 26.9C23.4 27.5 22.8 28.1 22.1 28.7C21.4 29.3 20.7 29.8 20.0 30.4C19.2 30.9 18.4 31.4 17.6 31.8C16.8 32.3 16.0 32.7 15.2 33.1C14.3 33.5 13.5 33.8 12.7 34.1C11.9 34.4 11.1 34.7 10.3 34.9C9.5 35.1 8.7 35.3 8.0 35.4C7.3 35.5 6.6 35.6 6.0 35.6C5.4 35.7 4.8 35.7 4.3 35.6C3.8 35.5 3.3 35.4 3.0 35.3C2.6 35.1 2.3 34.9 2.0 34.7C1.8 34.5 1.6 34.2 1.6 33.9C1.5 33.6 1.5 33.2 1.6 32.8C1.6 32.4 1.8 32.0 2.0 31.5C2.3 31.0 2.6 30.5 3.0 30.0C3.3 29.4 3.8 28.9 4.3 28.3C4.8 27.7 5.4 27.0 6.0 26.4C6.6 25.8 7.3 25.1 8.0 24.4C8.7 23.7 9.5 23.0 10.3 22.3C11.1 21.6 11.9 20.9 12.7 20.2C13.5 19.5 14.3 18.8 15.2 18.0C16.0 17.3 16.8 16.6 17.6 15.9C18.4 15.2 19.2 14.5 20.0 13.8C20.7 13.1 21.4 12.4 22.1 11.7C22.8 11.1 23.4 10.4 24.0 9.8C24.6 9.2 25.1 8.6 25.5 8.0C26.0 7.5 26.3 6.9 26.7 6.4C27.0 5.9 27.2 5.4 27.4 5.0C27.5 4.6 27.6 4.2 27.6 3.8C27.6 3.4 27.5 3.1 27.4 2.8C27.2 2.6 27.0 2.3 26.7 2.1C26.3 1.9 26.0 1.8 25.5 1.7C25.1 1.6 24.6 1.5 24.0 1.5C23.4 1.5 22.8 1.5 22.1 1.6C21.4 1.7 20.7 1.8 20.0 2.0C19.2 2.2 18.4 2.4 17.6 2.6C16.8 2.9 16.0 3.2 15.2 3.5C14.3 3.9 13.5 4.3 12.7 4.7C11.9 5.1 11.1 5.5 10.3 6.0C9.5 6.5 8.7 7.1 8.0 7.6C7.3 8.2 6.6 8.7 6.0 9.3C5.4 10.0 4.8 10.6 4.3 11.2C3.8 11.9 3.3 12.6 3.0 13.3C2.6 13.9 2.3 14.6 2.0 15.3C1.8 16.1 1.6 16.8 1.6 17.5C1.5 18.2 1.5 18.9 1.6 19.7C1.6 20.4 1.8 21.1 2.0 21.8C2.3 22.5 2.6 23.2 3.0 23.9C3.3 24.6 3.8 25.3 4.3 25.9C4.8 26.6 5.4 27.2 6.0 27.8C6.6 28.4 7.3 29.0 8.0 29.5C8.7 30.1 9.5 30.6 10.3 31.1C11.1 31.6 11.9 32.1 12.7 32.5C13.5 32.9 14.3 33.3 15.2 33.6C16.0 34.0 16.8 34.3 17.6 34.5C18.4 34.8 19.2 35.0 20.0 35.2C20.7 35.3 21.4 35.5 22.1 35.5C22.8 35.6 23.4 35.7 24.0 35.6C24.6 35.6 25.1 35.6 25.5 35.5C26.0 35.4 26.3 35.2 26.7 35.0C27.0 34.8 27.2 34.6 27.4 34.3C27.5 34.0 27.6 33.7 27.6 33.4C27.6 33.0 27.5 32.6 27.4 32.2C27.2 31.7 27.0 31.2 26.7 30.7C26.3 30.2 26.0 29.7 25.5 29.1C25.1 28.6 24.6 28.0 24.0 27.3C23.4 26.7 22.8 26.1 22.1 25.4C21.4 24.8 20.7 24.1 20.0 23.4C19.2 22.7 18.4 22.0 17.6 21.3C16.8 20.6 16.0 19.8 15.2 19.1C14.3 18.4 13.5 17.7 12.7 17.0C11.9 16.2 11.1 15.5 10.3 14.8C9.5 14.1 8.7 13.4 8.0 12.7C7.3 12.1 6.6 11.4 6.0 10.8C5.4 10.1 4.8 9.5 4.3 8.9C3.8 8.3 3.3 7.7 3.0 7.2C2.6 6.7 2.3 6.1 2.0 5.7C1.8 5.2 1.6 4.8 1.6 4.4C1.5 4.0 1.5 3.6 1.6 3.3C1.6 3.0 1.8 2.7 2.0 2.4C2.3 2.2 2.6 2.0 3.0 1.9C3.3 1.7 3.8 1.6 4.3 1.6C4.8 1.5 5.4 1.5 6.0 1.5C6.6 1.6 7.3 1.6 8.0 1.8C8.7 1.9 9.5 2.1 10.3 2.3C11.1 2.5 11.9 2.7 12.7 3.0C13.5 3.3 14.3 3.7 15.2 4.1C16.0 4.5 16.8 4.9 17.6 5.3C18.4 5.8 19.2 6.3 20.0 6.8C20.7 7.3 21.4 7.9 22.1 8.5C22.8 9.0 23.4 9.6 24.0 10.3C24.6 10.9 25.1 11.6 25.5 12.2C26.0 12.9 26.3 13.6 26.7 14.3C27.0 15.0 27.2 15.7 27.4 16.4C27.5 17.1 27.6 17.9 27.6 18.6Z" stroke="currentColor" stroke-width="3.01245"/></svg><b>Kairos</b></span></a>
+  <div><a href="#speakers"><span>Speakers</span></a><a href="#faq"><span>FAQ</span></a><a class="wide" href="https://forms.kairos-project.org/gcp/interest"><span>Express interest</span></a></div>
 </nav>
 <main>
 <section class="sec night" id="intro">
@@ -288,11 +289,24 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 </main>
 <script src="gcp.js"></script>
 <script>
-/* the folder you are in stands up. Where the page has its own colour the tab takes it, so the two read as one sheet */
-{ const nav = document.getElementById('nav'), of = { workshops: 0, dates: 1, places: 1, 'what-happens': 0, speakers: 2, faq: 3, end: 4 }, secs = [...document.querySelectorAll('main .sec, #end')]; let was, due;
-  const look = () => { due = 0; const s = secs.findLast(s => s.getBoundingClientRect().top < 126); if (s === was) return; was = s;
-    [...nav.children].forEach((a, i) => { if (s && of[s.id] === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
-  addEventListener('scroll', () => { due ||= requestAnimationFrame(look); }, { passive: true }); addEventListener('resize', look); look(); }
+/* the lower edge of the bar. Each tab has a depth that glides to its place; names and areas you point at keep their width, so nothing shakes */
+{ const nav = document.getElementById('nav'), tabs = [...nav.querySelectorAll('a')], of = { workshops: 0, dates: 1, places: 2, 'what-happens': 0, speakers: 4, faq: 5, end: 6 }, LOGO = 3, secs = [...document.querySelectorAll('main .sec, #end')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); svg.setAttribute('aria-hidden', 'true'); svg.append(path); nav.prepend(svg); nav.classList.add('cut');
+  let S, box = [], deep = tabs.map(() => 0), over = -1, here = -1, was, due, run = 0, last = 0;
+  const size = () => { const w = nav.clientWidth, small = w <= 760, x0 = nav.getBoundingClientRect().left; S = small ? { w, base: 46, rest: 0, down: 18, pad: 7, lean: .8, logo: 14 } : { w, base: 28, rest: 31, down: 46, pad: w < 1000 ? 10 : 20, lean: w < 1000 ? .7 : 1.1, logo: 42 };
+    box = tabs.map(a => { if (!a.offsetWidth) return null; const b = a.firstElementChild.getBoundingClientRect(); return [b.left - x0 - S.pad, b.right - x0 + S.pad]; });
+    const seen = box.filter(Boolean); seen[0][0] = -80; seen.at(-1)[1] = w + 80; };
+  /* four corners, rounded: in from the bar, down the slope, along the name, and up the same slope */
+  const tab = ([a, b], d) => { const B = S.base, P = [[a - d * S.lean, B], [a, B + d], [b, B + d], [b + d * S.lean, B]], c = Math.min(15, d * .5), to = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return `${p[0] + (q[0] - p[0]) / l * c} ${p[1] + (q[1] - p[1]) / l * c}`; };
+    return `M${P[0][0] - c} ${B - 2}V${B}Q${P[0]} ${to(P[0], P[1])}L${to(P[1], P[0])}Q${P[1]} ${to(P[1], P[2])}L${to(P[2], P[1])}Q${P[2]} ${to(P[2], P[3])}L${to(P[3], P[2])}Q${P[3]} ${P[3][0] + c} ${B}V${B - 2}Z`; };
+  const draw = () => { path.setAttribute('d', `M0 0V${S.base}H${S.w}V0Z` + box.map((b, i) => b && deep[i] > .3 ? tab(b, deep[i]) : '').join('')); tabs.forEach((a, i) => { a.firstElementChild.style.translate = `0 ${((deep[i] - own(i)) * .5).toFixed(2)}px`; }); };
+  const own = i => i === LOGO ? S.logo : S.rest, goal = i => own(i) + (i === over || i === here ? S.down - S.rest : 0);
+  const step = t => { run = 0; const k = 1 - Math.exp(-Math.max(0, Math.min(60, t - last)) / 90); last = t; let far = 0; deep = deep.map((v, i) => { const g = goal(i); far = Math.max(far, Math.abs(g - v)); return v + (g - v) * k; }); if (far < .1) deep = deep.map((v, i) => goal(i)); else run = requestAnimationFrame(step); draw(); };
+  const go = () => { if (calm.matches) { deep = deep.map((v, i) => goal(i)); draw(); } else if (!run) { last = performance.now(); run = requestAnimationFrame(step); } };
+  const look = () => { due = 0; const s = secs.findLast(s => s.getBoundingClientRect().top < 152); if (s === was) return; was = s; here = of[s?.id] ?? -1; tabs.forEach((a, i) => { if (i === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); go(); };
+  tabs.forEach((a, i) => { a.onpointerenter = e => { if (e.pointerType !== 'touch') { over = i; go(); } }; a.onpointerleave = () => { if (over === i) over = -1; go(); }; a.onfocus = () => { if (a.matches(':focus-visible')) { over = i; go(); } }; a.onblur = a.onpointerleave; });
+  const again = () => { size(); deep = deep.map((v, i) => goal(i)); draw(); };
+  addEventListener('scroll', () => { due ||= requestAnimationFrame(look); }, { passive: true }); look(); again(); new ResizeObserver(again).observe(nav); document.fonts?.ready.then(again); }
 </script>
 <script>
 { // the workshop cards open one after another while you look at them; choosing one yourself stops it for good
@@ -338,13 +352,14 @@ const cities = [
 ];
 const north = { el: hero, ground: G, home: [-61, 10], cut: () => box(hero.querySelector('.word'), hero).top, place(W, h) {
   const top = box(hero.querySelector('h1'), hero).bottom + h * .045, r = Math.min(Math.max((this.cut() - top) * 1.18, W * .28), W * (small(W) ? .62 : .56)); return { x: W / 2, y: top + r, r }; } };
-const places = { el: turn, ground: G, pick: true, sink: true, home: [-1.3, 22], cut: () => box(strip, turn).top, place(W, h) {
-  const v = this.cut(), r = Math.min(v * 1.22, W * (small(W) ? .56 : .44)); return { x: W * (small(W) ? .5 : .58), y: 8 + r, r }; } };
+// this globe is set in its place: the three cities always show. It gives a little when dragged and goes straight back
+const places = { el: turn, ground: G, pick: true, sink: true, home: [-61, 16], lock: [13, 5], cut: () => box(strip, turn).top, place(W, h) {
+  const v = this.cut(), r = Math.min(v * 1.22, W * (small(W) ? .56 : .44)); return { x: W * (small(W) ? .5 : .54), y: 8 + r, r }; } };
 // the page ends at the bottom of the world: Antarctica, and nothing else
 const below = { el: south, ground: G, home: [-62, -24], pins: false, south: true, place(W, h) { const r = (h - 12) / .34; return { x: W / 2, y: h - 12 - r, r }; } };
 let map = null;
 const spots = { oxford: [-1.26, 51.75, 2], berkeley: [-122.27, 37.87, 0], 'washington-dc': [-77.04, 38.9, 1], london: [-.13, 51.5, 2] };
-const go = b => { strip.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); const [x, y, i] = spots[b.dataset.city]; map?.look(turn, [x, y - 30], cities[i].name); };
+const go = b => { strip.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); const [x, , i] = spots[b.dataset.city]; map?.look(turn, [-61 + (x + 61) * .12, 16], cities[i].name); };
 strip.querySelectorAll('button').forEach(b => { b.onclick = () => go(b); b.onfocus = () => b.matches(':focus-visible') && go(b); b.onpointerenter = e => e.pointerType === 'mouse' && go(b); });
 try { map = await world([north, places, below], { cities }); } catch (e) { console.warn(e); }
 if (!map) globe([north, places, below]);      // no WebGL2: the logo globe stands in
