@@ -27,6 +27,8 @@
 #nav .logo span{display:flex;align-items:center;gap:7px;padding:6px 0 0}#nav .logo b{font-weight:400;font-size:1.16em}#nav .logo small{font-size:.94em;color:var(--ink-2)}#nav .m{width:29px;height:29px;margin-right:2px;color:var(--green)}#nav .k{width:14px;height:18px;color:var(--ink-2);margin-left:1px}
 @media(max-width:760px){#nav a{height:46px;padding:0 6px;margin:0 -6px}#nav .logo b,#nav .logo small,#nav .k{display:none}#nav .logo span{padding:4px 0 0}#nav .m{width:32px;height:32px;margin:0}}
 @media(max-width:560px){#nav .wide{display:none}}
+/* the two sides are a mirror: each name takes the room of its partner across the mark */
+@media(min-width:561px){#nav div a:nth-child(1) span{min-width:7.1em}#nav div:last-of-type a:nth-child(1) span,#nav div:first-of-type a:nth-child(3) span{min-width:3.9em;text-align:center}#nav div:first-of-type a:nth-child(2) span,#nav div:last-of-type a:nth-child(2) span{min-width:2.5em;text-align:center}#nav div:last-of-type a:nth-child(3) span{min-width:7.1em;text-align:right}}
 @media(min-width:761px){html{scroll-padding-top:146px}}
 #intro{padding-top:var(--air)}
 #intro .pair{margin-top:32px}#intro .pics{margin:var(--air) 0 var(--slit)}
