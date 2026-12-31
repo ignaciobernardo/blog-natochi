@@ -28,14 +28,24 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 .loud>*{background:var(--ink);color:var(--ground);padding:clamp(26px,3.4vw,56px);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(230px,25vw,400px)}
 .loud .big{font-size:clamp(28px,3.3vw,54px);line-height:1.08}
 .calm{margin-top:clamp(36px,5vw,72px)}.calm>*{grid-column:span 6;padding-right:clamp(0px,4vw,64px)}.calm p{font:300 clamp(20px,1.6vw,24px)/1.42 var(--serif)}
+/* on a phone the two buttons are one stroke: a single row, round at both ends */
+.pair .sm{display:none}
+@media(max-width:560px){
+  #intro .pair{flex-wrap:nowrap}#intro .pair .btn{flex:1 1 auto;min-height:56px;font-size:16px;gap:10px;justify-content:center}
+  #intro .pair .btn:first-child{border-radius:28px var(--nib) var(--nib) 28px;padding:0 14px 0 20px}#intro .pair .btn.alt{border-radius:var(--nib) 28px 28px var(--nib);padding:0 20px 0 14px}
+  .pair .lg{display:none}.pair .sm{display:inline}.pair .arm{width:20px}.pair .btn:hover .arm{width:20px}
+}
+@media(max-width:350px){#intro .pair .arm{display:none}.bar .btn{padding:0 18px 0 16px;gap:10px;font-size:16px}}
 /* questions: the list and the answer panel both hold still; the panel is as tall as the list, or as its longest answer */
 .asks h3{margin:0;border-top:3px solid var(--ink)}.asks button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:64px;padding:14px 0;border:0;background:none;color:inherit;font:400 clamp(21px,1.9vw,28px)/1.2 var(--serif);letter-spacing:-.01em;text-align:left;cursor:pointer}
 .asks a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
 @media(min-width:761px){
   .asks{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:repeat(6,minmax(max-content,1fr));column-gap:clamp(20px,3vw,48px)}
   .asks h3{grid-column:1}.asks>div{grid-column:2;grid-row:1/-1;background:var(--ink);color:var(--ground);border-radius:var(--nib) var(--end) var(--end) var(--nib);padding:clamp(24px,2.6vw,44px) var(--end) clamp(24px,2.6vw,44px) clamp(24px,2.6vw,44px);font:300 clamp(24px,2.7vw,42px)/1.22 var(--serif);letter-spacing:-.016em;visibility:hidden}
-  .asks>.on{visibility:visible}.asks button{height:100%}.asks .arm{opacity:0;margin-right:4px;transition:width var(--stretch),opacity .2s}
-  .asks button:hover .arm{opacity:1}.asks [aria-expanded=true] .arm{opacity:1;width:clamp(44px,6vw,96px)}
+  .asks>.on{visibility:visible}
+  /* the arrow has its own reserved room and is out of the flow: growing it can never wrap the question or move the page */
+  .asks button{height:100%;position:relative;padding-right:68px}.asks .arm{position:absolute;right:4px;top:50%;margin-top:-1.5px;opacity:0;transition:width var(--stretch),opacity .2s}
+  .asks button:hover .arm{opacity:1}.asks [aria-expanded=true] .arm{opacity:1;width:48px}
 }
 .more{margin-top:36px}
 #end{position:relative;background:var(--night);--ground:var(--night);text-align:center;overflow:hidden}
@@ -100,6 +110,7 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
   .tag,.pin.left .tag{right:auto;left:0;top:-52px}.tag>span{display:none}.pin.low .tag{top:17px}.pin .tag,.pin.left .tag{height:34px;padding:0 13px;border-radius:17px var(--nib) var(--nib) 17px}
   .pop>*{--c1:var(--nib)!important;--c2:var(--nib)!important;--c3:var(--nib)!important;--c4:var(--nib)!important}.pop>:first-child{--c1:var(--end)!important;--c2:var(--end)!important}.pop>:last-child{--c3:var(--end)!important;--c4:var(--end)!important}
   .pop>*{--pop:0%!important}
+  #intro .pop{margin-top:36px}
   .pics:not(.keep)>:first-child .cap{left:-2px;padding-left:18px}
   /* the last label sits past the round corner */ .pics:not(.keep)>:last-child .cap{left:var(--end);padding-left:16px}
   .tracks .duo{position:relative;display:block!important;width:100%;height:58vw;overflow:hidden;border-radius:var(--end) var(--nib) var(--nib) var(--nib)}.tracks .duo img{position:absolute;inset:0;height:100%;border-radius:0}
@@ -124,7 +135,7 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
   <div class="cols">
     <div style="grid-column:span 9">
       <p class="lede">Free, residential workshops on the risks from advanced AI and what to do about them. Separate cohorts for students and for working professionals, plus workshops on topics like biosecurity and policy. Travel, accommodation and meals are covered.</p>
-      <div class="pair"><a class="btn" href="#workshops">Choose your workshop<i class="arm"></i></a><a class="btn alt" href="https://forms.kairos-project.org/gcp/interest">Express interest</a></div>
+      <div class="pair"><a class="btn" href="#workshops"><span><span class="lg">Choose your</span><span class="sm">Pick a</span> workshop</span><i class="arm"></i></a><a class="btn alt" href="https://forms.kairos-project.org/gcp/interest">Express interest</a></div>
     </div>
   </div>
   <div class="stroke live pics print pop">
