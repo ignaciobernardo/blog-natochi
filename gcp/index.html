@@ -17,8 +17,22 @@
 .spread{display:flex;justify-content:space-between;padding:clamp(12px,1.8vh,20px) var(--gut) 0;font-weight:800;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.01em}
 #hero h1{margin:clamp(22px,4.6vh,56px) auto 0;text-align:center;max-width:16.5em;padding:0 var(--gut)}
 #hero .word{margin:auto var(--gut) 0;width:auto}#hero .word path,#end .word path{pointer-events:auto}
-#nav{position:sticky;top:0;z-index:6;background:var(--night);display:flex;justify-content:space-between;align-items:center;gap:14px;height:54px;padding:0 var(--gut);font:400 clamp(16px,1.25vw,19px)/1 var(--serif)}
-#nav a{padding:14px 0}#nav a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+/* the bar is a drawer of folders: each tab has the colour of the section it opens and the slope of the section shoulders.
+   Tabs only rise, they never change width, and the area you point at stays put, so nothing shakes. */
+#nav{--run:48px;--turn:15px;position:sticky;top:0;z-index:6;overflow:clip;background:var(--night);display:flex;height:54px;font:400 clamp(16px,1.25vw,19px)/1 var(--serif)}
+#nav a{position:relative;flex:1 1 0;height:54px;color:var(--ink);--tab:var(--room)}
+#nav a+a{margin-left:calc(var(--run) * -1 - 6px)}#nav a+a span{padding-left:calc(var(--run) + 22px)}
+#nav a:nth-child(1){z-index:5}#nav a:nth-child(2){z-index:4;--tab:var(--green);color:#0b110f}#nav a:nth-child(3){z-index:3}#nav a:nth-child(4){z-index:2;--tab:var(--band)}#nav a:nth-child(5){z-index:1;--tab:var(--ink);color:var(--night)}
+#nav a::before,#nav a::after{content:"";position:absolute;top:12px;bottom:-14px;background:var(--tab);transition:translate .3s cubic-bezier(.2,.8,.2,1),background .3s}
+#nav a::before{left:0;right:calc(var(--run) + var(--turn));border-top-left-radius:var(--turn)}
+#nav a::after{left:calc(var(--run) + var(--turn));right:0;border-top-right-radius:var(--turn);transform-origin:0 calc(100% - 14px);transform:skewX(var(--lean,49deg))}
+#nav a:last-child::before{right:0}#nav a:last-child::after{display:none}
+#nav span{position:absolute;z-index:1;left:0;top:12px;height:42px;display:flex;align-items:center;padding-left:var(--gut);white-space:nowrap;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+#nav a:is(:hover,:focus-visible,[aria-current])::before,#nav a:is(:hover,:focus-visible,[aria-current])::after{translate:0 -7px}#nav a:is(:hover,:focus-visible,[aria-current]) span{translate:0 -4px}
+#nav a:focus-visible{outline:0}#nav a:focus-visible span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+@media(max-width:760px){#nav{--run:25px;--turn:11px;--lean:31deg}#nav a{flex:1 0 auto}#nav span{position:relative;padding:0 19px 0 14px}#nav a+a span{padding-left:calc(var(--run) + 7px)}#nav a:last-child span{padding-right:12px}}
+@media(max-width:460px){#nav{font-size:15px}}@media(max-width:350px){#nav a:nth-child(3){display:none}}
+html{scroll-padding-top:min(120px,53px + var(--edge))}   /* land where the sheet has just met its tab */
 #intro{padding-top:var(--air)}
 #intro .pair{margin-top:32px}#intro .pics{margin:var(--air) 0 var(--slit)}
 .tracks{margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px var(--slit)}.tracks>*{padding-right:clamp(12px,2.4vw,44px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
@@ -102,10 +116,8 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 .panels{display:grid}.panels>.panel{grid-area:1/1;align-content:start;transition:opacity .35s .12s}.panels>.panel[hidden]{display:grid;visibility:hidden;opacity:0;transition:none}
 /* a label waits for its photo to go before it comes back */
 .stems button span{transition:opacity .2s .35s,translate .3s}.stems [aria-selected=true] span{transition:opacity .1s}
-/* pointing at a closed card colours it and lifts its name; no width changes, so the big photo holds still however fast you pass */
-.stems button{transition:flex-grow var(--stretch),height var(--stretch),background .18s}
-@media(hover:hover){.stems [aria-selected=false]:hover{flex-grow:1;background:#e4ecb6}}
-@media(hover:hover) and (min-width:761px){.stems [aria-selected=false]:hover span{translate:0 -14px}}
+/* the closed cards stretch by taking room from each other, on their own side of the photo, never from it. The script below sets the widths */
+.stems button{transition:height var(--stretch)}.stems .alone:hover span{translate:0 -14px}
 @media(min-width:761px){.stems{container-type:inline-size}.stems img{inset:0 auto 0 50%;width:66.7cqw;max-width:none;transform:translateX(-50%)}}
 /* the photo is always as wide as the open card, so opening one shows more of it and never enlarges it */
 #turn .strip{container-type:inline-size;--open:38.8cqw}#turn .ph{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
@@ -134,7 +146,7 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
   <svg class="word" data-word="GCP" role="img" aria-label="GCP"></svg>
 </header>
 <nav id="nav" aria-label="Main">
-  <a href="#workshops">Workshops</a><a href="#dates">Dates</a><a href="#speakers">Speakers</a><a class="wide" href="#faq">FAQ</a><a href="https://forms.kairos-project.org/gcp/interest">Express interest</a>
+  <a href="#workshops"><span>Workshops</span></a><a href="#dates"><span>Dates</span></a><a href="#speakers"><span>Speakers</span></a><a class="wide" href="#faq"><span>FAQ</span></a><a href="https://forms.kairos-project.org/gcp/interest"><span>Express interest</span></a>
 </nav>
 <main>
 <section class="sec night" id="intro">
@@ -276,6 +288,13 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
 </main>
 <script src="gcp.js"></script>
 <script>
+/* the folder you are in stands up. Where the page has its own colour the tab takes it, so the two read as one sheet */
+{ const nav = document.getElementById('nav'), of = { workshops: 0, dates: 1, places: 1, 'what-happens': 0, speakers: 2, faq: 3, end: 4 }, secs = [...document.querySelectorAll('main .sec, #end')]; let was, due;
+  const look = () => { due = 0; const s = secs.findLast(s => s.getBoundingClientRect().top < 126); if (s === was) return; was = s;
+    [...nav.children].forEach((a, i) => { if (s && of[s.id] === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+  addEventListener('scroll', () => { due ||= requestAnimationFrame(look); }, { passive: true }); addEventListener('resize', look); look(); }
+</script>
+<script>
 { // the workshop cards open one after another while you look at them; choosing one yourself stops it for good
   const list = document.querySelector('#what-happens .stems'), tabs = [...list.children], calm = matchMedia('(prefers-reduced-motion: reduce)'); let timer, seen = false, yours = false;
   const wait = () => { clearTimeout(timer); if (seen && !yours && !calm.matches && !document.hidden) timer = setTimeout(() => { tabs[(tabs.findIndex(t => t.getAttribute('aria-selected') === 'true') + 1) % tabs.length].click(); wait(); }, 5500); };
@@ -284,6 +303,22 @@ blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 2
   list.parentElement.addEventListener('pointermove', wait);        // someone moving over it is reading or choosing: start the count again
   document.addEventListener('visibilitychange', wait); calm.addEventListener('change', wait);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(); }, { threshold: .6 }).observe(list);
+}
+{ // widths of the cards. All of them glide with one same curve, so what one gains the others lose at every instant and the photo between them holds still
+  const list = document.querySelector('#what-happens .stems'), tabs = [...list.children], wide = matchMedia('(min-width:761px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const PHOTO = 8, MORE = .45; let now = tabs.map(() => 1), to = now, over = -1, last = 0, run = 0, first = true;
+  const aim = () => {
+    if (!wide.matches) { tabs.forEach(t => { t.style.flexGrow = ''; t.classList.remove('alone'); }); first = true; return; }
+    const open = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'), side = i => i === open ? 0 : i < open ? -1 : 1, mates = tabs.filter((t, i) => side(i) === side(over)).length;
+    to = tabs.map((t, i) => i === open ? PHOTO : over < 0 || over === open || side(i) !== side(over) || mates < 2 ? 1 : i === over ? 1 + MORE : 1 - MORE / (mates - 1));
+    tabs.forEach((t, i) => t.classList.toggle('alone', i !== open && tabs.filter((o, k) => side(k) === side(i)).length < 2));
+    if (first || calm.matches) { first = false; now = [...to]; put(); } else if (!run) { last = performance.now(); run = requestAnimationFrame(step); }
+  };
+  const put = () => tabs.forEach((t, i) => { t.style.flexGrow = now[i]; });
+  const step = t => { run = 0; const k = 1 - Math.exp(-Math.max(0, Math.min(60, t - last)) / 120); last = t; let far = 0; now = now.map((v, i) => { far = Math.max(far, Math.abs(to[i] - v)); return v + (to[i] - v) * k; }); if (far < .002) now = [...to]; else run = requestAnimationFrame(step); put(); };
+  list.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; over = tabs.indexOf(e.target.closest('button')); aim(); });
+  list.addEventListener('pointerleave', () => { over = -1; aim(); });
+  new MutationObserver(aim).observe(list, { subtree: true, attributeFilter: ['aria-selected'] }); wide.addEventListener('change', aim); aim();
 }
 { // questions: one answer at a time beside the list; on a phone every answer is simply open
   const qs = [...document.querySelectorAll('.asks button')], as = [...document.querySelectorAll('.asks>div')], wide = matchMedia('(min-width:761px)'); let now = 0;
