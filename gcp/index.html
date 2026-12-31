@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Challenges Project</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<link rel="stylesheet" href="gcp.css">
+<link rel="modulepreload" href="mundo.js">
+<link rel="preload" as="image" href="world.webp">
+<style>
+#hero{position:relative;height:calc(100svh - 54px);min-height:460px;overflow:hidden;display:flex;flex-direction:column}
+#hero>:not(.globe){position:relative;pointer-events:none}
+.spread{display:flex;justify-content:space-between;padding:clamp(12px,1.8vh,20px) var(--gut) 0;font-weight:800;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.01em}
+#hero h1{margin:clamp(22px,4.6vh,56px) auto 0;text-align:center;max-width:16.5em;padding:0 var(--gut)}
+#hero .word{margin:auto var(--gut) 0;width:auto}#hero .word path,#end .word path{pointer-events:auto}
+#nav{position:sticky;top:0;z-index:6;background:var(--night);display:flex;justify-content:space-between;align-items:center;gap:14px;height:54px;padding:0 var(--gut);font:400 clamp(16px,1.25vw,19px)/1 var(--serif)}
+#nav a{padding:14px 0}#nav a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+#intro{padding-top:var(--air)}
+#intro .pair{margin-top:32px}#intro .pics{margin:var(--air) 0 var(--slit)}
+.tracks{margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px var(--slit)}.tracks>*{padding-right:clamp(12px,2.4vw,44px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.next{margin-top:auto;padding-top:10px;font-weight:700}
+#dates .lede{margin:14px 0 28px}
+#dates h3+p{margin-top:14px}
+blockquote{margin:0}blockquote footer{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:16px}
+blockquote img{width:44px;height:44px;border-radius:22px var(--nib) var(--nib) 22px}
+.loud>*{background:var(--ink);color:var(--ground);padding:clamp(26px,3.4vw,56px);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(230px,25vw,400px)}
+.loud .big{font-size:clamp(28px,3.3vw,54px);line-height:1.08}
+.calm{margin-top:clamp(36px,5vw,72px)}.calm>*{grid-column:span 6;padding-right:clamp(0px,4vw,64px)}.calm p{font:300 clamp(20px,1.6vw,24px)/1.42 var(--serif)}
+/* questions: the list and the answer panel both hold still; the panel is as tall as the list, or as its longest answer */
+.asks h3{margin:0;border-top:3px solid var(--ink)}.asks button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:64px;padding:14px 0;border:0;background:none;color:inherit;font:400 clamp(21px,1.9vw,28px)/1.2 var(--serif);letter-spacing:-.01em;text-align:left;cursor:pointer}
+.asks a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+@media(min-width:761px){
+  .asks{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:repeat(6,minmax(max-content,1fr));column-gap:clamp(20px,3vw,48px)}
+  .asks h3{grid-column:1}.asks>div{grid-column:2;grid-row:1/-1;background:var(--ink);color:var(--ground);border-radius:var(--nib) var(--end) var(--end) var(--nib);padding:clamp(24px,2.6vw,44px) var(--end) clamp(24px,2.6vw,44px) clamp(24px,2.6vw,44px);font:300 clamp(24px,2.7vw,42px)/1.22 var(--serif);letter-spacing:-.016em;visibility:hidden}
+  .asks>.on{visibility:visible}.asks button{height:100%}.asks .arm{opacity:0;margin-right:4px;transition:width var(--stretch),opacity .2s}
+  .asks button:hover .arm{opacity:1}.asks [aria-expanded=true] .arm{opacity:1;width:clamp(44px,6vw,96px)}
+}
+.more{margin-top:36px}
+#end{position:relative;background:var(--night);--ground:var(--night);text-align:center;overflow:hidden}
+#south{position:relative;height:17vw;overflow:hidden}   /* only the tip of the world, cut by the section above */
+#end .say{padding:clamp(20px,3vw,44px) var(--gut) var(--air)}#end .say h2{margin:0 auto 32px;max-width:14em}
+#foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:20px var(--gut) 26px;text-align:left;font-size:16px;color:var(--ink-2)}#foot a:hover{text-decoration:underline}
+@media(max-width:760px){.asks button{min-height:0;padding:18px 0 8px;cursor:default;pointer-events:none}.asks .arm{display:none}.asks>div{padding-bottom:22px;color:var(--ink-2)}.asks a{color:var(--ink)}#guests:not(.all) li:nth-child(n+9){display:none}#south{height:34vw}.tracks{row-gap:36px}.tracks>*{padding-right:0}.pics.solo{display:none}.tracks img{display:block!important;border-radius:var(--end) var(--nib) var(--nib) var(--nib);width:100%;height:54vw;object-fit:cover}}
+@media(min-width:761px){.more{display:none}}
+@media(max-width:460px){.wide{display:none}}
+
+/* printed world: pins */
+.pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pins[hidden]{display:none}#hero>.pins{position:absolute}
+.pin{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;transition:opacity .3s}.pin.off{opacity:0;visibility:hidden}
+.pin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--night)}
+.pin i::after{content:"";position:absolute;inset:-14px}
+.tag{position:absolute;width:max-content;left:19px;top:-19px;display:flex;align-items:center;height:38px;padding:0 17px 0 12px;background:var(--night);color:var(--ink);border-radius:var(--nib) 19px 19px var(--nib);font-size:16px;line-height:1;white-space:nowrap}
+.pin.left .tag{left:auto;right:19px;border-radius:19px var(--nib) var(--nib) 19px;padding:0 12px 0 17px}
+.tag>span{display:grid;grid-template-columns:0fr;transition:grid-template-columns var(--stretch)}.tag em{overflow:hidden;font-style:normal}.tag em::before{content:"";display:inline-block;width:12px}
+.pin:hover .tag>span,.pin:focus-visible .tag>span,.pick .pin.on .tag>span{grid-template-columns:1fr}
+.pin:hover,.pin:focus-visible,.pick .pin.on{z-index:2}.pin:hover .tag,.pin:focus-visible .tag,.pick .pin.on .tag{background:var(--ink);color:var(--night)}
+.pin:focus-visible{outline:0}.pin:focus-visible .tag{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:1000px){.tag>span{display:none}}
+/* printed photos: the room in dots, the people in colour */
+.print .ppl{z-index:1}
+.pop>*{overflow:visible}.pop .bg{clip-path:inset(var(--pop,30%) 0 0 0 round var(--c1) var(--c2) var(--c3) var(--c4))}.pop .ppl{clip-path:inset(0 0 0 0 round 0 0 var(--c3) var(--c4))}
+.pop>*{--c1:var(--nib);--c2:var(--nib);--c3:var(--nib);--c4:var(--nib)}.pop>:first-child{--c1:var(--end);--c4:var(--end)}.pop>:last-child{--c2:var(--end);--c3:var(--end)}
+.pop .cap{z-index:2}.pop img{object-position:var(--at,50% 50%)}#intro .pop>*{height:clamp(260px,36vw,580px)}#intro .pop{margin-top:clamp(0px,2vw,32px)}
+@media(hover:hover) and (min-width:761px){#intro .pop>:hover{flex-grow:1.4}}   /* a short stretch: nobody's face leaves the neighbour's frame */
+/* labels reach past the photo's edge, so no sliver of it shows while a card changes width */
+.pics .cap{bottom:-2px;padding-bottom:6px;white-space:nowrap;max-width:none}.pics>:not(:first-child) .cap{left:-2px;padding-left:18px}
+/* next up: a group walks in over a strip of print */
+.soon{align-items:end}.ask-first{grid-column:span 5;padding-bottom:6px}
+.walk{grid-column:6/-1;position:relative;height:clamp(300px,37vw,600px)}
+.walk::before{content:"";position:absolute;inset:26% 0 0;border-radius:var(--end);background:url(print/clouds.webp) 30% 50%/auto 112%}
+.walk img{position:absolute;bottom:0;left:50%;height:96%;width:auto;max-width:none;transform:translateX(-50%)}
+.past{margin-top:clamp(36px,4.6vw,76px)}.past h3{grid-column:span 5}.past .rows{grid-column:6/-1}
+@media(min-width:761px){.walk{margin-top:calc(clamp(60px,9vw,140px) * -1)}.ask-first{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}.ask-first .btn{margin-top:auto}}
+@media(max-width:760px){.walk{height:78vw}}
+/* places: the world rises behind the strip and turns to the one you point at */
+#turn{position:relative;margin:calc(clamp(60px,11vw,170px) * -1) calc(var(--gut) * -1) 0;padding:clamp(230px,33vw,520px) var(--gut) 0}
+#turn .strip{position:relative;pointer-events:none}#turn .strip>*{pointer-events:auto;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#turn .strip>*{overflow:visible}   /* the photo is cut, not the card: the label can cover its edge whole */
+/* two lines are always kept for the small titles: a card that stretches never changes the height of its row */
+@media(min-width:761px){.facts dt{min-height:2.6em}}
+@media(max-width:1000px){.facts.live>:hover{flex-grow:1}}
+/* a label waits for its photo to go before it comes back */
+.stems button span{transition:opacity .2s .35s}.stems [aria-selected=true] span{transition:opacity .1s}
+@media(min-width:761px){.stems{container-type:inline-size}.stems img{inset:0 auto 0 50%;width:66.7cqw;max-width:none;transform:translateX(-50%)}}
+/* the photo is always as wide as the open card, so opening one shows more of it and never enlarges it */
+#turn .strip{container-type:inline-size;--open:38.8cqw}#turn .ph{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+#turn .ph img{inset:0 auto 0 var(--at,50%);width:var(--open);max-width:none;transform:translateX(calc(var(--at,50%) * -1))}
+#turn .strip>[aria-pressed=true]{flex-grow:1.9}#turn .strip>:focus-visible{outline-offset:-6px}
+#places>.tab{z-index:3;pointer-events:none}
+@media(max-width:760px){
+  .tag,.pin.left .tag{right:auto;left:0;top:-52px}.tag>span{display:none}.pin.low .tag{top:17px}.pin .tag,.pin.left .tag{height:34px;padding:0 13px;border-radius:17px var(--nib) var(--nib) 17px}
+  .pop>*{--c1:var(--nib)!important;--c2:var(--nib)!important;--c3:var(--nib)!important;--c4:var(--nib)!important}.pop>:first-child{--c1:var(--end)!important;--c2:var(--end)!important}.pop>:last-child{--c3:var(--end)!important;--c4:var(--end)!important}
+  .pop>*{--pop:0%!important}
+  .pics:not(.keep)>:first-child .cap{left:-2px;padding-left:18px}
+  /* the last label sits past the round corner */ .pics:not(.keep)>:last-child .cap{left:var(--end);padding-left:16px}
+  .tracks .duo{position:relative;display:block!important;width:100%;height:58vw;overflow:hidden;border-radius:var(--end) var(--nib) var(--nib) var(--nib)}.tracks .duo img{position:absolute;inset:0;height:100%;border-radius:0}
+  #turn{margin-top:0;padding-top:74vw}#turn .strip>*{height:64vw}#turn .strip{--open:62.5cqw}#turn .strip>[aria-pressed=true]{flex-grow:5}#turn .strip>[aria-pressed=false] .cap{display:none}#turn .strip .cap{left:-2px;padding-left:18px;border-top-left-radius:0}
+  #turn .strip>:first-child .cap,#turn .strip>:last-child .cap{left:var(--end);padding-left:14px;border-top-left-radius:18px}
+}
+@media(min-width:761px){.duo{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#intro">Skip to content</a>
+<header id="hero">
+  <div class="spread"><span>Global</span><span>Challenges</span><span>Project</span></div>
+  <h1>Three days in a room with the world’s top AI safety experts</h1>
+  <svg class="word" data-word="GCP" role="img" aria-label="GCP"></svg>
+</header>
+<nav id="nav" aria-label="Main">
+  <a href="#workshops">Workshops</a><a href="#dates">Dates</a><a href="#speakers">Speakers</a><a class="wide" href="#faq">FAQ</a><a href="https://forms.kairos-project.org/gcp/interest">Express interest</a>
+</nav>
+<main>
+<section class="sec night" id="intro">
+  <div class="cols">
+    <div style="grid-column:span 9">
+      <p class="lede">Free, residential workshops on the risks from advanced AI and what to do about them. Separate cohorts for students and for working professionals, plus workshops on topics like biosecurity and policy. Travel, accommodation and meals are covered.</p>
+      <div class="pair"><a class="btn" href="#workshops">Choose your workshop<i class="arm"></i></a><a class="btn alt" href="https://forms.kairos-project.org/gcp/interest">Express interest</a></div>
+    </div>
+  </div>
+  <div class="stroke live pics print pop">
+    <figure style="flex-grow:1.85;--at:30% 50%"><img class="bg" src="print/hero-sofa-bg.webp" alt=""><img class="ppl" src="print/hero-sofa-ppl.webp" alt="Three attendees in conversation on a sofa, one gesturing as they talk"><figcaption class="cap">Between sessions</figcaption></figure>
+    <figure style="--at:72% 50%"><img class="bg" src="print/hero-garden-bg.webp" alt=""><img class="ppl" src="print/hero-garden-ppl.webp" alt="Two attendees talking in a garden"><figcaption class="cap">A one-on-one with a guest</figcaption></figure>
+    <figure style="--at:50% 50%"><img class="bg" src="print/hero-listening-bg.webp" alt=""><img class="ppl" src="print/hero-listening-ppl.webp" alt="Three attendees on a sofa listening during a session"><figcaption class="cap">Small-group discussion</figcaption></figure>
+  </div>
+  <dl class="stroke live facts">
+    <div><dt>Per workshop</dt><dd>25–35<small>people</small></dd></div><div><dt>Invited guests</dt><dd>10–20<small>experts</small></dd></div><div><dt>Would recommend, average</dt><dd>9.5<small>out of 10</small></dd></div><div><dt>Cost to attend</dt><dd>Free!<small>meals included</small></dd></div>
+  </dl>
+</section>
+
+<section class="sec room" id="workshops">
+  <h2 class="tab">Choose your workshop</h2>
+  <p class="lede" style="max-width:26em;margin-bottom:clamp(28px,4vw,60px)">Every workshop starts from the same question: how do we make the arrival of advanced AI go well?</p>
+  <div class="stroke pics solo print pop">
+    <div><img class="bg" src="print/track-students-bg.webp" alt=""><img class="ppl" src="print/track-students-ppl.webp" alt="An attendee taking notes on a laptop during a session"></div>
+    <div><img class="bg" src="print/track-professionals-bg.webp" alt=""><img class="ppl" src="print/track-professionals-ppl.webp" alt="A workshop cohort posing together on a lawn under a shade sail"></div>
+    <div><img class="bg" src="print/track-topics-bg.webp" alt=""><img class="ppl" src="print/track-topics-ppl.webp" alt="Three attendees talking over breakfast by a window"></div>
+  </div>
+  <div class="cols tracks">
+    <article><div class="duo"><img class="bg" src="print/track-students-bg.webp" alt=""><img class="ppl" src="print/track-students-ppl.webp" alt=""></div><h3>For students</h3><b>Undergraduates, grad students and recent graduates</b><p class="note">An introduction to the core arguments about risks from advanced AI and how people early in their careers can contribute. A few hours of pre-reading puts everyone on the same footing, and you’ll meet peers from dozens of universities.</p><p class="next">Next: 2027 dates coming soon</p></article>
+    <article><div class="duo"><img class="bg" src="print/track-professionals-bg.webp" alt=""><img class="ppl" src="print/track-professionals-ppl.webp" alt=""></div><h3>For professionals</h3><b>Mid- and senior-career professionals</b><p class="note">A faster-paced workshop for engineers, consultants, lawyers, civil servants, NGO staff and others thinking seriously about moving their careers toward AI safety.</p><p class="next">Next: 2027 dates coming soon</p></article>
+    <article><div class="duo"><img class="bg" src="print/track-topics-bg.webp" alt=""><img class="ppl" src="print/track-topics-ppl.webp" alt=""></div><h3>Topic workshops</h3><b>Students and professionals, one theme</b><p class="note">Workshops built around a single area where AI risk meets your field, with AI safety as the common thread.</p><ul class="chips"><li>Biosecurity</li><li>Policy</li><li>National security</li><li>Cybersecurity</li><li>Law</li><li>Economics</li></ul><p class="next">Most recently: Biosecurity, Washington, D.C.</p></article>
+  </div>
+</section>
+
+<section class="sec green" id="dates">
+  <h2 class="tab">Next up</h2>
+  <div class="cols soon">
+    <div class="ask-first"><h3>Dates coming soon, for students and professionals</h3><p class="lede">We’re planning 2027 workshops in the US and UK. Register interest to hear first when applications open.</p><a class="btn" href="https://forms.kairos-project.org/gcp/interest">Register interest for 2027<i class="arm"></i></a></div>
+    <div class="walk"><img src="print/walking.webp" alt="Five attendees on a walk between sessions" loading="lazy"></div>
+  </div>
+  <div class="cols past"><h3>Recently</h3><ul class="rows">
+      <li><span>Nov 6–9, 2026</span><div><strong>AI Safety Workshop, London</strong>Mid- and senior-career professionals</div></li>
+      <li><span>Sept 11–14, 2026</span><div><strong>Biosecurity Workshop, Washington, D.C.</strong>Students and professionals</div></li>
+      <li><span>Aug 28–31, 2026</span><div><strong>AI Safety Workshop, Bay Area</strong>Students and recent graduates</div></li></ul></div>
+</section>
+
+<section class="sec night" id="places">
+  <h2 class="tab">Where we meet</h2>
+  <div id="turn"><div class="stroke live keep pics strip">
+    <button type="button" data-city="oxford" aria-pressed="true"><span class="ph"><img src="print/place-oxford.webp" alt="Aerial view of Oxford college buildings" loading="lazy"></span><span class="cap"><b>Oxford</b><br>June 2026</span></button>
+    <button type="button" style="--at:30%" data-city="berkeley" aria-pressed="false"><span class="ph"><img src="print/place-berkeley.webp" alt="The Berkeley campanile with the bay behind it" loading="lazy"></span><span class="cap"><b>Berkeley</b><br>August 2026</span></button>
+    <button type="button" data-city="washington-dc" aria-pressed="false"><span class="ph"><img src="print/place-washington-dc.webp" alt="The US Capitol seen from above" loading="lazy"></span><span class="cap"><b>Washington, D.C.</b><br>September 2026</span></button>
+    <button type="button" data-city="london" aria-pressed="false"><span class="ph"><img src="print/place-london.webp" alt="Tower Bridge in London" loading="lazy"></span><span class="cap"><b>London</b><br>November 2026</span></button>
+  </div></div>
+</section>
+
+<section class="sec band" id="what-happens">
+  <h2 class="tab">What happens at a workshop</h2>
+  <div class="stroke stems print" role="tablist" aria-label="What happens at a workshop">
+    <button role="tab" id="t-talks" aria-controls="p-talks" aria-selected="true" tabindex="0"><img class="bg" src="print/moment-talks-cafe.webp" alt="" loading="lazy"><img class="ppl" src="print/moment-talks-ppl.webp" alt="" loading="lazy"><span>Talks</span></button>
+    <button role="tab" id="t-groups" aria-controls="p-groups" aria-selected="false" tabindex="-1"><img class="bg" src="print/moment-small-groups-cafe.webp" alt="" loading="lazy"><img class="ppl" src="print/moment-small-groups-ppl.webp" alt="" loading="lazy"><span>Small groups</span></button>
+    <button role="tab" id="t-ones" aria-controls="p-ones" aria-selected="false" tabindex="-1"><img class="bg" src="print/moment-one-on-ones-cafe.webp" alt="" loading="lazy"><img class="ppl" src="print/moment-one-on-ones-ppl.webp" alt="" loading="lazy"><span>One-on-ones</span></button>
+    <button role="tab" id="t-between" aria-controls="p-between" aria-selected="false" tabindex="-1"><img class="bg" src="print/moment-in-between-cafe.webp" alt="" loading="lazy"><img class="ppl" src="print/moment-in-between-ppl.webp" alt="" loading="lazy"><span>Everything in between</span></button>
+    <button role="tab" id="t-after" aria-controls="p-after" aria-selected="false" tabindex="-1"><img class="bg" src="print/moment-afterwards-cafe.webp" alt="" loading="lazy"><img class="ppl" src="print/moment-afterwards-ppl.webp" alt="" loading="lazy"><span>Afterwards</span></button>
+  </div>
+  <div class="panel cols" role="tabpanel" id="p-talks" aria-labelledby="t-talks"><h3 style="grid-column:span 4">Talks</h3><p class="lede" style="grid-column:span 8">Each workshop brings 10 to 20 experts from AI labs, research nonprofits, government and funders. They talk about what they’re working on and what they’re still unsure about.</p></div>
+  <div class="panel cols" role="tabpanel" id="p-groups" aria-labelledby="t-groups" hidden><h3 style="grid-column:span 4">Small groups</h3><p class="lede" style="grid-column:span 8">Much of the weekend happens in small groups. You test the arguments against each other, disagree out loud, and change your mind when you should.</p></div>
+  <div class="panel cols" role="tabpanel" id="p-ones" aria-labelledby="t-ones" hidden><h3 style="grid-column:span 4">One-on-ones</h3><p class="lede" style="grid-column:span 8">Guests are there to talk with you, not just at you. Book time to work through your own path: which roles, which organizations, what to read or build next.</p></div>
+  <div class="panel cols" role="tabpanel" id="p-between" aria-labelledby="t-between" hidden><h3 style="grid-column:span 4">Everything in between</h3><p class="lede" style="grid-column:span 8">Shared meals, walks between sessions, and the core conversations reflecting on sessions.</p></div>
+  <div class="panel cols" role="tabpanel" id="p-after" aria-labelledby="t-after" hidden><h3 style="grid-column:span 4">Afterwards</h3><p class="lede" style="grid-column:span 8">Follow-up introductions and recommendations. You also get connected to other Kairos programs like SPAR, Pathfinder and the Generator Residency.</p></div>
+</section>
+
+<section class="sec room" id="speakers">
+  <h2 class="tab">Some highlighted past guests</h2>
+  <ul class="who" id="guests">
+    <li><img src="img/aaron-scher.webp" alt="" width="72" height="72" loading="lazy"><div><b>Aaron Scher</b><span>Technical Governance Researcher, MIRI</span></div></li>
+    <li><img src="img/abbey-chaver.webp" alt="" width="72" height="72" loading="lazy"><div><b>Abbey Chaver</b><span>Associate Program Officer, Coefficient Giving</span></div></li>
+    <li><img src="img/ada-lin.webp" alt="" width="72" height="72" loading="lazy"><div><b>Ada Lin</b><span>Program Manager, Constellation</span></div></li>
+    <li><img src="img/alex-spies.webp" alt="" width="72" height="72" loading="lazy"><div><b>Alex Spies</b><span>Member of Technical Staff, FAR.AI</span></div></li>
+    <li><img src="img/alexandra-bates.webp" alt="" width="72" height="72" loading="lazy"><div><b>Alexandra Bates</b><span>Interim Director of Convening, Constellation</span></div></li>
+    <li><img src="img/aric-floyd.webp" alt="" width="72" height="72" loading="lazy"><div><b>Aric Floyd</b><span>Host of AI in Context, 80,000 Hours</span></div></li>
+    <li><img src="img/aryan-bhatt.webp" alt="" width="72" height="72" loading="lazy"><div><b>Aryan Bhatt</b><span>Member of Technical Staff, Redwood Research</span></div></li>
+    <li><img src="img/asya-bergal.webp" alt="" width="72" height="72" loading="lazy"><div><b>Asya Bergal</b><span>Associate Program Officer, Coefficient Giving</span></div></li>
+    <li><img src="img/buck-shlegeris.webp" alt="" width="72" height="72" loading="lazy"><div><b>Buck Shlegeris</b><span>CEO, Redwood Research</span></div></li>
+    <li><img src="img/chris-bakerlee.webp" alt="" width="72" height="72" loading="lazy"><div><b>Chris Bakerlee</b><span>Associate Program Officer, Coefficient Giving</span></div></li>
+    <li><img src="img/daniel-kokotajlo.webp" alt="" width="72" height="72" loading="lazy"><div><b>Daniel Kokotajlo</b><span>Executive Director, AI Futures Project</span></div></li>
+    <li><img src="img/jess-bergs.webp" alt="" width="72" height="72" loading="lazy"><div><b>Jess Bergs</b><span>Tech Lead, UK AI Security Institute</span></div></li>
+    <li><img src="img/jim-chapman.webp" alt="" width="72" height="72" loading="lazy"><div><b>Jim Chapman</b><span>Operations Director, MATS</span></div></li>
+    <li><img src="img/joshua-landes.webp" alt="" width="72" height="72" loading="lazy"><div><b>Joshua Landes</b><span>Head of Special Projects, BlueDot Impact</span></div></li>
+    <li><img src="img/lauren-mangla.webp" alt="" width="72" height="72" loading="lazy"><div><b>Lauren Mangla</b><span>Managing Director, AI Futures Project</span></div></li>
+    <li><img src="img/lily-stelling.webp" alt="" width="72" height="72" loading="lazy"><div><b>Lily Stelling</b><span>Technical Officer, EU AI Office</span></div></li>
+    <li><img src="img/matt-putz.webp" alt="" width="72" height="72" loading="lazy"><div><b>Matt Putz</b><span>Member of Technical Staff, METR</span></div></li>
+    <li><img src="img/mckenna-fitzgerald.webp" alt="" width="72" height="72" loading="lazy"><div><b>McKenna Fitzgerald</b><span>External Relations, Americans for Responsible Innovation</span></div></li>
+    <li><img src="img/michael-aird.webp" alt="" width="72" height="72" loading="lazy"><div><b>Michael Aird</b><span>AI Program Director, Longview Philanthropy</span></div></li>
+    <li><img src="img/neel-nanda.webp" alt="" width="72" height="72" loading="lazy"><div><b>Neel Nanda</b><span>Mechanistic Interpretability Lead, Google DeepMind</span></div></li>
+    <li><img src="img/rachel-weinberg.webp" alt="" width="72" height="72" loading="lazy"><div><b>Rachel Weinberg</b><span>Senior Program Manager, Constellation</span></div></li>
+    <li><img src="img/renan-araujo.webp" alt="" width="72" height="72" loading="lazy"><div><b>Renan Araujo</b><span>Director of Programs, Institute for AI Policy and Strategy</span></div></li>
+    <li><img src="img/ryan-greenblatt.webp" alt="" width="72" height="72" loading="lazy"><div><b>Ryan Greenblatt</b><span>Member of Technical Staff, METR</span></div></li>
+    <li><img src="img/sydney-von-arx.webp" alt="" width="72" height="72" loading="lazy"><div><b>Sydney von Arx</b><span>Founder and CEO, Nightingale</span></div></li>
+  </ul>
+  <button class="btn alt more" data-more="guests">Show all 24 guests</button>
+  <p class="note" style="max-width:62em;margin-top:clamp(32px,4vw,60px)">Past guests have also worked at Anthropic, OpenAI, Google DeepMind, the UK AI Security Institute, RAND, Redwood Research, METR, GovAI, SecureBio, Blueprint Biosecurity, the UN Biological Weapons Convention, Longview Philanthropy, 80,000 Hours and MATS. Guests appear in a personal capacity.</p>
+</section>
+
+<section class="sec quote" id="quotes">
+  <h2 class="tab">From people who were there</h2>
+  <div class="stroke loud">
+    <blockquote><p class="big">“GCP has single-handedly changed my whole trajectory.”</p><footer><img src="img/jude-hawrani.webp" alt="" width="44" height="44" loading="lazy"><span><b>Jude Hawrani</b>, GCP attendee</span></footer></blockquote>
+    <blockquote style="flex-grow:1.35"><p class="big">“Genuinely more insights in this past ~52 hours than an entire semester at school.”</p><footer><img src="img/xavier-terminello.webp" alt="" width="44" height="44" loading="lazy"><span><b>Xavier Terminello</b>, GCP attendee</span></footer></blockquote>
+  </div>
+  <div class="cols calm" style="row-gap:clamp(32px,4vw,60px)">
+    <blockquote><p>“I thought the workshop was amazing. After spending so much time engaging with AI safety material myself, actually being able to talk about it with people like me, and people working in the field, felt wonderful. It also made the thought that I could potentially contribute feel more real, too.”</p><footer><img src="img/jeanne-semivan.webp" alt="" width="44" height="44" loading="lazy"><span><b>Jeanne Semivan</b>, GCP attendee</span></footer></blockquote>
+    <blockquote><p>“I thought the workshop was wonderfully well organised, and provided a deeply rewarding, useful and stimulating experience. It brought together a fantastic cohort of attendees, and a very impressive line-up of speakers. I have come away with so many new ideas and fresh clarity on future paths.”</p><footer><img src="img/matthew-ball.webp" alt="" width="44" height="44" loading="lazy"><span><b>Matthew Ball</b>, GCP attendee</span></footer></blockquote>
+    <blockquote><p>“The workshop was incredibly energizing for me, I feel a lot more confident about my direction in AI safety research and about the next steps I should take. I also met so many brilliant people and made a couple of really lovely new friends that I’ve stayed in touch with after the event.”</p><footer><img src="img/lucy-farnik.webp" alt="" width="44" height="44" loading="lazy"><span><b>Lucy Farnik</b>, GCP attendee</span></footer></blockquote>
+    <blockquote><p>“The speakers and the participants were truly inspiring, this is the type of community where you will stay up until 2 am to have conversations about history, culture and philosophy. I would recommend it to anyone who wants to learn in a friendly and accepting environment and challenge their ideas about how they could have a positive impact.”</p><footer><img src="img/annamaria-wettstein.webp" alt="" width="44" height="44" loading="lazy"><span><b>Annamaria Wettstein</b>, GCP attendee</span></footer></blockquote>
+  </div>
+</section>
+
+<section class="sec band last" id="faq">
+  <h2 class="tab">Questions</h2>
+  <div class="asks">
+    <h3><button id="q1" aria-controls="a1">Who can apply?<i class="arm"></i></button></h3><div id="a1" class="on"><p>Anyone interested in learning more about AI safety, from anywhere in the world. We run separate workshops for students and for working professionals, so apply to the one that matches where you are, or register interest if none fits yet.</p></div>
+    <h3><button id="q2" aria-controls="a2">How much does it cost?<i class="arm"></i></button></h3><div id="a2"><p>The workshop is free, and travel, accommodation and meals are provided. We ask for a $100 deposit, which you get back after attending.</p></div>
+    <h3><button id="q3" aria-controls="a3">How much do I need to know beforehand?<i class="arm"></i></button></h3><div id="a3"><p>Some basic familiarity with AI safety helps, but apply no matter how much you already know. There are a few hours of pre-reading so everyone arrives with a shared foundation.</p></div>
+    <h3><button id="q4" aria-controls="a4">How big are the workshops?<i class="arm"></i></button></h3><div id="a4"><p>Around 25 to 35 attendees, with 10 to 20 invited experts, so there’s real time for small groups and one-on-ones.</p></div>
+    <h3><button id="q5" aria-controls="a5">Who are the guests?<i class="arm"></i></button></h3><div id="a5"><p>People working on AI safety and adjacent fields, from frontier labs, research nonprofits, government bodies and funders.</p></div>
+    <h3><button id="q6" aria-controls="a6">I have another question.<i class="arm"></i></button></h3><div id="a6"><p>Write to us at <a href="mailto:gcp@kairos-project.org">gcp@kairos-project.org</a>.</p></div>
+  </div>
+</section>
+
+<section id="end">
+  <div id="south"></div>
+  <div class="say"><h2>Hear when 2027 applications open</h2><a class="btn" href="https://forms.kairos-project.org/gcp/interest">Express interest<i class="arm"></i></a></div>
+  <footer id="foot"><span>A project of <a href="https://kairos-project.org/"><b>Kairos AI Project, Inc.</b></a>, a US 501(c)(3) nonprofit.</span><a href="mailto:gcp@kairos-project.org">gcp@kairos-project.org</a><a href="https://kairos-project.org/privacy/">Privacy policy</a><span>© 2026 Global Challenges Project</span></footer>
+</section>
+</main>
+<script src="gcp.js"></script>
+<script>
+{ // questions: one answer at a time beside the list; on a phone every answer is simply open
+  const qs = [...document.querySelectorAll('.asks button')], as = [...document.querySelectorAll('.asks>div')], wide = matchMedia('(min-width:761px)'); let now = 0;
+  const show = i => { now = i; qs.forEach((q, n) => { as[n].classList.toggle('on', n === i); if (wide.matches) { q.setAttribute('aria-expanded', n === i); q.removeAttribute('tabindex'); } else { q.removeAttribute('aria-expanded'); q.tabIndex = -1; } }); };
+  qs.forEach((q, i) => q.onclick = () => show(i)); wide.onchange = () => show(now); show(0);
+}
+</script>
+<script type="module">
+import { world } from './mundo.js';
+import { globe } from './globe.js';
+const $ = id => document.getElementById(id), hero = $('hero'), south = $('south'), turn = $('turn'), strip = turn.querySelector('.strip'), G = '#121816';
+const box = (el, p) => { const a = el.getBoundingClientRect(), b = p.getBoundingClientRect(); return { top: a.top - b.top, bottom: a.bottom - b.top }; }, small = W => W < 600;
+const cities = [
+  { name: 'Berkeley', when: 'August 2026', at: [-122.27, 37.87], side: 'left' },
+  { name: 'Washington, D.C.', when: 'September 2026', at: [-77.04, 38.9], side: 'low' },
+  { name: 'Oxford and London', when: 'June and November 2026', at: [-.7, 51.6] }
+];
+const north = { el: hero, ground: G, home: [-61, 10], cut: () => box(hero.querySelector('.word'), hero).top, place(W, h) {
+  const top = box(hero.querySelector('h1'), hero).bottom + h * .045, r = Math.min(Math.max((this.cut() - top) * 1.18, W * .28), W * (small(W) ? .62 : .56)); return { x: W / 2, y: top + r, r }; } };
+const places = { el: turn, ground: G, pick: true, sink: true, home: [-1.3, 22], cut: () => box(strip, turn).top, place(W, h) {
+  const v = this.cut(), r = Math.min(v * 1.22, W * (small(W) ? .56 : .44)); return { x: W * (small(W) ? .5 : .58), y: 8 + r, r }; } };
+// the page ends at the bottom of the world: Antarctica, and nothing else
+const below = { el: south, ground: G, home: [-62, -24], pins: false, south: true, place(W, h) { const r = (h - 12) / .34; return { x: W / 2, y: h - 12 - r, r }; } };
+let map = null;
+const spots = { oxford: [-1.26, 51.75, 2], berkeley: [-122.27, 37.87, 0], 'washington-dc': [-77.04, 38.9, 1], london: [-.13, 51.5, 2] };
+const go = b => { strip.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); const [x, y, i] = spots[b.dataset.city]; map?.look(turn, [x, y - 30], cities[i].name); };
+strip.querySelectorAll('button').forEach(b => { b.onclick = () => go(b); b.onfocus = () => b.matches(':focus-visible') && go(b); b.onpointerenter = e => e.pointerType === 'mouse' && go(b); });
+try { map = await world([north, places, below], { cities }); } catch (e) { console.warn(e); }
+if (!map) globe([north, places, below]);      // no WebGL2: the logo globe stands in
+if (map) go(strip.querySelector('[aria-pressed=true]'));
+</script>
+</body>
+</html>
